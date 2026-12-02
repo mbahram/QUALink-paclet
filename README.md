@@ -89,7 +89,7 @@ prog = QUAProgram["Qubit" -> {5.1*^9, Exp[-(t - 20)^2/100], {t, 0, 40}}, "Resona
 prog["Python"]
 ```
 
-```
+```python
 with program() as prog:
     a = declare(fixed)
     I = declare(fixed)
