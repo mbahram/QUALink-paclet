@@ -143,27 +143,27 @@ The physics layer can take this same simulation further: `QUAPhysics` solves the
 
 ## What it touches on your system
 
-#### External services
+### External services
 
 QUAConnect, QUAExecute and the server-side mode of QUAControllerSimulate contact a Quantum Machines Manager at a user-given address, the IQCC quantum cloud, or the Quantum Machines simulator service. Compiling, local simulation, plotting and physics prediction make no network calls.
 
-#### Local system interactions
+### Local system interactions
 
 The hardware and cloud functions run Python through ExternalEvaluate and need the qm-qua SDK (and iqcc_cloud_client for the cloud) installed in that Python.
 
-#### Local files
+### Local files
 
 QUACloudToken reads and writes the IQCC client configuration file that holds the cached cloud token.
 
-#### OS configuration
+### OS configuration
 
 The server-side mode of QUAControllerSimulate passes the simulator email and password to Python through the environment variables QM_SAAS_EMAIL and QM_SAAS_PASSWORD of the running kernel process.
 
-#### WL system configuration
+### WL system configuration
 
 QUASimulatorCredential stores the cloud-simulator email and password with SystemCredential, in the operating-system keychain, and can remove them again.
 
-#### Paclet dependencies
+### Paclet dependencies
 
 QUAPhysics needs the WolframQuantumComputation/TransmonLab paclet; the rest of QUALink loads and runs without it.
 
