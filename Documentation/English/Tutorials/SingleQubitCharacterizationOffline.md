@@ -216,7 +216,7 @@ Two $\pi/2$ pulses with a wait between them. Off resonance by $\Delta$, the popu
 ramseyProg = QUAProgram[
    "Qubit"     -> {5.105*^9, {x180, "Wait", x180}},
    "Resonator" -> 6.012*^9,
-   "Wait"      -> Range[0, 8000, 100],
+   "Wait"      -> Range[100, 8000, 100],
    "Averages"  -> 200];
 ```
 
@@ -240,11 +240,12 @@ ListLinePlot[Transpose[{ramWait, ramP1}], PlotRange -> All, Frame -> True,
    FrameLabel -> {"wait (ns)", "P(excited)"}, PlotLabel -> "Ramsey fringes"]
 ```
 
-Fit a cosine and read off the fringe frequency. Time is in microseconds, so the recovered `fr` is in MHz; it must equal the detuning we injected. This is the end-to-end check that a "Frequency" sweep is a detuning around the element IF, carried all the way through the solver.
+Fit a cosine and read off the fringe frequency, starting the offset and amplitude from the data's mean and half its peak-to-peak range. Time is in microseconds, so the recovered `fr` is in MHz; it must equal the detuning we injected. This is the end-to-end check that a "Frequency" sweep is a detuning around the element IF, carried all the way through the solver.
 
 ```wl
 ramseyFit = NonlinearModelFit[Transpose[{ramWait/1000., ramP1}],
-   ofs + amp Cos[2 Pi fr x], {{ofs, 0.3}, {amp, 0.3}, {fr, 0.85}}, x];
+   ofs + amp Cos[2 Pi fr x],
+   {{ofs, Mean[ramP1]}, {amp, (Max[ramP1] - Min[ramP1])/2}, {fr, 0.85}}, x];
 ```
 
 The injected detuning in MHz (a frequency, so $\Delta/2\pi$).
