@@ -1,0 +1,3 @@
+8:fsRowBoxfsListS{fsRowBoxfCsListS	"Address"S,S	"Backend"S,S"Calibration"S,S"CalibrationWarning"S,S"Coherence"S,S"Connected"S,S"Controllers"S,S"CouplingMap"S,S"CZBellFidelity"S,S
+"CZErrors"S,S"DeviceModel"S,S"Error"S,S
+"ErrorMap"S,S"GateDurations"S,S"GateErrors"S,S"Mode"S,S"Ports"S,S"Properties"S,S"PythonSession"S,S"QiskitTarget"S,S"QubitGrid"S,S"Qubits"S,S"ReadoutErrors"S,S"Rights"S,S"State"S,S"StateAgeHours"S,S"StateProducer"S,S"StateTimestamp"S,S	"Summary"S,S"TargetSpec"S,S"TranspilerTarget"S,S	"Version"S,S"Wiring"S,S"WiringTimestamp"S}

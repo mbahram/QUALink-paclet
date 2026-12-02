@@ -1,0 +1,1737 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     70513,       1728]
+NotebookOptionsPosition[     57047,       1479]
+NotebookOutlinePosition[     58181,       1509]
+CellTagsIndexPosition[     58138,       1506]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Single-Qubit Characterization, Fully Offline", "Title",
+ CellID->509267359,ExpressionUUID->"4ddb5767-1f00-4973-a411-49eacd07850d"],
+
+Cell[TextData[{
+ "This is the offline twin of ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SingleQubitCharacterization"]], 
+    "paclet:WolframQuantumComputation/QUALink/tutorial/\
+SingleQubitCharacterization"},
+   "RefLinkPlain",
+   BaseStyle->{"InlineFormula"}]], "InlineFormula",ExpressionUUID->
+  "51ec5dfe-e251-4d86-a3b9-6028a4ec1c41"],
+ ". That tutorial runs six protocols on real hardware (the IQCC Arbel \
+backend, qubit ",
+ Cell[BoxData["qA1"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "f203e22b-3f25-4187-825d-bb623ff34d5e"],
+ "). Here we run the same protocols with no hardware: every physics cell \
+below evaluates against QUALink's local simulator and its ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAPhysics"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAPhysics", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "86172f19-e64e-4a14-9e85-a3d67cff3ffd"],
+ " Lindblad solver, on nothing but a kernel. The point is twofold: to show \
+the workflow end-to-end offline, and to make the simulators ",
+ StyleBox["check each other", "TI"],
+ ": the physics against closed-form theory, and the controller waveforms \
+against the real OPX compiler, now one cloud call away through qm-saas."
+}], "Text",
+ CellID->38413307,ExpressionUUID->"37357995-5aff-41ce-9db4-8d795e37aa5c"],
+
+Cell["Three tiers, and what each can and cannot do", "Section",
+ CellID->1798147401,ExpressionUUID->"6633867b-34d9-4e58-842a-267ea0545f61"],
+
+Cell["\<\
+A QUA program is two artifacts: a Python program plus a config (what the \
+controller emits), and, downstream of that, the quantum response of the \
+device (what the physicist measures). The two simulators in play model \
+different layers, so \"compare QUALink against the QUA SDK\" means different \
+things at different tiers.\
+\>", "Text",
+ CellID->844681989,ExpressionUUID->"999cbee5-9605-4cf6-b2c7-e7d96fa55f3e"],
+
+Cell[BoxData[GridBox[{
+   {Cell["Tier", "TableText",
+     FontWeight->Bold,ExpressionUUID->"6bdcce70-e571-4690-b74f-50dfade09f40"],
+     Cell["What is compared", "TableText",
+     FontWeight->Bold,ExpressionUUID->"bfb1c709-6a09-46c5-9296-cfd60d786d4b"],
+     Cell["QUALink side", "TableText",
+     FontWeight->Bold,ExpressionUUID->"2b0a0f42-272e-4850-83c1-5bd58395ca2c"],
+     Cell["QUA SDK side", "TableText",
+     FontWeight->Bold,ExpressionUUID->"05a59cd2-8478-4a5d-9a1f-68d711786313"],
+     Cell["Offline", "TableText",
+     FontWeight->Bold,ExpressionUUID->"b149c051-05f8-43a2-8cdf-7d15750d64dc"]},
+   {Cell["1. Emission", "TableText",ExpressionUUID->
+     "cf4e3160-cbd0-43d1-84d2-d7fc2129fb76"], Cell[
+    "the QUA program / config structure", "TableText",ExpressionUUID->
+     "1e994e27-ca2b-4577-b170-66ae09927a58"], Cell[TextData[{
+     Cell[BoxData[
+      RowBox[{"prog", "[", "\"\<Python\>\"", "]"}]], "InlineFormula",
+      FontSize->0.9 Inherited,ExpressionUUID->
+      "b114835e-da67-41e8-b301-02e7463266ea"],
+     ", ",
+     Cell[BoxData[
+      RowBox[{"prog", "[", "\"\<ConfigPython\>\"", "]"}]], "InlineFormula",
+      FontSize->0.9 Inherited,ExpressionUUID->
+      "71f0d45b-0519-4d02-8807-55565ea2fd4a"]
+    }], "TableText",ExpressionUUID->"24b7c0d5-f63c-49c3-a760-f11b98d50aeb"], 
+    Cell[TextData[{
+     Cell[BoxData[
+      RowBox[{"generate_qua", "_script", 
+       RowBox[{"(", "prog", ")"}]}]], "InlineFormula",
+      FontSize->0.9 Inherited,ExpressionUUID->
+      "961200fc-6be3-42ee-8111-90e57aa92700"],
+     " builds + serializes"
+    }], "TableText",ExpressionUUID->"05f0f1e7-0abb-425c-832f-d553f404860f"], 
+    Cell["yes", "TableText",ExpressionUUID->
+     "3648da9f-235e-45a0-8119-5e11230f4207"]},
+   {Cell["2. Controller waveforms", "TableText",ExpressionUUID->
+     "fb817213-2f93-419d-aa5c-1d912454ab1a"], Cell[
+    "DAC I/Q samples, timing, demod windows", "TableText",ExpressionUUID->
+     "517848a7-a861-4caf-9aa0-c0215fed4435"], Cell[TextData[{
+     Cell[BoxData["QUAControllerSimulate"], "InlineFormula",
+      FontSize->0.9 Inherited,ExpressionUUID->
+      "3d78ca9c-ef9b-4a67-b8ba-710c7e1839f5"],
+     " (local)"
+    }], "TableText",ExpressionUUID->"7087d41b-a26a-41fb-8dad-e816e8b6ee71"], 
+    Cell[TextData[{
+     Cell[BoxData[
+      RowBox[{
+       RowBox[{"qmm", ".", "simulate"}], 
+       RowBox[{"(", ")"}]}]], "InlineFormula",
+      FontSize->0.9 Inherited,ExpressionUUID->
+      "b898543e-a5e8-47f7-b102-85b9963b53ea"],
+     ", via the qm-saas cloud"
+    }], "TableText",ExpressionUUID->"f354f6c9-838d-4669-99fb-a2e9a891924b"], 
+    Cell["yes, with a credential", "TableText",ExpressionUUID->
+     "6435ef60-459c-4a09-a8e1-7e97aef25f76"]},
+   {Cell["3. Physics curves", "TableText",ExpressionUUID->
+     "f2271886-324d-4e04-a076-3247a92a46cf"], Cell[TextData[{
+     "Rabi, ",
+     Cell[BoxData[
+      SubscriptBox[
+       StyleBox["T", "TI"], "1"]], "InlineFormula",
+      FontSize->0.9 Inherited,ExpressionUUID->
+      "7de2a5db-d64b-4250-88b5-c54e11987d90"],
+     ", Ramsey detuning"
+    }], "TableText",ExpressionUUID->"c5566cd6-af48-4a6d-bd53-bc558fbfb9e2"], 
+    Cell[TextData[{
+     Cell[BoxData["QUAControllerSimulate"], "InlineFormula",
+      FontSize->0.9 Inherited,ExpressionUUID->
+      "2a45f3f9-96c0-4fc4-a8dc-b19316f6cd25"],
+     " ",
+     Cell[BoxData["\[Rule]"], "InlineFormula",
+      FontSize->0.9 Inherited,ExpressionUUID->
+      "b17cdbe5-29f7-40ed-a136-119d77856822"],
+     " ",
+     Cell[BoxData["QUAPhysics"], "InlineFormula",
+      FontSize->0.9 Inherited,ExpressionUUID->
+      "09644b7f-0bb5-4983-a940-81b7327ad783"],
+     " (Lindblad)"
+    }], "TableText",ExpressionUUID->"b09e3670-6e23-4be4-b1dd-7b59114024b7"], 
+    Cell["none: the SDK has no qubit model", "TableText",ExpressionUUID->
+     "7b4c1558-4138-403c-9270-01c00e913b0c"], Cell[
+    "yes", "TableText",ExpressionUUID->"bf0ae6dd-34cc-43bd-bc62-2a5cd24e711e"]}
+  },
+  GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+  GridBoxDividers->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+  GridBoxItemSize->{"Columns" -> {
+      Scaled[0.2], 
+      Scaled[0.175], 
+      Scaled[0.175], 
+      Scaled[0.175], 
+      Scaled[0.175]}},
+  GridBoxSpacings->{"Columns" -> {{1.5}}, "Rows" -> {{0.8}}}]], "Text",
+ CellID->2073722686,ExpressionUUID->"a23bb03a-d206-4165-9360-c61d57e86045"],
+
+Cell[TextData[{
+ "The QUA SDK's ",
+ Cell[BoxData[
+  RowBox[{"simulate", 
+   RowBox[{"(", ")"}]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "cb05e9b3-c227-484b-a25c-0789fc7ac22d"],
+ " models the OPX's output waveforms, not a qubit, and it runs server-side, \
+so it cannot produce the physics curves of Tier 3 and cannot run with no \
+endpoint. The independent oracle at Tier 3 is therefore the ",
+ StyleBox["closed-form physics", "TI"],
+ ", not the SDK: we inject a known parameter, solve the master equation, fit \
+the curve, and require the fit to return the value we injected. That \
+inject-and-recover loop is the heart of this tutorial."
+}], "Text",
+ CellID->1370450921,ExpressionUUID->"171c7994-025e-4f31-9728-8b64b9290449"],
+
+Cell["The device under test", "Section",
+ CellID->1728409084,ExpressionUUID->"d1e0c410-c583-4b9d-bb71-47f307bc177c"],
+
+Cell[TextData[{
+ "With no hardware to read calibration from, we ",
+ StyleBox["define", "TI"],
+ " the device: a fixed-frequency transmon whose parameters are exactly those \
+measured on the real ",
+ Cell[BoxData["qA1"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "9695140d-ffd2-4e89-9179-0f538b9de9e8"],
+ " run, so the offline curves reproduce the hardware numbers by construction. \
+These are the values the fits below must recover."
+}], "Text",
+ CellID->2129122227,ExpressionUUID->"2d0b625c-cc09-46d9-b147-02e0192e14b9"],
+
+Cell[BoxData[
+ RowBox[{"Needs", "[", "\"\<WolframQuantumComputation`QUALink`\>\"", 
+  "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellID->1477033945,ExpressionUUID->"89fe5c3a-c4ff-4fcc-824d-a318ab280f90"],
+
+Cell[BoxData[
+ RowBox[{"Needs", "[", "\"\<WolframQuantumComputation`QUALink`\>\"", 
+  "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[1]:= ",
+ CellID->164913118,ExpressionUUID->"0a8e8e60-4dd1-47e0-aa7a-ec7cdd33aa14"],
+
+Cell[BoxData[
+ RowBox[{"Needs", "[", "\"\<WolframQuantumComputation`TransmonLab`\>\"", 
+  "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[2]:= ",
+ CellID->1937154924,ExpressionUUID->"394f585b-19c0-4f50-b470-fcb889fcdf49"],
+
+Cell["\<\
+The injected truth: peak Rabi rate, the three coherence times, and a \
+deliberate Ramsey detuning. Times are in seconds, rates in rad/s.\
+\>", "Text",
+ CellID->945325434,ExpressionUUID->"5984d12a-8f6c-4828-9bbd-a3202919b759"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"device", " ", "=", " ", 
+   RowBox[{"<|", "\n", "   ", 
+    RowBox[{
+     RowBox[{"\"\<OmegaMax\>\"", " ", "->", " ", 
+      RowBox[{"2", " ", "Pi", " ", "*", " ", "12.5*^6"}]}], ",", "\n", "   ", 
+     
+     RowBox[{"\"\<T1\>\"", "       ", "->", " ", "35.5*^-6"}], ",", "\n", 
+     "   ", 
+     RowBox[{"\"\<T2star\>\"", "   ", "->", " ", "34.0*^-6"}], ",", "\n", 
+     "   ", 
+     RowBox[{"\"\<T2echo\>\"", "   ", "->", " ", "41.6*^-6"}], ",", "\n", 
+     "   ", 
+     RowBox[{"\"\<Detuning\>\"", " ", "->", " ", 
+      RowBox[{"2", " ", "Pi", " ", "*", " ", "0.85*^6"}]}]}], "\n", "|>"}]}], 
+  ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[3]:= ",
+ CellID->208522248,ExpressionUUID->"6eeb735e-4e6b-4322-9bc2-d25ed7d6ecc9"],
+
+Cell["\<\
+A nominal drive envelope and its window. The shape is a placeholder Gaussian; \
+the physics is set by the parameters above, not by this curve.\
+\>", "Text",
+ CellID->320640136,ExpressionUUID->"e1c500b1-f0bd-4fb3-b0fa-05d7120ae49d"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"x180", " ", "=", " ", 
+   RowBox[{"Exp", "[", 
+    RowBox[{
+     RowBox[{"-", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"t", " ", "-", " ", "24"}], ")"}], "^", "2"}]}], "/", "200"}],
+     "]"}]}], ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[4]:= ",
+ CellID->560324074,ExpressionUUID->"cbf20cb0-c6ae-433d-8a6d-bbd437dff064"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"pulseT", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", " ", "0", ",", " ", "48"}], "}"}]}], ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[5]:= ",
+ CellID->1158499561,ExpressionUUID->"2ffee65a-2778-406a-804c-d7dae4af56fe"],
+
+Cell[TextData[{
+ "A flat (square) drive envelope, used only for Power Rabi below. With a \
+constant envelope the rotation angle is exactly ",
+ Cell[BoxData[
+  RowBox[{
+   SubscriptBox["\[CapitalOmega]", 
+    StyleBox["max",
+     FontSlant->"Plain"]], "\[ThinSpace]", 
+   StyleBox["a", "TI"], "\[ThinSpace]", 
+   StyleBox["\[Tau]", "TI"]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "eb5aa3fd-aee0-4fdb-83db-066e1e765833"],
+ ", which makes the Rabi recovery a clean closed-form check; the Gaussian \
+shape matters for leakage on hardware but not for this population-level fit."
+}], "Text",
+ CellID->1791376566,ExpressionUUID->"3933b8f9-ff99-4ef8-b582-4400408cfda2"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"flat", " ", "=", " ", "1"}], ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[6]:= ",
+ CellID->1730940878,ExpressionUUID->"c5eb40d0-90d5-4e3a-947e-bdf8be213a7c"],
+
+Cell["\<\
+A small helper to assert a recovered value matches the injected one, so each \
+section ends in a check rather than a number to eyeball.\
+\>", "Text",
+ CellID->234207732,ExpressionUUID->"3213d448-a8a8-461c-b272-1a4063ea374c"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"recovered", "[", 
+   RowBox[{"label_", ",", " ", "got_", ",", " ", "want_", ",", " ", 
+    RowBox[{"relTol_", ":", " ", "0.1"}]}], "]"}], " ", ":=", "\n", "  ", 
+  RowBox[{"<|", 
+   RowBox[{
+    RowBox[{"\"\<Quantity\>\"", " ", "->", " ", "label"}], ",", " ", 
+    RowBox[{"\"\<Recovered\>\"", " ", "->", " ", "got"}], ",", " ", 
+    RowBox[{"\"\<Injected\>\"", " ", "->", " ", "want"}], ",", "\n", "    ", 
+    RowBox[{"\"\<RelErr\>\"", " ", "->", " ", 
+     RowBox[{"Abs", "[", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"got", " ", "-", " ", "want"}], ")"}], "/", "want"}], "]"}]}],
+     ",", " ", 
+    RowBox[{"\"\<Pass\>\"", " ", "->", " ", 
+     RowBox[{
+      RowBox[{"Abs", "[", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"got", " ", "-", " ", "want"}], ")"}], "/", "want"}], "]"}], 
+      " ", "<", " ", "relTol"}]}]}], "|>"}]}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[7]:= ",
+ CellID->172241097,ExpressionUUID->"686fcdf4-6634-4176-89b0-095c855a0cd4"],
+
+Cell["Tier 1: the emitted program is valid QUA", "Section",
+ CellID->1528447020,ExpressionUUID->"32a6fba2-7b0e-4e01-b521-e5817d2c2fcc"],
+
+Cell[TextData[{
+ "Every protocol below is one ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAProgram"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAProgram", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "8e8ef127-bd38-48e7-bc79-48f25cde7042"],
+ ". Before simulating anything, note that the emitted Python is the same \
+artifact the hardware tutorial ships to the cloud. Build a Power Rabi program \
+and look at its emission."
+}], "Text",
+ CellID->419490180,ExpressionUUID->"b262e25e-07a4-4995-a553-75c9021e6334"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"rabiProg", " ", "=", " ", 
+   RowBox[{"QUAProgram", "[", "\n", "   ", 
+    RowBox[{
+     RowBox[{"\"\<Qubit\>\"", "     ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"5.105*^9", ",", " ", "flat", ",", " ", "pulseT"}], "}"}]}], ",",
+      "\n", "   ", 
+     RowBox[{"\"\<Resonator\>\"", " ", "->", " ", "6.012*^9"}], ",", "\n", 
+     "   ", 
+     RowBox[{"\"\<Amplitude\>\"", " ", "->", " ", 
+      RowBox[{"Range", "[", 
+       RowBox[{"0.", ",", " ", "1.", ",", " ", "0.05"}], "]"}]}], ",", "\n", 
+     "   ", 
+     RowBox[{"\"\<Averages\>\"", "  ", "->", " ", "200"}]}], "]"}]}], 
+  ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[8]:= ",
+ CellID->459718093,ExpressionUUID->"e407a536-628a-4dd8-bb41-73fc763c53bb"],
+
+Cell[BoxData[
+ RowBox[{"rabiProg", "[", "\"\<Python\>\"", "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[9]:= ",
+ CellID->1033036918,ExpressionUUID->"6d0f148c-3878-49f2-9125-5d18b1fff29b"],
+
+Cell[TextData[{
+ "This string is a complete ",
+ Cell["qm.qua", "InlineCode",ExpressionUUID->
+  "26d68c8d-bfb3-47fc-9690-f413ae0fa5d1"],
+ " program. The emission-tier check (Tier 1) is that it builds and serializes \
+under the SDK via ",
+ Cell[BoxData[
+  RowBox[{"generate_qua", "_script", 
+   RowBox[{"(", "prog", ")"}]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "2ee10608-1d34-4c7a-9694-bba7eade757d"],
+ "; that runs offline today and is exercised by ",
+ Cell["Tests/EmittedPythonExecTests.wl", "InlineCode",ExpressionUUID->
+  "2661ee68-5e98-42e7-b2a0-0136b09a5112"],
+ ". The controller-waveform check (Tier 2) overlays ",
+ Cell[BoxData["QUAControllerSimulate"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "8b5bea06-ef93-49b8-8acb-6693a3b64c5f"],
+ "'s DAC samples on ",
+ Cell[BoxData[
+  RowBox[{
+   RowBox[{"qmm", ".", "simulate"}], 
+   RowBox[{"(", ")"}]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "3663c632-cf1c-4270-b8e1-6b77f292232b"],
+ "'s and asserts they agree; it needs a reachable controller, which the \
+qm-saas cloud now provides (the local-only diff is gated in ",
+ Cell["Tests/PhysicsContractTests.wl", "InlineCode",ExpressionUUID->
+  "b255ce71-3025-41c2-8441-5762741ee9ec"],
+ " Section F). Neither tier needs a qubit model, which is why both can lean \
+on the SDK. The next section runs that Tier-2 check against qm-saas; the rest \
+of the tutorial is Tier 3, where the SDK has nothing to say and the physics \
+does."
+}], "Text",
+ CellID->866890859,ExpressionUUID->"c61c6f03-942c-4f6b-8678-9e91363f074a"],
+
+Cell["Tier 2: the controller waveforms, faithfully", "Section",
+ CellID->525523923,ExpressionUUID->"a79e3de4-fb8c-4f9c-9315-57dc85e23235"],
+
+Cell[TextData[{
+ "Between the emitted program and the qubit's response sit the DAC waveforms \
+the OPX would actually play. ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAControllerSimulate"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAControllerSimulate", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "4a0fe711-4c0e-46bc-b1d5-f2ec4baf16f9"],
+ " returns them on a bare kernel, with no network: the same local executor \
+the physics sections lean on, read here for the samples themselves. Take a \
+small program whose drive sits inside the controller's output range."
+}], "Text",
+ CellID->256178540,ExpressionUUID->"778cfd24-b388-4036-9a99-f48d6c17ae51"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"waveProg", " ", "=", " ", 
+   RowBox[{"QUAProgram", "[", "\n", "   ", 
+    RowBox[{
+     RowBox[{"\"\<Qubit\>\"", "     ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"5.105*^9", ",", " ", "0.4", ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"t", ",", " ", "0", ",", " ", "48"}], "}"}]}], "}"}]}], ",", 
+     "\n", "   ", 
+     RowBox[{"\"\<Resonator\>\"", " ", "->", " ", "6.012*^9"}], ",", "\n", 
+     "   ", 
+     RowBox[{"\"\<Amplitude\>\"", " ", "->", " ", 
+      RowBox[{"Range", "[", 
+       RowBox[{"0.", ",", " ", "0.49", ",", " ", "0.07"}], "]"}]}], ",", "\n",
+      "   ", 
+     RowBox[{"\"\<Averages\>\"", "  ", "->", " ", "200"}]}], "]"}]}], 
+  ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[10]:= ",
+ CellID->909471688,ExpressionUUID->"fbcd8685-c137-47e5-9eb7-a19546042708"],
+
+Cell["The local executor renders one I/Q time series per element.", "Text",
+ CellID->280498120,ExpressionUUID->"0f5a3798-b1ce-4715-9fbf-9a4a91b0b315"],
+
+Cell[BoxData[
+ RowBox[{"Keys", " ", "@", " ", 
+  RowBox[{
+   RowBox[{"QUAControllerSimulate", "[", "waveProg", "]"}], 
+   "[", "\"\<AnalogOutputs\>\"", "]"}]}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[11]:= ",
+ CellID->114882444,ExpressionUUID->"b2fe85a5-8d4f-4759-9944-fe2cc50b6dd5"],
+
+Cell[TextData[{
+ "That executor is drift-immune and needs nothing but a kernel, but it is \
+permissive: it renders any envelope QUALink can compile, including ones a \
+real controller would refuse. The genuine OPX compiler is stricter, and \
+qm-saas runs it in the cloud. A ",
+ Cell[BoxData["\"\<Simulator\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "947b1fb8-2482-4166-9805-f37ee2645a71"],
+ "-mode ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAConnect"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAConnect", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "dd2dab40-a272-405c-ae23-03c3a25fe716"],
+ " routes the same program's waveform synthesis through that real compiler; \
+the login is supplied once by ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUASimulatorCredential"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUASimulatorCredential", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "eb87f7fc-9e5f-4a1e-bd10-7c00868d3973"],
+ ", and the result tags its own provenance."
+}], "Text",
+ CellID->664384155,ExpressionUUID->"34d9d4ce-9418-4cbe-9d66-3919d0b836e0"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"QUAControllerSimulate", "[", 
+   RowBox[{
+    RowBox[{"QUAConnect", "[", 
+     RowBox[{"\"\<Mode\>\"", " ", "->", " ", "\"\<Simulator\>\""}], "]"}], ",",
+     " ", "waveProg"}], "]"}], "[", "\"\<Source\>\"", "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellID->209778917,ExpressionUUID->"29342094-03aa-4e86-a07b-f33dd66ef7c8"],
+
+Cell[TextData[{
+ "What qm-saas buys is one thing, stated plainly: a hardware-faithful \
+waveform oracle with no OPX on the bench. The local path returns what QUALink \
+",
+ StyleBox["thinks", "TI"],
+ " the controller emits; qm-saas returns what the real controller ",
+ StyleBox["accepts and emits", "TI"],
+ ": it validates the config against the device, rejecting (for example) a \
+drive sample outside the DAC range ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["[",
+    SpanMaxSize->1], 
+   RowBox[{
+    RowBox[{"-", "0.5"}], ",", "0.5"}], 
+   StyleBox["]",
+    SpanMaxSize->1]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "4412b6e8-62c8-4bb7-8c99-2d4580ede0b9"],
+ " that the local executor passes straight through, and hands back the \
+compiler's own samples. That is exactly the Tier-2 cross-check the table \
+above marked \"needs a reachable endpoint\": qm-saas is the endpoint, in the \
+cloud, so the waveform tier now costs a credential, not a local QMM. It stays \
+control-electronics only (still no qubit), so the physics of every section \
+below remains the solver's job."
+}], "Text",
+ CellID->1171984781,ExpressionUUID->"2d6ce7d1-e7c6-43da-9a62-352369986541"],
+
+Cell[TextData[{
+ "Power Rabi: recover the ",
+ Cell[BoxData["\[Pi]"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "c3129960-2e9a-40f5-84a3-64ceceb5112b"],
+ " pulse"
+}], "Section",
+ CellID->754099734,ExpressionUUID->"79c8973f-ce09-41c2-ba48-bf91fea958a0"],
+
+Cell[TextData[{
+ "Sweep the drive amplitude, solve the qubit's response, and the \
+excited-state population traces a cosine in the rotation angle. We simulate \
+the program locally, then hand the waveform timeline to ",
+ Cell[BoxData["QUAPhysics"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "9d536820-6d33-4a3b-9900-0a929c1654ff"],
+ " with the device's ",
+ Cell[BoxData["OmegaMax"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "63269bcd-6afe-4357-835b-8e1a7c544992"],
+ "."
+}], "Text",
+ CellID->1487711836,ExpressionUUID->"8af6210b-1c21-4eaa-bf95-44c30fd3d495"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"rabiSim", " ", "=", " ", 
+   RowBox[{"QUAControllerSimulate", "[", 
+    RowBox[{"rabiProg", ",", " ", 
+     RowBox[{"\"\<DurationCycles\>\"", " ", "->", " ", "80"}]}], "]"}]}], 
+  ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[12]:= ",
+ CellID->601149219,ExpressionUUID->"71c27519-c7d0-4e96-9fd1-052c43a51d43"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"rabiPhys", " ", "=", " ", 
+   RowBox[{"QUAPhysics", "[", 
+    RowBox[{"rabiSim", ",", "\n", "   ", 
+     RowBox[{"\"\<OmegaMax\>\"", " ", "->", " ", 
+      RowBox[{"device", "[", "\"\<OmegaMax\>\"", "]"}]}], ",", " ", 
+     RowBox[{"\"\<T1\>\"", " ", "->", " ", 
+      RowBox[{"device", "[", "\"\<T1\>\"", "]"}]}], ",", "\n", "   ", 
+     RowBox[{"\"\<T2\>\"", " ", "->", " ", 
+      RowBox[{"device", "[", "\"\<T2star\>\"", "]"}]}], ",", " ", 
+     RowBox[{"\"\<Model\>\"", " ", "->", " ", "\"\<QubitOnly\>\""}]}], 
+    "]"}]}], ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[13]:= ",
+ CellID->2086900942,ExpressionUUID->"9cf16964-5ea2-4cc0-b019-7b42e26e9c2a"],
+
+Cell["The excited-state population versus swept amplitude.", "Text",
+ CellID->1143765953,ExpressionUUID->"01a0ee73-7d46-4454-815f-62e92a098358"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"rabiP1", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"rabiPhys", "[", "\"\<Populations\>\"", "]"}], "[", "\"\<1\>\"", 
+    "]"}]}], ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[14]:= ",
+ CellID->1153119597,ExpressionUUID->"4081668a-30fe-4b61-b1fc-980efd213fe7"],
+
+Cell[BoxData[
+ RowBox[{"ListLinePlot", "[", 
+  RowBox[{
+   RowBox[{"Transpose", "[", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"rabiProg", "[", "\"\<SweepValues\>\"", "]"}], ",", " ", 
+      "rabiP1"}], "}"}], "]"}], ",", "\n", "   ", 
+   RowBox[{"PlotRange", " ", "->", " ", "All"}], ",", " ", 
+   RowBox[{"Frame", " ", "->", " ", "True"}], ",", "\n", "   ", 
+   RowBox[{"FrameLabel", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"\"\<drive amplitude (a.u.)\>\"", ",", 
+      " ", "\"\<P(excited)\>\""}], "}"}]}], ",", "\n", "   ", 
+   RowBox[{"PlotLabel", " ", "->", " ", "\"\<Power Rabi\>\""}]}], 
+  "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[15]:= ",
+ CellID->1407854865,ExpressionUUID->"ea8000d2-3939-4ce3-b7db-a0525d594d2b"],
+
+Cell[TextData[{
+ "For a constant-envelope drive of fixed duration, the rotation angle is \
+linear in amplitude, so ",
+ Cell[BoxData[
+  RowBox[{
+   SubscriptBox[
+    StyleBox["P", "TI"], "1"], 
+   StyleBox["(",
+    SpanMaxSize->1], 
+   StyleBox["a", "TI"], 
+   StyleBox[")",
+    SpanMaxSize->1], "=", 
+   SuperscriptBox[
+    StyleBox["sin",
+     FontSlant->"Plain"], "2"], "\[ThinSpace]", 
+   StyleBox["(",
+    SpanMaxSize->1], 
+   RowBox[{
+    FractionBox["1", "2"], "\[ThinSpace]", 
+    SubscriptBox["\[CapitalOmega]", 
+     StyleBox["max",
+      FontSlant->"Plain"]], "\[ThinSpace]", 
+    StyleBox["a", "TI"], "\[ThinSpace]", 
+    StyleBox["\[Tau]", "TI"]}], 
+   StyleBox[")",
+    SpanMaxSize->1]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "f8b6ca89-6df6-4dbf-ae42-08f2560dc347"],
+ ". Fit that and read off the amplitude that lands a full ",
+ Cell[BoxData["\[Pi]"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "582eda1a-883e-42cc-828d-3e9036538bff"],
+ " rotation, ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["a", "TI"], "\[Pi]"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "51c599b3-5b51-4c2b-b5d2-d9a70396cc08"],
+ ", where the population first returns to a peak. The fit's angular frequency \
+in ",
+ Cell[BoxData[
+  StyleBox["a", "TI"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "74244bb9-0aba-461f-b8aa-10fc2219ef0e"],
+ " is ",
+ Cell[BoxData[
+  RowBox[{
+   SubscriptBox["\[CapitalOmega]", 
+    StyleBox["max",
+     FontSlant->"Plain"]], 
+   StyleBox["\[Tau]", "TI"]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "9d282d6f-c15f-4539-8aae-eae097ba16a6"],
+ "."
+}], "Text",
+ CellID->1529078487,ExpressionUUID->"fd7f94d2-dd5a-485e-a125-65ba2de62235"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"rabiFit", " ", "=", " ", 
+   RowBox[{"NonlinearModelFit", "[", "\n", "   ", 
+    RowBox[{
+     RowBox[{"Transpose", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"rabiProg", "[", "\"\<SweepValues\>\"", "]"}], ",", " ", 
+        "rabiP1"}], "}"}], "]"}], ",", "\n", "   ", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"1", " ", "-", " ", 
+        RowBox[{"Cos", "[", 
+         RowBox[{"w", " ", "x"}], "]"}]}], ")"}], "/", "2"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"{", 
+       RowBox[{"w", ",", " ", "3"}], "}"}], "}"}], ",", " ", "x"}], "]"}]}], 
+  ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[16]:= ",
+ CellID->732087007,ExpressionUUID->"c7b5eba5-6531-4799-83ea-3d3ec5a94493"],
+
+Cell[TextData[{
+ "The simulated pulse window is 48 ns, so the injected angular rate in \
+amplitude is ",
+ Cell[BoxData[
+  RowBox[{
+   SubscriptBox["\[CapitalOmega]", 
+    StyleBox["max",
+     FontSlant->"Plain"]], 
+   StyleBox["\[Tau]", "TI"]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "1fa37df4-768c-40df-9503-2cc64afe5d35"],
+ ". Recover it."
+}], "Text",
+ CellID->624055607,ExpressionUUID->"6a1ae179-a52c-48eb-b466-066a0fd0fc8a"],
+
+Cell[BoxData[
+ RowBox[{"recovered", "[", 
+  RowBox[{"\"\<Rabi OmegaMax*tau (rad)\>\"", ",", "\n", "   ", 
+   RowBox[{"w", " ", "/.", " ", 
+    RowBox[{"rabiFit", "[", "\"\<BestFitParameters\>\"", "]"}]}], ",", "\n", 
+   "   ", 
+   RowBox[{
+    RowBox[{"device", "[", "\"\<OmegaMax\>\"", "]"}], " ", "*", " ", 
+    "48*^-9"}]}], "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[17]:= ",
+ CellID->2021238907,ExpressionUUID->"a06e8afd-1fda-4050-8240-4cc569bb6495"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["T", "TI"], "1"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "a27d99f4-11ba-439b-a478-c02fdecf6a06"],
+ ": recover the relaxation time"
+}], "Section",
+ CellID->671854562,ExpressionUUID->"6be10d31-3e51-407b-a92c-9cc48c315c65"],
+
+Cell[TextData[{
+ "Prepare the excited state, wait, and watch the population decay. We inject ",
+ Cell[BoxData["T1"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "1da4a7e7-5d8e-4ed9-9a57-cbb871737be0"],
+ " and require the fit to return it. The wait values are nanoseconds; the \
+solver receives them as nanoseconds, so a unit slip anywhere in the chain \
+would move the recovered ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["T", "TI"], "1"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "beaf79df-b217-4d43-b353-ec889425d63b"],
+ " by that factor and fail the check."
+}], "Text",
+ CellID->1708904927,ExpressionUUID->"851240e5-4afd-4a8f-b3f0-7b797763599b"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"t1Prog", " ", "=", " ", 
+   RowBox[{"QUAProgram", "[", "\n", "   ", 
+    RowBox[{
+     RowBox[{"\"\<Qubit\>\"", "     ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"5.105*^9", ",", " ", "x180", ",", " ", "pulseT"}], "}"}]}], ",",
+      "\n", "   ", 
+     RowBox[{"\"\<Resonator\>\"", " ", "->", " ", "6.012*^9"}], ",", "\n", 
+     "   ", 
+     RowBox[{"\"\<Wait\>\"", "      ", "->", " ", 
+      RowBox[{"Range", "[", 
+       RowBox[{"2000", ",", " ", "150000", ",", " ", "8000"}], "]"}]}], ",", 
+     "\n", "   ", 
+     RowBox[{"\"\<Averages\>\"", "  ", "->", " ", "200"}]}], "]"}]}], 
+  ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[18]:= ",
+ CellID->1956548963,ExpressionUUID->"c2cac755-7162-4065-8960-ebf0c1090d7b"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"t1Sim", " ", "=", " ", 
+   RowBox[{"QUAControllerSimulate", "[", 
+    RowBox[{"t1Prog", ",", " ", 
+     RowBox[{"\"\<DurationCycles\>\"", " ", "->", " ", "40000"}]}], "]"}]}], 
+  ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[19]:= ",
+ CellID->1762720937,ExpressionUUID->"45639ac1-f1d1-47c9-8bc5-9859a7000d0a"],
+
+Cell[TextData[{
+ "Start in the excited state and let it relax (no drive: ",
+ Cell[BoxData[
+  RowBox[{"OmegaMax", " ", "->", " ", "0"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "f403c391-edd6-448a-bd25-2bd2a27401bc"],
+ ")."
+}], "Text",
+ CellID->388868767,ExpressionUUID->"8f350c68-01f8-4942-84e2-b42102fcab0d"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"t1Phys", " ", "=", " ", 
+   RowBox[{"QUAPhysics", "[", 
+    RowBox[{"t1Sim", ",", " ", 
+     RowBox[{"\"\<OmegaMax\>\"", " ", "->", " ", "0"}], ",", "\n", "   ", 
+     RowBox[{"\"\<T1\>\"", " ", "->", " ", 
+      RowBox[{"device", "[", "\"\<T1\>\"", "]"}]}], ",", " ", 
+     RowBox[{"\"\<T2\>\"", " ", "->", " ", 
+      RowBox[{"2", " ", 
+       RowBox[{"device", "[", "\"\<T1\>\"", "]"}]}]}], ",", "\n", "   ", 
+     RowBox[{"\"\<Model\>\"", " ", "->", " ", "\"\<QubitOnly\>\""}], ",", " ", 
+     RowBox[{"\"\<InitialState\>\"", " ", "->", " ", "\"\<Excited\>\""}]}], 
+    "]"}]}], ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[20]:= ",
+ CellID->883174433,ExpressionUUID->"5bd973b8-a052-4c00-91f2-89af70d655be"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"t1Wait", " ", "=", " ", 
+   RowBox[{"t1Phys", "[", "\"\<SweepValues\>\"", "]"}]}], ";", " ", 
+  RowBox[{"t1P1", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"t1Phys", "[", "\"\<Populations\>\"", "]"}], "[", "\"\<1\>\"", 
+    "]"}]}], ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[21]:= ",
+ CellID->1323376091,ExpressionUUID->"23b6d5bf-65c7-4056-b71c-bd7d8228029d"],
+
+Cell[BoxData[
+ RowBox[{"ListLinePlot", "[", 
+  RowBox[{
+   RowBox[{"Transpose", "[", 
+    RowBox[{"{", 
+     RowBox[{"t1Wait", ",", " ", "t1P1"}], "}"}], "]"}], ",", " ", 
+   RowBox[{"PlotRange", " ", "->", " ", "All"}], ",", " ", 
+   RowBox[{"Frame", " ", "->", " ", "True"}], ",", "\n", "   ", 
+   RowBox[{"FrameLabel", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"\"\<wait (ns)\>\"", ",", " ", "\"\<P(excited)\>\""}], "}"}]}], ",",
+    " ", 
+   RowBox[{"PlotLabel", " ", "->", " ", "\"\<T1 relaxation\>\""}]}], 
+  "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[22]:= ",
+ CellID->1633196076,ExpressionUUID->"ef073799-cb5d-4a81-ad71-83f8e51917cd"],
+
+Cell[TextData[{
+ "Fit a single exponential in microseconds and recover ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["T", "TI"], "1"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "510cc83c-a51f-4859-b859-8073012998f3"],
+ "."
+}], "Text",
+ CellID->1918796054,ExpressionUUID->"c628a741-424f-4e0e-bfc6-1be8fb9aae9d"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"t1Fit", " ", "=", " ", 
+   RowBox[{"NonlinearModelFit", "[", 
+    RowBox[{
+     RowBox[{"Transpose", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"t1Wait", "/", "1000."}], ",", " ", "t1P1"}], "}"}], "]"}], ",",
+      "\n", "   ", 
+     RowBox[{"a", " ", 
+      RowBox[{"Exp", "[", 
+       RowBox[{
+        RowBox[{"-", "x"}], "/", "tau"}], "]"}]}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"a", ",", " ", "1"}], "}"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"tau", ",", " ", "30"}], "}"}]}], "}"}], ",", " ", "x"}], 
+    "]"}]}], ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[23]:= ",
+ CellID->1296652793,ExpressionUUID->"7faf4f8c-4375-4ad7-946c-e7d5f66b14c0"],
+
+Cell[BoxData[
+ RowBox[{"recovered", "[", 
+  RowBox[{"\"\<T1 (us)\>\"", ",", " ", 
+   RowBox[{"tau", " ", "/.", " ", 
+    RowBox[{"t1Fit", "[", "\"\<BestFitParameters\>\"", "]"}]}], ",", " ", 
+   RowBox[{
+    RowBox[{"device", "[", "\"\<T1\>\"", "]"}], "/", "1.*^-6"}]}], 
+  "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[24]:= ",
+ CellID->558600750,ExpressionUUID->"0126a38e-a1a8-408e-965c-0687eaaaf672"],
+
+Cell[TextData[{
+ "Ramsey: recover the detuning and ",
+ Cell[BoxData[
+  SubsuperscriptBox[
+   StyleBox["T", "TI"], "2", "*"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "0b58e710-2a42-4769-8b4c-68fe69f61d97"]
+}], "Section",
+ CellID->1813626848,ExpressionUUID->"b0f4db9e-435a-408d-a2d5-f5e5d44dd007"],
+
+Cell[TextData[{
+ "Two ",
+ Cell[BoxData[
+  RowBox[{"\[Pi]", "/", "2"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "80dd548a-8339-4515-ac10-0ad2625ae426"],
+ " pulses with a wait between them. Off resonance by ",
+ Cell[BoxData["\[CapitalDelta]"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "11a13d98-2787-434c-9a1c-c3ffd380909d"],
+ ", the population oscillates at ",
+ Cell[BoxData["\[CapitalDelta]"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "3daa0175-a94b-4167-8ef2-21e9fb287bb5"],
+ " under an envelope that decays at ",
+ Cell[BoxData[
+  SubsuperscriptBox[
+   StyleBox["T", "TI"], "2", "*"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "2d7b4e0e-aabc-445b-a33f-74d9848e6c45"],
+ ". We inject both and recover both: the fringe frequency must come back as \
+the detuning, which is the direct check on the \"Frequency is a detuning \
+around the IF\" semantics."
+}], "Text",
+ CellID->379893716,ExpressionUUID->"d17bd80d-7f1e-4bbe-a619-fb9807fc86f4"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ramseyProg", " ", "=", " ", 
+   RowBox[{"QUAProgram", "[", "\n", "   ", 
+    RowBox[{
+     RowBox[{"\"\<Qubit\>\"", "     ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"5.105*^9", ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"x180", ",", " ", "\"\<Wait\>\"", ",", " ", "x180"}], 
+         "}"}]}], "}"}]}], ",", "\n", "   ", 
+     RowBox[{"\"\<Resonator\>\"", " ", "->", " ", "6.012*^9"}], ",", "\n", 
+     "   ", 
+     RowBox[{"\"\<Wait\>\"", "      ", "->", " ", 
+      RowBox[{"Range", "[", 
+       RowBox[{"0", ",", " ", "8000", ",", " ", "100"}], "]"}]}], ",", "\n", 
+     "   ", 
+     RowBox[{"\"\<Averages\>\"", "  ", "->", " ", "200"}]}], "]"}]}], 
+  ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[25]:= ",
+ CellID->1891584335,ExpressionUUID->"294c7951-1b9c-4fba-a8e8-895567fc3245"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ramseySim", " ", "=", " ", 
+   RowBox[{"QUAControllerSimulate", "[", 
+    RowBox[{"ramseyProg", ",", " ", 
+     RowBox[{"\"\<DurationCycles\>\"", " ", "->", " ", "2300"}]}], "]"}]}], 
+  ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[26]:= ",
+ CellID->1534693862,ExpressionUUID->"a6c436c1-87df-4c47-8b8f-b0f9dc4722dc"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ramseyPhys", " ", "=", " ", 
+   RowBox[{"QUAPhysics", "[", 
+    RowBox[{"ramseySim", ",", "\n", "   ", 
+     RowBox[{"\"\<OmegaMax\>\"", " ", "->", " ", 
+      RowBox[{"device", "[", "\"\<OmegaMax\>\"", "]"}]}], ",", " ", 
+     RowBox[{"\"\<T1\>\"", " ", "->", " ", 
+      RowBox[{"device", "[", "\"\<T1\>\"", "]"}]}], ",", "\n", "   ", 
+     RowBox[{"\"\<T2\>\"", " ", "->", " ", 
+      RowBox[{"device", "[", "\"\<T2star\>\"", "]"}]}], ",", " ", 
+     RowBox[{"\"\<DetuningQubit\>\"", " ", "->", " ", 
+      RowBox[{"device", "[", "\"\<Detuning\>\"", "]"}]}], ",", "\n", "   ", 
+     RowBox[{"\"\<Model\>\"", " ", "->", " ", "\"\<QubitOnly\>\""}]}], 
+    "]"}]}], ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[27]:= ",
+ CellID->1437244661,ExpressionUUID->"872fdb10-ccee-47b6-801a-9ad6c222e320"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ramWait", " ", "=", " ", 
+   RowBox[{"ramseyPhys", "[", "\"\<SweepValues\>\"", "]"}]}], ";", " ", 
+  RowBox[{"ramP1", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"ramseyPhys", "[", "\"\<Populations\>\"", "]"}], "[", "\"\<1\>\"",
+     "]"}]}], ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[28]:= ",
+ CellID->172915506,ExpressionUUID->"e9f44197-ceea-4172-8674-7c375055b50f"],
+
+Cell[BoxData[
+ RowBox[{"ListLinePlot", "[", 
+  RowBox[{
+   RowBox[{"Transpose", "[", 
+    RowBox[{"{", 
+     RowBox[{"ramWait", ",", " ", "ramP1"}], "}"}], "]"}], ",", " ", 
+   RowBox[{"PlotRange", " ", "->", " ", "All"}], ",", " ", 
+   RowBox[{"Frame", " ", "->", " ", "True"}], ",", "\n", "   ", 
+   RowBox[{"FrameLabel", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"\"\<wait (ns)\>\"", ",", " ", "\"\<P(excited)\>\""}], "}"}]}], ",",
+    " ", 
+   RowBox[{"PlotLabel", " ", "->", " ", "\"\<Ramsey fringes\>\""}]}], 
+  "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[29]:= ",
+ CellID->1482296465,ExpressionUUID->"23c8eb75-4e84-4b49-969b-dec7405cc860"],
+
+Cell[TextData[{
+ "Fit a cosine and read off the fringe frequency. Time is in microseconds, so \
+the recovered ",
+ Cell[BoxData["fr"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "e1159ab1-6198-440e-80c6-82b0feb1ccdb"],
+ " is in MHz; it must equal the detuning we injected. This is the end-to-end \
+check that a \"Frequency\" sweep is a detuning around the element IF, carried \
+all the way through the solver."
+}], "Text",
+ CellID->487083710,ExpressionUUID->"dc9c2b17-9aff-4907-9ac2-94079c12441f"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ramseyFit", " ", "=", " ", 
+   RowBox[{"NonlinearModelFit", "[", 
+    RowBox[{
+     RowBox[{"Transpose", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"ramWait", "/", "1000."}], ",", " ", "ramP1"}], "}"}], "]"}], 
+     ",", "\n", "   ", 
+     RowBox[{"ofs", " ", "+", " ", 
+      RowBox[{"amp", " ", 
+       RowBox[{"Cos", "[", 
+        RowBox[{"2", " ", "Pi", " ", "fr", " ", "x"}], "]"}]}]}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"ofs", ",", " ", "0.3"}], "}"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"amp", ",", " ", "0.3"}], "}"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"fr", ",", " ", "0.85"}], "}"}]}], "}"}], ",", " ", "x"}], 
+    "]"}]}], ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[30]:= ",
+ CellID->338814553,ExpressionUUID->"525d1684-de15-42e0-9168-b3df40662f9c"],
+
+Cell[TextData[{
+ "The injected detuning in MHz (a frequency, so ",
+ Cell[BoxData[
+  RowBox[{"\[CapitalDelta]", "/", "2", "\[Pi]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "86059f77-e4b3-4591-9890-945a0dbffeda"],
+ ")."
+}], "Text",
+ CellID->1810284258,ExpressionUUID->"9042cc3b-787a-421f-bcc3-256be39b532f"],
+
+Cell[BoxData[
+ RowBox[{"recovered", "[", 
+  RowBox[{"\"\<Ramsey detuning (MHz)\>\"", ",", "\n", "   ", 
+   RowBox[{"Abs", "[", 
+    RowBox[{"fr", " ", "/.", " ", 
+     RowBox[{"ramseyFit", "[", "\"\<BestFitParameters\>\"", "]"}]}], "]"}], ",",
+    "\n", "   ", 
+   RowBox[{
+    RowBox[{"device", "[", "\"\<Detuning\>\"", "]"}], "/", 
+    RowBox[{"(", 
+     RowBox[{"2", " ", "Pi", " ", "*", " ", "1.*^6"}], ")"}]}]}], 
+  "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellLabel->"In[31]:= ",
+ CellID->1650753416,ExpressionUUID->"2acd7549-d746-4e32-ae35-b31348182290"],
+
+Cell[TextData[{
+ "The fringe envelope decays at ",
+ Cell[BoxData[
+  SubsuperscriptBox[
+   StyleBox["T", "TI"], "2", "*"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "0019d126-38f2-4316-8869-f0d53ffd6e42"],
+ ", but reading a clean ",
+ Cell[BoxData[
+  SubsuperscriptBox[
+   StyleBox["T", "TI"], "2", "*"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "79f562bd-3701-4235-808e-c7167ee7add8"],
+ " off it is not a population-solver job: it needs calibrated ",
+ Cell[BoxData[
+  RowBox[{"\[Pi]", "/", "2"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "33331f99-0838-4a47-8cdb-ff48923584d5"],
+ " pulses (so the contrast is set by the device, not by the placeholder \
+envelope) and waits out to a few ",
+ Cell[BoxData[
+  SubsuperscriptBox[
+   StyleBox["T", "TI"], "2", "*"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "9614c765-e3e1-453d-8f0c-7d8a426d0b98"],
+ " with deep averaging, exactly the regime the hardware tutorial runs in. \
+Offline we pin the detuning, which the fit determines precisely from the \
+fringe spacing alone; the dephasing time is a hardware measurement."
+}], "Text",
+ CellID->1474929029,ExpressionUUID->"41b57a38-f14a-4687-a9bc-a4412d95bb95"],
+
+Cell["\<\
+The boundary of offline: four protocols that need more than the population \
+solver\
+\>", "Section",
+ CellID->1540559639,ExpressionUUID->"4e4e85fb-947b-4618-91d9-ec45333eadf8"],
+
+Cell[TextData[{
+ "The hardware tutorial runs six protocols. Three of them, above, are fully \
+offline and self-checking: Power Rabi, ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["T", "TI"], "1"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "0b94c301-0578-4b42-a7db-e00c63efd285"],
+ ", and the Ramsey detuning are coherent or dissipative dynamics the Lindblad \
+population solver reproduces exactly, so we can inject a parameter and \
+require the fit to return it. The other three, plus the Ramsey dephasing \
+time, sit outside what an offline population solver can honestly deliver, and \
+it is worth being precise about why rather than shipping a cell that only \
+looks like a measurement."
+}], "Text",
+ CellID->512852035,ExpressionUUID->"de7142fd-0a51-4727-82df-d92c404730c4"],
+
+Cell[TextData[{
+ StyleBox["Hahn echo", "TI"],
+ " (",
+ Cell[BoxData[
+  RowBox[{"\[Pi]", "/", "2"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "e5e17252-f957-4e9a-b57f-4cab41807fea"],
+ ", wait, ",
+ Cell[BoxData["\[Pi]"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "498a013d-818e-48c6-945a-4c362feb2871"],
+ ", wait, ",
+ Cell[BoxData[
+  RowBox[{"\[Pi]", "/", "2"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "575c2b4d-6ed9-4b2d-8eda-166d3eb8bdb9"],
+ ") only refocuses cleanly when the three pulses are a calibrated ",
+ Cell[BoxData[
+  RowBox[{"\[Pi]", "/", "2"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "01e3b283-a35f-4b08-aa7f-4172f7e56662"],
+ ", ",
+ Cell[BoxData["\[Pi]"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "536846da-4e60-46d2-b1d0-db6742c90664"],
+ ", ",
+ Cell[BoxData[
+  RowBox[{"\[Pi]", "/", "2"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "b8967ab3-dc68-4708-bbce-32c677ca2259"],
+ ". With a single uncalibrated placeholder envelope reused for all three, the \
+sequence does not close to a clean decay envelope, so the recovered ",
+ Cell[BoxData[
+  SubsuperscriptBox[
+   StyleBox["T", "TI"], "2", 
+   StyleBox["echo",
+    FontSlant->"Plain"]]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "3151e5b9-ebd5-47d9-a31d-c7281d21138a"],
+ " is an artifact of the pulse miscalibration, not the device. A faithful \
+offline echo needs a calibration step (the Rabi above gives the ",
+ Cell[BoxData["\[Pi]"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "8068a868-0409-47b3-a910-bbea26d56fee"],
+ " amplitude) feeding per-pulse amplitudes into the sequence, which is a \
+tutorial in its own right."
+}], "Text",
+ CellID->351039349,ExpressionUUID->"d3fcde11-9fd3-4469-ae7d-0bb242e46c6d"],
+
+Cell[TextData[{
+ StyleBox["Resonator spectroscopy", "TI"],
+ " needs the swept readout frequency to detune the cavity drive in the \
+Jaynes-Cummings solve. In the offline path the ",
+ Cell[BoxData["\"\<Frequency\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "f84719a5-9647-48d0-a238-3261714f1995"],
+ " sweep retunes the qubit element, not the readout drive, so the steady \
+cavity field comes out flat across the sweep: there is no dip to find. \
+Producing the dispersive dip offline means driving the cavity-detuning \
+parameter directly, not through the program's element-frequency sweep."
+}], "Text",
+ CellID->613782356,ExpressionUUID->"929f68a1-e80e-4240-8cd3-7cfb84c5f0ea"],
+
+Cell[TextData[{
+ StyleBox["Single-shot readout", "TI"],
+ " produces a cloud of individual ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["(",
+    SpanMaxSize->1], 
+   RowBox[{
+    StyleBox["I", "TI"], ",", 
+    StyleBox["Q", "TI"]}], 
+   StyleBox[")",
+    SpanMaxSize->1]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "7570815a-14df-4e72-8eb4-dc47dd67dc8a"],
+ " shots whose spread is detector noise; the solver returns the ensemble \
+state, a population and a mean ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["(",
+    SpanMaxSize->1], 
+   RowBox[{
+    StyleBox["I", "TI"], ",", 
+    StyleBox["Q", "TI"]}], 
+   StyleBox[")",
+    SpanMaxSize->1]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "ce17a664-a39b-4c0f-81d7-5fdc2d8dd964"],
+ ", not a stochastic shot record. Decorating the solved blob centers with \
+Gaussian noise can ",
+ StyleBox["illustrate", "TI"],
+ " a cloud, but the assignment fidelity that comes out is then a property of \
+the noise you added, not of the device. Single-shot fidelity is a measurement \
+of the real readout chain."
+}], "Text",
+ CellID->341662379,ExpressionUUID->"4c2a4639-a4ac-4b9c-9d9d-1a1aaf18ce43"],
+
+Cell[TextData[{
+ StyleBox["Active reset", "TI"],
+ " is a classical feedback loop: measure, branch on the outcome, \
+conditionally play a ",
+ Cell[BoxData["\[Pi]"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "415a1cfd-095c-4c63-bd6d-5d3995d4cef9"],
+ " pulse, mid-circuit. The QUA SDK simulator models the controller waveforms \
+but not the qubit collapse the branch depends on, and the physics solver \
+models continuous evolution, not mid-circuit measurement and feedback. \
+Neither simulator closes that loop."
+}], "Text",
+ CellID->498826698,ExpressionUUID->"3e8c6cfc-e958-4d31-8450-20170cde6b85"],
+
+Cell[TextData[{
+ "The honest line is this: coherent control and the ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["T", "TI"], "1"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "61f0bf82-484e-4542-9332-d104ca95191a"],
+ "/detuning dynamics are fully simulable and self-checking offline; \
+calibrated multi-pulse sequences, the dispersive cavity dip, stochastic \
+readout, and mid-circuit feedback are not, and they stay on hardware."
+}], "Text",
+ CellID->1398222906,ExpressionUUID->"c8cb1436-1fa0-4f4a-b09f-45210cd8f428"],
+
+Cell["What this bought us", "Section",
+ CellID->2107575112,ExpressionUUID->"4d5d53c8-14e2-4329-bce1-93441d075f0a"],
+
+Cell[TextData[{
+ "Three curves came out of a kernel with no hardware and no network, and each \
+ended in a recovered-equals-injected check rather than a number to admire: \
+the Power Rabi angle, the relaxation time, and the Ramsey detuning. Because \
+the injected ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["T", "TI"], "1"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "0234f3f3-2bc3-4e4a-931f-76ce2e0b0bef"],
+ " was the real ",
+ Cell[BoxData["qA1"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "f8f62e3c-6193-46c9-b3a6-f25677671ae9"],
+ " value, the offline curve reproduces the hardware tutorial's ",
+ Cell[BoxData[
+  RowBox[{"35.5", " ", 
+   StyleBox["\[Mu]", "TI"], 
+   StyleBox["s", "TI"]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "f7dc239f-db62-4288-8090-5175228535c5"],
+ " exactly and the fit reads it back, which is the whole point of an oracle \
+that does not depend on the code under test. The cross-simulator framing is \
+the discipline: Tiers 1 and 2 hold QUALink's ",
+ StyleBox["emission and waveforms", "TI"],
+ " to the QUA SDK (offline for emission, through the qm-saas cloud for the \
+waveform diff), and Tier 3 holds its ",
+ StyleBox["physics", "TI"],
+ " to closed-form theory, the one oracle the SDK cannot provide because it \
+has no qubit. And the boundary section is the other half of honesty: naming \
+exactly what offline cannot check is what keeps the green cells above \
+meaningful. The same ",
+ Cell[BoxData["QUAProgram"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "c53b5865-20e4-4a79-8033-4aa0c6b48043"],
+ " family runs on the simulator here and on Arbel in the ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["hardware tutorial"]], 
+    "paclet:WolframQuantumComputation/QUALink/tutorial/\
+SingleQubitCharacterization"},
+   "RefLinkPlain",
+   BaseStyle->{"InlineFormula"}]], "InlineFormula",ExpressionUUID->
+  "ec1e6922-e1fa-40fa-88c1-3fea009f3ec0"],
+ "; the only line that changes is whether a ",
+ Cell[BoxData["\"\<Hardware\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "28ff88b9-7acd-4813-8036-b6210f9a3813"],
+ " connection is attached."
+}], "Text",
+ CellID->1143316365,ExpressionUUID->"3393669a-b5b7-4b9b-a571-ba9000d21202"],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "TutorialMoreAboutSection",
+ CellChangeTimes->{{3.843042384656711*^9, 3.843042386024461*^9}},
+ CellID->23220180,ExpressionUUID->"5257eb3e-c622-464d-9014-cc39ccdeadf5"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["QUALink"]], 
+   "paclet:WolframQuantumComputation/QUALink/guide/QUALink"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"b447fcd0-637f-45a3-a0f5-ba93aa9d37e1"]], \
+"TutorialMoreAbout",
+ CellID->348761191,ExpressionUUID->"529494ea-d20b-4b15-9026-a06030b83baf"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Related Tech Notes", "RelatedTutorialsSection",
+ CellID->415694126,ExpressionUUID->"b2e45423-8573-455e-a176-5d94c88daeca"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SingleQubitCharacterization"]], 
+    "paclet:WolframQuantumComputation/QUALink/tutorial/\
+SingleQubitCharacterization"},
+   "RefLinkPlain",
+   BaseStyle->{"InlineFormula"}]], "InlineFormula",ExpressionUUID->
+  "4989553e-c8d8-4e50-90a9-3dd96fb750c4"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUALinkWorkflow"]], 
+    "paclet:WolframQuantumComputation/QUALink/tutorial/QUALinkWorkflow"},
+   "RefLinkPlain",
+   BaseStyle->{"InlineFormula"}]], "InlineFormula",ExpressionUUID->
+  "c71a8bce-9e3b-4d8d-ad99-dec8473f57d5"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUALinkAndTransmonLab"]], 
+    "paclet:WolframQuantumComputation/QUALink/tutorial/QUALinkAndTransmonLab"},
+   "RefLinkPlain",
+   BaseStyle->{"InlineFormula"}]], "InlineFormula",ExpressionUUID->
+  "92900522-2b58-4452-a327-e5041cfa29af"]
+}], "RelatedTutorials",
+ CellID->587603763,ExpressionUUID->"daa42f0f-4ded-43fb-abdd-8dddad507b1d"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"38acdcf9-123b-4203-93d8-59fc1f9c4ab9"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"9e04c779-a98d-4274-b63e-a9437d005a21"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"e5363c95-b3fd-42e2-a6c8-60e1218df4dd"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "991fde72-3054-4dea-97b6-83b389d54674"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"72ab9502-89c9-4b16-9ce4-9a5270f3244a"],
+
+Cell[CellGroupData[{
+
+Cell["Categorization", "CategorizationSection",
+ CellID->1122911449,ExpressionUUID->"92ac9f0b-ee9b-473e-a1b0-116a912bcdd0"],
+
+Cell["Tutorial", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"42f179a2-5985-429e-8a53-eaef0eb8edd1"],
+
+Cell["WolframQuantumComputation/QUALink", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"5ee37782-a9f3-410a-9c77-31ee5fde0f9c"],
+
+Cell["WolframQuantumComputation`QUALink`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"ede4e8bf-a791-499c-bac0-9252a967c621"],
+
+Cell["\<\
+WolframQuantumComputation/QUALink/tutorial/SingleQubitCharacterizationOffline\
+\
+\>", "Categorization",
+ CellLabel->"URI",
+ CellID->810581828,ExpressionUUID->"fa68f172-5593-4a9e-9b2a-22d793104615"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["Keywords", "KeywordsSection",
+ CellID->1427428552,ExpressionUUID->"cad3e2f5-97ed-4ec0-b746-8f0b1d4c7db5"],
+
+Cell["transmon", "Keywords",
+ CellID->739481171,ExpressionUUID->"77785785-a6cc-45f6-a3bb-c68f49f6f0e7"],
+
+Cell["qubit", "Keywords",
+ CellID->381270345,ExpressionUUID->"e29479d5-210d-43ab-a9a8-deb363526c0c"],
+
+Cell["characterization", "Keywords",
+ CellID->280865291,ExpressionUUID->"55305cf2-479f-41d3-9bc2-e855f7ab4133"],
+
+Cell["offline", "Keywords",
+ CellID->275084908,ExpressionUUID->"a5a15496-455f-4bc1-9d0c-ac86b1bf2cab"],
+
+Cell["simulator", "Keywords",
+ CellID->1146889612,ExpressionUUID->"d10f3f50-e48a-4d56-b262-e54149e32165"],
+
+Cell["Power Rabi", "Keywords",
+ CellID->697423106,ExpressionUUID->"8f8bfeb9-a121-4663-901d-62b3c10220bc"],
+
+Cell["T1", "Keywords",
+ CellID->1617870867,ExpressionUUID->"bd05f4ac-1f13-4b06-9048-1a5d66e7c690"],
+
+Cell["Ramsey", "Keywords",
+ CellID->1426532689,ExpressionUUID->"70898a67-fce3-4874-a2c2-773547214d40"],
+
+Cell["Hahn echo", "Keywords",
+ CellID->111044987,ExpressionUUID->"a0601a6b-81e8-44c0-bac0-fb1d39f39ec7"],
+
+Cell["resonator spectroscopy", "Keywords",
+ CellID->814491458,ExpressionUUID->"18a1460c-6a22-4f3b-974f-ad2523840c2a"],
+
+Cell["QUALink", "Keywords",
+ CellID->624484476,ExpressionUUID->"bee0bbf5-8db8-46ad-bd3a-2db13aac3ae6"],
+
+Cell["QUAControllerSimulate", "Keywords",
+ CellID->1053942053,ExpressionUUID->"6e194e9c-8d98-417c-aace-2c18a7394c49"],
+
+Cell["QUAPhysics", "Keywords",
+ CellID->1306043011,ExpressionUUID->"da25d256-60c5-44cc-a672-d03d545e30ea"],
+
+Cell["TransmonLab", "Keywords",
+ CellID->1347317219,ExpressionUUID->"c3256db7-1c70-46e9-84b6-2729f577573d"],
+
+Cell["Lindblad", "Keywords",
+ CellID->220046053,ExpressionUUID->"f46b63ac-8097-4428-ad23-0d8a67b3cf1f"],
+
+Cell["cross-validation", "Keywords",
+ CellID->2077493318,ExpressionUUID->"290d2c30-44d7-4bc7-9653-005dfabf7456"],
+
+Cell["QUA SDK", "Keywords",
+ CellID->1545094276,ExpressionUUID->"d6cea2d4-fcd4-452a-b75b-467462847f70"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 771},
+WindowMargins->{{4, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "SingleQubitCharacterizationOffline", "context" -> 
+    "WolframQuantumComputation`QUALink`", 
+    "keywords" -> {
+     "transmon", "qubit", "characterization", "offline", "simulator", 
+      "Power Rabi", "T1", "Ramsey", "Hahn echo", "resonator spectroscopy", 
+      "QUALink", "QUAControllerSimulate", "QUAPhysics", "TransmonLab", 
+      "Lindblad", "cross-validation", "QUA SDK"}, "summary" -> "", "paclet" -> 
+    "WolframQuantumComputation/QUALink", "uri" -> 
+    "WolframQuantumComputation/QUALink/tutorial/\
+SingleQubitCharacterizationOffline", "type" -> "Tutorial", "index" -> True, 
+    "language" -> "en"}},
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "TechNotePageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"d301168b-d1fb-48ec-b587-e40ee4be4221"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 136, 1, 70, "Title",ExpressionUUID->"4ddb5767-1f00-4973-a411-49eacd07850d",
+ CellID->509267359],
+Cell[715, 25, 1437, 33, 70, "Text",ExpressionUUID->"37357995-5aff-41ce-9db4-8d795e37aa5c",
+ CellID->38413307],
+Cell[2155, 60, 139, 1, 70, "Section",ExpressionUUID->"6633867b-34d9-4e58-842a-267ea0545f61",
+ CellID->1798147401],
+Cell[2297, 63, 426, 7, 70, "Text",ExpressionUUID->"999cbee5-9605-4cf6-b2c7-e7d96fa55f3e",
+ CellID->844681989],
+Cell[2726, 72, 4326, 92, 70, "Text",ExpressionUUID->"a23bb03a-d206-4165-9360-c61d57e86045",
+ CellID->2073722686],
+Cell[7055, 166, 751, 15, 70, "Text",ExpressionUUID->"171c7994-025e-4f31-9728-8b64b9290449",
+ CellID->1370450921],
+Cell[7809, 183, 116, 1, 70, "Section",ExpressionUUID->"d1e0c410-c583-4b9d-bb71-47f307bc177c",
+ CellID->1728409084],
+Cell[7928, 186, 540, 11, 70, "Text",ExpressionUUID->"2d0b625c-cc09-46d9-b147-02e0192e14b9",
+ CellID->2129122227],
+Cell[8471, 199, 244, 4, 70, "Input",ExpressionUUID->"89fe5c3a-c4ff-4fcc-824d-a318ab280f90",
+ CellID->1477033945],
+Cell[8718, 205, 267, 5, 70, "Input",ExpressionUUID->"0a8e8e60-4dd1-47e0-aa7a-ec7cdd33aa14",
+ CellID->164913118],
+Cell[8988, 212, 272, 5, 70, "Input",ExpressionUUID->"394f585b-19c0-4f50-b470-fcb889fcdf49",
+ CellID->1937154924],
+Cell[9263, 219, 235, 4, 70, "Text",ExpressionUUID->"5984d12a-8f6c-4828-9bbd-a3202919b759",
+ CellID->945325434],
+Cell[9501, 225, 815, 19, 70, "Input",ExpressionUUID->"6eeb735e-4e6b-4322-9bc2-d25ed7d6ecc9",
+ CellID->208522248],
+Cell[10319, 246, 241, 4, 70, "Text",ExpressionUUID->"e1c500b1-f0bd-4fb3-b0fa-05d7120ae49d",
+ CellID->320640136],
+Cell[10563, 252, 424, 12, 70, "Input",ExpressionUUID->"cbf20cb0-c6ae-433d-8a6d-bbd437dff064",
+ CellID->560324074],
+Cell[10990, 266, 318, 7, 70, "Input",ExpressionUUID->"2ffee65a-2778-406a-804c-d7dae4af56fe",
+ CellID->1158499561],
+Cell[11311, 275, 685, 15, 70, "Text",ExpressionUUID->"3933b8f9-ff99-4ef8-b582-4400408cfda2",
+ CellID->1791376566],
+Cell[11999, 292, 246, 5, 70, "Input",ExpressionUUID->"c5eb40d0-90d5-4e3a-947e-bdf8be213a7c",
+ CellID->1730940878],
+Cell[12248, 299, 234, 4, 70, "Text",ExpressionUUID->"3213d448-a8a8-461c-b272-1a4063ea374c",
+ CellID->234207732],
+Cell[12485, 305, 1071, 25, 70, "Input",ExpressionUUID->"686fcdf4-6634-4176-89b0-095c855a0cd4",
+ CellID->172241097],
+Cell[13559, 332, 135, 1, 70, "Section",ExpressionUUID->"32a6fba2-7b0e-4e01-b521-e5817d2c2fcc",
+ CellID->1528447020],
+Cell[13697, 335, 637, 15, 70, "Text",ExpressionUUID->"b262e25e-07a4-4995-a553-75c9021e6334",
+ CellID->419490180],
+Cell[14337, 352, 805, 19, 70, "Input",ExpressionUUID->"e407a536-628a-4dd8-bb41-73fc763c53bb",
+ CellID->459718093],
+Cell[15145, 373, 240, 4, 70, "Input",ExpressionUUID->"6d0f148c-3878-49f2-9125-5d18b1fff29b",
+ CellID->1033036918],
+Cell[15388, 379, 1584, 34, 70, "Text",ExpressionUUID->"c61c6f03-942c-4f6b-8678-9e91363f074a",
+ CellID->866890859],
+Cell[16975, 415, 138, 1, 70, "Section",ExpressionUUID->"a79e3de4-fb8c-4f9c-9315-57dc85e23235",
+ CellID->525523923],
+Cell[17116, 418, 779, 16, 70, "Text",ExpressionUUID->"778cfd24-b388-4036-9a99-f48d6c17ae51",
+ CellID->256178540],
+Cell[17898, 436, 882, 21, 70, "Input",ExpressionUUID->"fbcd8685-c137-47e5-9eb7-a19546042708",
+ CellID->909471688],
+Cell[18783, 459, 150, 1, 70, "Text",ExpressionUUID->"0f5a3798-b1ce-4715-9fbf-9a4a91b0b315",
+ CellID->280498120],
+Cell[18936, 462, 336, 7, 70, "Input",ExpressionUUID->"b2fe85a5-8d4f-4759-9944-fe2cc50b6dd5",
+ CellID->114882444],
+Cell[19275, 471, 1333, 31, 70, "Text",ExpressionUUID->"34d9d4ce-9418-4cbe-9d66-3919d0b836e0",
+ CellID->664384155],
+Cell[20611, 504, 400, 8, 70, "Input",ExpressionUUID->"29342094-03aa-4e86-a07b-f33dd66ef7c8",
+ CellID->209778917],
+Cell[21014, 514, 1185, 26, 70, "Text",ExpressionUUID->"2d6ce7d1-e7c6-43da-9a62-352369986541",
+ CellID->1171984781],
+Cell[22202, 542, 271, 7, 70, "Section",ExpressionUUID->"79c8973f-ce09-41c2-ba48-bf91fea958a0",
+ CellID->754099734],
+Cell[22476, 551, 598, 13, 70, "Text",ExpressionUUID->"8af6210b-1c21-4eaa-bf95-44c30fd3d495",
+ CellID->1487711836],
+Cell[23077, 566, 397, 9, 70, "Input",ExpressionUUID->"71c27519-c7d0-4e96-9fd1-052c43a51d43",
+ CellID->601149219],
+Cell[23477, 577, 748, 15, 70, "Input",ExpressionUUID->"9cf16964-5ea2-4cc0-b019-7b42e26e9c2a",
+ CellID->2086900942],
+Cell[24228, 594, 144, 1, 70, "Text",ExpressionUUID->"01a0ee73-7d46-4454-815f-62e92a098358",
+ CellID->1143765953],
+Cell[24375, 597, 346, 8, 70, "Input",ExpressionUUID->"4081668a-30fe-4b61-b1fc-980efd213fe7",
+ CellID->1153119597],
+Cell[24724, 607, 794, 18, 70, "Input",ExpressionUUID->"ea8000d2-3939-4ce3-b7db-a0525d594d2b",
+ CellID->1407854865],
+Cell[25521, 627, 1753, 55, 70, "Text",ExpressionUUID->"fd7f94d2-dd5a-485e-a125-65ba2de62235",
+ CellID->1529078487],
+Cell[27277, 684, 793, 21, 70, "Input",ExpressionUUID->"c7b5eba5-6531-4799-83ea-3d3ec5a94493",
+ CellID->732087007],
+Cell[28073, 707, 453, 13, 70, "Text",ExpressionUUID->"6a1ae179-a52c-48eb-b466-066a0fd0fc8a",
+ CellID->624055607],
+Cell[28529, 722, 511, 11, 70, "Input",ExpressionUUID->"a06e8afd-1fda-4050-8240-4cc569bb6495",
+ CellID->2021238907],
+Cell[29043, 735, 303, 8, 70, "Section",ExpressionUUID->"6be10d31-3e51-407b-a92c-9cc48c315c65",
+ CellID->671854562],
+Cell[29349, 745, 691, 15, 70, "Text",ExpressionUUID->"851240e5-4afd-4a8f-b3f0-7b797763599b",
+ CellID->1708904927],
+Cell[30043, 762, 811, 19, 70, "Input",ExpressionUUID->"c2cac755-7162-4065-8960-ebf0c1090d7b",
+ CellID->1956548963],
+Cell[30857, 783, 397, 9, 70, "Input",ExpressionUUID->"45639ac1-f1d1-47c9-8bc5-9859a7000d0a",
+ CellID->1762720937],
+Cell[31257, 794, 332, 8, 70, "Text",ExpressionUUID->"8f350c68-01f8-4942-84e2-b42102fcab0d",
+ CellID->388868767],
+Cell[31592, 804, 800, 16, 70, "Input",ExpressionUUID->"5bd973b8-a052-4c00-91f2-89af70d655be",
+ CellID->883174433],
+Cell[32395, 822, 447, 10, 70, "Input",ExpressionUUID->"23b6d5bf-65c7-4056-b71c-bd7d8228029d",
+ CellID->1323376091],
+Cell[32845, 834, 704, 16, 70, "Input",ExpressionUUID->"ef073799-cb5d-4a81-ad71-83f8e51917cd",
+ CellID->1633196076],
+Cell[33552, 852, 331, 9, 70, "Text",ExpressionUUID->"c628a741-424f-4e0e-bfc6-1be8fb9aae9d",
+ CellID->1918796054],
+Cell[33886, 863, 811, 23, 70, "Input",ExpressionUUID->"7faf4f8c-4375-4ad7-946c-e7d5f66b14c0",
+ CellID->1296652793],
+Cell[34700, 888, 456, 10, 70, "Input",ExpressionUUID->"0126a38e-a1a8-408e-965c-0687eaaaf672",
+ CellID->558600750],
+Cell[35159, 900, 318, 8, 70, "Section",ExpressionUUID->"b0f4db9e-435a-408d-a2d5-f5e5d44dd007",
+ CellID->1813626848],
+Cell[35480, 910, 1022, 24, 70, "Text",ExpressionUUID->"d17bd80d-7f1e-4bbe-a619-fb9807fc86f4",
+ CellID->379893716],
+Cell[36505, 936, 886, 21, 70, "Input",ExpressionUUID->"294c7951-1b9c-4fba-a8e8-895567fc3245",
+ CellID->1891584335],
+Cell[37394, 959, 404, 9, 70, "Input",ExpressionUUID->"a6c436c1-87df-4c47-8b8f-b0f9dc4722dc",
+ CellID->1534693862],
+Cell[37801, 970, 884, 17, 70, "Input",ExpressionUUID->"872fdb10-ccee-47b6-801a-9ad6c222e320",
+ CellID->1437244661],
+Cell[38688, 989, 456, 10, 70, "Input",ExpressionUUID->"e9f44197-ceea-4172-8674-7c375055b50f",
+ CellID->172915506],
+Cell[39147, 1001, 707, 16, 70, "Input",ExpressionUUID->"23c8eb75-4e84-4b49-969b-dec7405cc860",
+ CellID->1482296465],
+Cell[39857, 1019, 515, 10, 70, "Text",ExpressionUUID->"dc9c2b17-9aff-4907-9ac2-94079c12441f",
+ CellID->487083710],
+Cell[40375, 1031, 941, 25, 70, "Input",ExpressionUUID->"525d1684-de15-42e0-9168-b3df40662f9c",
+ CellID->338814553],
+Cell[41319, 1058, 329, 8, 70, "Text",ExpressionUUID->"9042cc3b-787a-421f-bcc3-256be39b532f",
+ CellID->1810284258],
+Cell[41651, 1068, 604, 14, 70, "Input",ExpressionUUID->"2acd7549-d746-4e32-ae35-b31348182290",
+ CellID->1650753416],
+Cell[42258, 1084, 1235, 29, 70, "Text",ExpressionUUID->"41b57a38-f14a-4687-a9bc-a4412d95bb95",
+ CellID->1474929029],
+Cell[43496, 1115, 186, 4, 70, "Section",ExpressionUUID->"4e4e85fb-947b-4618-91d9-ec45333eadf8",
+ CellID->1540559639],
+Cell[43685, 1121, 798, 15, 70, "Text",ExpressionUUID->"de7142fd-0a51-4727-82df-d92c404730c4",
+ CellID->512852035],
+Cell[44486, 1138, 1842, 47, 70, "Text",ExpressionUUID->"d3fcde11-9fd3-4469-ae7d-0bb242e46c6d",
+ CellID->351039349],
+Cell[46331, 1187, 700, 12, 70, "Text",ExpressionUUID->"929f68a1-e80e-4240-8cd3-7cfb84c5f0ea",
+ CellID->613782356],
+Cell[47034, 1201, 1164, 34, 70, "Text",ExpressionUUID->"4c2a4639-a4ac-4b9c-9d9d-1a1aaf18ce43",
+ CellID->341662379],
+Cell[48201, 1237, 617, 12, 70, "Text",ExpressionUUID->"3e8c6cfc-e958-4d31-8450-20170cde6b85",
+ CellID->498826698],
+Cell[48821, 1251, 538, 11, 70, "Text",ExpressionUUID->"c8cb1436-1fa0-4f4a-b09f-45210cd8f428",
+ CellID->1398222906],
+Cell[49362, 1264, 114, 1, 70, "Section",ExpressionUUID->"4d5d53c8-14e2-4329-bce1-93441d075f0a",
+ CellID->2107575112],
+Cell[49479, 1267, 2272, 51, 70, "Text",ExpressionUUID->"3393669a-b5b7-4b9b-a571-ba9000d21202",
+ CellID->1143316365],
+Cell[CellGroupData[{
+Cell[51776, 1322, 190, 2, 70, "TutorialMoreAboutSection",ExpressionUUID->"5257eb3e-c622-464d-9014-cc39ccdeadf5",
+ CellID->23220180],
+Cell[51969, 1326, 370, 10, 70, "TutorialMoreAbout",ExpressionUUID->"529494ea-d20b-4b15-9026-a06030b83baf",
+ CellID->348761191]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[52376, 1341, 128, 1, 70, "RelatedTutorialsSection",ExpressionUUID->"b2e45423-8573-455e-a176-5d94c88daeca",
+ CellID->415694126],
+Cell[52507, 1344, 1056, 29, 70, "RelatedTutorials",ExpressionUUID->"daa42f0f-4ded-43fb-abdd-8dddad507b1d",
+ CellID->587603763]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[53612, 1379, 110, 1, 70, "MetadataSection",ExpressionUUID->"38acdcf9-123b-4203-93d8-59fc1f9c4ab9",
+ CellID->311882160],
+Cell[53725, 1382, 476, 12, 70, "History",ExpressionUUID->"72ab9502-89c9-4b16-9ce4-9a5270f3244a",
+ CellID->341476719],
+Cell[CellGroupData[{
+Cell[54226, 1398, 123, 1, 70, "CategorizationSection",ExpressionUUID->"92ac9f0b-ee9b-473e-a1b0-116a912bcdd0",
+ CellID->1122911449],
+Cell[54352, 1401, 136, 2, 70, "Categorization",ExpressionUUID->"42f179a2-5985-429e-8a53-eaef0eb8edd1",
+ CellID->686433507],
+Cell[54491, 1405, 161, 2, 70, "Categorization",ExpressionUUID->"5ee37782-a9f3-410a-9c77-31ee5fde0f9c",
+ CellID->605800465],
+Cell[54655, 1409, 158, 2, 70, "Categorization",ExpressionUUID->"ede4e8bf-a791-499c-bac0-9252a967c621",
+ CellID->468444828],
+Cell[54816, 1413, 207, 5, 70, "Categorization",ExpressionUUID->"fa68f172-5593-4a9e-9b2a-22d793104615",
+ CellID->810581828]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[55060, 1423, 111, 1, 70, "KeywordsSection",ExpressionUUID->"cad3e2f5-97ed-4ec0-b746-8f0b1d4c7db5",
+ CellID->1427428552],
+Cell[55174, 1426, 103, 1, 70, "Keywords",ExpressionUUID->"77785785-a6cc-45f6-a3bb-c68f49f6f0e7",
+ CellID->739481171],
+Cell[55280, 1429, 100, 1, 70, "Keywords",ExpressionUUID->"e29479d5-210d-43ab-a9a8-deb363526c0c",
+ CellID->381270345],
+Cell[55383, 1432, 111, 1, 70, "Keywords",ExpressionUUID->"55305cf2-479f-41d3-9bc2-e855f7ab4133",
+ CellID->280865291],
+Cell[55497, 1435, 102, 1, 70, "Keywords",ExpressionUUID->"a5a15496-455f-4bc1-9d0c-ac86b1bf2cab",
+ CellID->275084908],
+Cell[55602, 1438, 105, 1, 70, "Keywords",ExpressionUUID->"d10f3f50-e48a-4d56-b262-e54149e32165",
+ CellID->1146889612],
+Cell[55710, 1441, 105, 1, 70, "Keywords",ExpressionUUID->"8f8bfeb9-a121-4663-901d-62b3c10220bc",
+ CellID->697423106],
+Cell[55818, 1444, 98, 1, 70, "Keywords",ExpressionUUID->"bd05f4ac-1f13-4b06-9048-1a5d66e7c690",
+ CellID->1617870867],
+Cell[55919, 1447, 102, 1, 70, "Keywords",ExpressionUUID->"70898a67-fce3-4874-a2c2-773547214d40",
+ CellID->1426532689],
+Cell[56024, 1450, 104, 1, 70, "Keywords",ExpressionUUID->"a0601a6b-81e8-44c0-bac0-fb1d39f39ec7",
+ CellID->111044987],
+Cell[56131, 1453, 117, 1, 70, "Keywords",ExpressionUUID->"18a1460c-6a22-4f3b-974f-ad2523840c2a",
+ CellID->814491458],
+Cell[56251, 1456, 102, 1, 70, "Keywords",ExpressionUUID->"bee0bbf5-8db8-46ad-bd3a-2db13aac3ae6",
+ CellID->624484476],
+Cell[56356, 1459, 117, 1, 70, "Keywords",ExpressionUUID->"6e194e9c-8d98-417c-aace-2c18a7394c49",
+ CellID->1053942053],
+Cell[56476, 1462, 106, 1, 70, "Keywords",ExpressionUUID->"da25d256-60c5-44cc-a672-d03d545e30ea",
+ CellID->1306043011],
+Cell[56585, 1465, 107, 1, 70, "Keywords",ExpressionUUID->"c3256db7-1c70-46e9-84b6-2729f577573d",
+ CellID->1347317219],
+Cell[56695, 1468, 103, 1, 70, "Keywords",ExpressionUUID->"f46b63ac-8097-4428-ad23-0d8a67b3cf1f",
+ CellID->220046053],
+Cell[56801, 1471, 112, 1, 70, "Keywords",ExpressionUUID->"290d2c30-44d7-4bc7-9653-005dfabf7456",
+ CellID->2077493318],
+Cell[56916, 1474, 103, 1, 70, "Keywords",ExpressionUUID->"d6cea2d4-fcd4-452a-b75b-467462847f70",
+ CellID->1545094276]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

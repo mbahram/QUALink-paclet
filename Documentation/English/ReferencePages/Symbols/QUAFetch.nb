@@ -1,0 +1,2360 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     97972,       2351]
+NotebookOptionsPosition[     86851,       2117]
+NotebookOutlinePosition[     88061,       2151]
+CellTagsIndexPosition[     87981,       2146]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["QUAFetch", "ObjectName",
+ CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo",ExpressionUUID->"1b34a11f-9bdf-4d5b-a2c5-610b45b4a5da"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["QUAFetch"]], 
+     "paclet:WolframQuantumComputation/QUALink/ref/QUAFetch", 
+     "WolframQuantumComputation/QUALink Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   StyleBox["job", "TI"], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "7e33a0a9-c504-43d9-9972-bda8833014f5"],
+ "\[LineSeparator]",
+ "returns the measurement data of a completed ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAExecute"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAExecute", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "42dd5e98-c326-4c0d-97d2-ae97bfcf1fc4"],
+ " job as a ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Tabular"]], "paclet:ref/Tabular"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "4ca52459-6aac-4f0b-bffd-45dd8a50384b"],
+ " of the demodulated I/Q against the sweep axis."
+}], "Usage",
+ CellID->38413307,ExpressionUUID->"c8fc01c5-a5cf-4100-8512-1ae2275d8d88"],
+
+Cell[TextData[{
+ "The argument must be a ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAExecute"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAExecute", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "08dd546f-c93a-471c-9fc0-f6d504da3dd1"],
+ " job handle; a call with any other argument shape stays unevaluated."
+}], "Notes",
+ CellID->1798147401,ExpressionUUID->"f5403faa-d040-4c49-9ebe-29559b1f82a3"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAExecute"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAExecute", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "809bf97d-4b64-4547-b334-6fb649fafefe"],
+ " blocks until the measurement streams are populated, so ",
+ Cell[BoxData["QUAFetch"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "9784e95c-8370-477e-be6d-031853ea1caf"],
+ " reshapes the streams already stored on the job rather than issuing a fresh \
+device call."
+}], "Notes",
+ CellID->844681989,ExpressionUUID->"3d5a719b-72e9-42c4-b5d0-c091e0554aa0"],
+
+Cell[TextData[{
+ "Each row of the result is one data point. The index columns are ",
+ Cell[BoxData["\"\<SweepIndex\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "4946707a-ce56-40ea-abab-9db1c63d384c"],
+ " and ",
+ Cell[BoxData["\"\<SweepValue\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "264f6aac-56ff-4552-a4a1-bbb96e5b0b5b"],
+ ", plus ",
+ Cell[BoxData["\"\<Shot\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "176b27c6-210d-4327-bc08-f8fc1d9c462e"],
+ " when an element saved every shot."
+}], "Notes",
+ CellID->2073722686,ExpressionUUID->"05f2e2a1-6df7-4c36-b770-88ca4fa107fb"],
+
+Cell[TextData[{
+ "The value columns are grouped per readout element as ",
+ Cell[BoxData[
+  RowBox[{"ExtendedKey", "[", 
+   RowBox[{"elem", ",", " ", "\"\<I\>\""}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "08c1a86a-9c6c-4bac-9b88-f297f3a1ec17"],
+ ", ",
+ Cell[BoxData[
+  RowBox[{"ExtendedKey", "[", 
+   RowBox[{"elem", ",", " ", "\"\<Q\>\""}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "22068ffe-14ef-458b-af90-6a29176f977c"],
+ ", ",
+ Cell[BoxData[
+  RowBox[{"ExtendedKey", "[", 
+   RowBox[{"elem", ",", " ", "\"\<Magnitude\>\""}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "903945a8-6574-4ecd-8653-6eb0d53f7c35"],
+ " and ",
+ Cell[BoxData[
+  RowBox[{"ExtendedKey", "[", 
+   RowBox[{"elem", ",", " ", "\"\<Phase\>\""}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "d66cf38c-d97a-4c49-9226-afb518b6ff0f"],
+ ". Magnitude is ",
+ Cell[BoxData[
+  SqrtBox[
+   RowBox[{
+    SuperscriptBox[
+     StyleBox["I", "TI"], "2"], "+", 
+    SuperscriptBox[
+     StyleBox["Q", "TI"], "2"]}]]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "1bbb7363-4a73-4c66-878d-aa145d9be505"],
+ " and Phase is the four-quadrant angle ",
+ Cell[BoxData[
+  RowBox[{"ArcTan", "[", 
+   RowBox[{"I", ",", " ", "Q"}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "18f77e55-7fb8-40ba-8ba6-77cc8e5a64df"],
+ "."
+}], "Notes",
+ CellID->1370450921,ExpressionUUID->"b49707b9-3fde-43a5-939f-46903158f7f3"],
+
+Cell[TextData[{
+ "Read one column with ",
+ Cell[BoxData[
+  RowBox[{"Normal", "[", 
+   RowBox[{"result", "[", 
+    RowBox[{"All", ",", " ", 
+     RowBox[{"ExtendedKey", "[", 
+      RowBox[{"elem", ",", " ", "\"\<I\>\""}], "]"}]}], "]"}], "]"}]], 
+  "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "cbacb282-10f9-49f4-a1e2-6aa036f27759"],
+ ". This table is the form that the TransmonLab ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["IQAnalysis"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/IQAnalysis", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "ca5b1cea-13ec-4a7a-a356-8810cf5b7538"],
+ " function consumes."
+}], "Notes",
+ CellID->1728409084,ExpressionUUID->"aa124162-4acf-40de-9de2-a72f7ef5fcbe"],
+
+Cell[TextData[{
+ "A multiplexed readout (several resonators on one demodulation channel) \
+gives one group of value columns per element in a single table. When elements \
+were measured in different modes with different axes, the result is an ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Association"]], "paclet:ref/Association"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "b6508f05-7f8d-450f-a48d-eacfb216501b"],
+ " of one ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Tabular"]], "paclet:ref/Tabular"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "5eaaeaa5-b713-42f5-84d4-380640571333"],
+ " per element."
+}], "Notes",
+ CellID->2129122227,ExpressionUUID->"c2198279-eb9b-4cf3-bcd4-7ac6533dba84"],
+
+Cell[TextData[{
+ "A gate-level job, from a program compiled with ",
+ Cell[BoxData[
+  RowBox[{"QUAProgram", "[", 
+   RowBox[{"qasm", ",", " ", "conn"}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "dce26098-8e9a-49a8-b53f-b8703fda3858"],
+ ", returns one row per observed bitstring with ",
+ Cell[BoxData["\"\<Bitstring\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "0944af94-e508-425c-8515-639905e78e83"],
+ ", ",
+ Cell[BoxData["\"\<Counts\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "94c24969-42b2-48dd-b247-056b2b7fe2e9"],
+ " and ",
+ Cell[BoxData["\"\<Probability\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "e0a9609e-68c7-402f-ae47-f31c71efc661"],
+ " columns."
+}], "Notes",
+ CellID->1477033945,ExpressionUUID->"83572cfa-2840-4818-90e5-af41412530d7"],
+
+Cell[TextData[{
+ "When the job's status is ",
+ Cell[BoxData["\"\<Error\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "8e18097a-ca38-44ea-b24d-f5cc76a11b66"],
+ ", ",
+ Cell[BoxData["QUAFetch"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "0f470142-0d26-4c0b-a88a-f388b8be3d07"],
+ " issues ",
+ Cell[BoxData[
+  RowBox[{"QUAFetch", "::", "jobError"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "f022b188-aca8-4db5-b05f-f9d84aeefddc"],
+ " and returns ",
+ Cell[BoxData[
+  RowBox[{"Failure", "[", 
+   RowBox[{"\"\<JobError\>\"", ",", " ", "\[Ellipsis]"}], "]"}]], 
+  "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "3a19e724-20bb-453a-b1e3-e45a3db14ac1"],
+ "; test the result with ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FailureQ"]], "paclet:ref/FailureQ"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "e08817b1-fd76-4d2d-a313-17e2dd8add4e"],
+ " before reading columns."
+}], "Notes",
+ CellID->164913118,ExpressionUUID->"4bbcbf6e-864a-4460-bd4f-6d1a4bf7f7c9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "See Also",
+ Cell[BoxData[
+  TemplateBox[{"SeeAlso", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related reference (function) pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "b7caa910-e086-4d39-871e-e78bfb02a4b9"]
+}], "SeeAlsoSection",
+ CellID->1559318232,ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAExecute"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAExecute", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "9235cdeb-88d9-4c8e-ae9b-c3cd1b35ce8d"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAProgram"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAProgram", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "55d3609b-505c-4a4f-ba8f-7221f2b102f3"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAPhysics"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAPhysics", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "370f0d81-b161-491a-8dda-ceb8b18c597b"]
+}], "SeeAlso",
+ CellID->639866715,ExpressionUUID->"77d600eb-ce43-48d7-8e57-84bbf412acd3"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Tech Notes",
+ Cell[BoxData[
+  TemplateBox[{"TechNotes", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Insert links to related tech notes.", "MoreInfoText"], BaseStyle -> 
+       "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "a0027a76-2f69-4270-bf06-cff364aa09d7"]
+}], "TechNotesSection",
+ CellID->792424486,ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74"],
+
+Cell[TextData[ButtonBox["QUALinkWorkflow",
+ BaseStyle->"Link",
+ ButtonData->
+  "paclet:WolframQuantumComputation/QUALink/tutorial/QUALinkWorkflow"]], \
+"Tutorials",
+ CellID->125422419,ExpressionUUID->"786a7f30-cd0c-46f1-9f5a-949427ccbd1f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "MoreAboutSection",
+ CellID->38303248,ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5"],
+
+Cell[TextData[Cell[BoxData[
+ ButtonBox["QUALink",
+  BaseStyle->"Link",
+  ButtonData->
+   "paclet:WolframQuantumComputation/QUALink/guide/QUALink"]], \
+"InlineFormula",ExpressionUUID->"b91c1669-3b0c-4948-808b-95af3b813805"]], \
+"MoreAbout",
+ CellID->993269025,ExpressionUUID->"92ee69bd-cf52-4470-a53b-9605a62d4484"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Related Links",
+ Cell[BoxData[
+  TemplateBox[{"RelatedLinks", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related page, including web pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "88f916ad-99d1-4784-a15f-dfa2faf44f02"]
+}], "RelatedLinksSection",
+ CellID->47113304,ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Examples Initialization",
+ Cell[BoxData[
+  TemplateBox[{"ExamplesInitialization", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Input that is to be evaluated before any examples are run, e.g. \
+Needs[\[Ellipsis]].", "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+     "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "1ca4d14a-308f-4a68-bbf6-e6901ce2ab4c"]
+}], "ExamplesInitializationSection",
+ CellID->1718580883,ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5"],
+
+Cell[BoxData[
+ RowBox[{"Needs", "[", "\"\<WolframQuantumComputation`QUALink`\>\"", 
+  "]"}]], "ExampleInitialization",
+ CellID->1969679695,ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {
+     StyleBox[
+      RowBox[{"Basic", " ", "Examples"}], "PrimaryExamplesSection"], 
+     ButtonBox[
+      RowBox[{
+       RowBox[{"More", " ", "Examples"}], " ", "\[RightTriangle]"}],
+      BaseStyle->"ExtendedExamplesLink",
+      ButtonData:>"ExtendedExamples"]}
+   }],
+  $Line = 0; Null]], "PrimaryExamplesSection",
+ CellID->880084151,ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42"],
+
+Cell[TextData[{
+ Cell[BoxData["QUAFetch"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "f124176e-0a5b-4163-848b-ab1542c44568"],
+ " only reads streams already stored on the job, so a job built from an ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Association"]], "paclet:ref/Association"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "742da33f-97c3-44b3-a339-e31fa748f458"],
+ " exercises it without hardware. Build a completed five-point power-Rabi job:"
+}], "ExampleText",
+ CellID->1440440268,ExpressionUUID->"8d53a41b-70d2-41ed-9cab-60d81c9eda4c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"job", " ", "=", " ", 
+  RowBox[{"QUAExecute", "[", 
+   RowBox[{"<|", 
+    RowBox[{
+     RowBox[{"\"\<Status\>\"", " ", "->", " ", "\"\<Completed\>\""}], ",", 
+     "\n", "   ", 
+     RowBox[{"\"\<Program\>\"", " ", "->", " ", 
+      RowBox[{"QUAProgram", "[", 
+       RowBox[{"<|", 
+        RowBox[{
+         RowBox[{"\"\<Name\>\"", " ", "->", " ", "\"\<Power Rabi\>\""}], ",", 
+         " ", 
+         RowBox[{"\"\<Averages\>\"", " ", "->", " ", "100"}], ",", "\n", 
+         "      ", 
+         RowBox[{"\"\<Measurement\>\"", " ", "->", " ", 
+          RowBox[{"<|", "|>"}]}], ",", " ", 
+         RowBox[{"\"\<SweepKey\>\"", " ", "->", " ", "\"\<Amplitude\>\""}], ",",
+          "\n", "      ", 
+         RowBox[{"\"\<SweepValues\>\"", " ", "->", " ", 
+          RowBox[{"{", 
+           RowBox[{
+           "0.", ",", " ", "0.25", ",", " ", "0.5", ",", " ", "0.75", ",", 
+            " ", "1."}], "}"}]}], ",", " ", 
+         RowBox[{"\"\<SweepPoints\>\"", " ", "->", " ", "5"}], ",", "\n", 
+         "      ", 
+         RowBox[{"\"\<TotalShots\>\"", " ", "->", " ", "500"}]}], "|>"}], 
+       "]"}]}], ",", "\n", "   ", 
+     RowBox[{"\"\<StartTime\>\"", " ", "->", " ", 
+      RowBox[{"DateObject", "[", 
+       RowBox[{"{", 
+        RowBox[{
+        "2026", ",", " ", "6", ",", " ", "1", ",", " ", "14", ",", " ", "30", 
+         ",", " ", "0"}], "}"}], "]"}]}], ",", " ", 
+     RowBox[{"\"\<Address\>\"", " ", "->", " ", "\"\<192.168.1.10\>\""}], ",",
+      "\n", "   ", 
+     RowBox[{"\"\<Streams\>\"", " ", "->", " ", 
+      RowBox[{"<|", 
+       RowBox[{
+        RowBox[{"\"\<I\>\"", " ", "->", " ", 
+         RowBox[{"{", 
+          RowBox[{
+          "0.12", ",", " ", "0.31", ",", " ", "0.55", ",", " ", "0.78", ",", 
+           " ", "0.91"}], "}"}]}], ",", "\n", "      ", 
+        RowBox[{"\"\<Q\>\"", " ", "->", " ", 
+         RowBox[{"{", 
+          RowBox[{
+          "0.08", ",", " ", "0.21", ",", " ", "0.45", ",", " ", "0.66", ",", 
+           " ", "0.81"}], "}"}]}]}], "|>"}]}]}], "|>"}], "]"}]}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1885745508,ExpressionUUID->"dc3e5265-1f1d-4011-bc53-5c9a944a29a2"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["QUAExecute",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxOpener"]], 
+              ButtonFunction :> (Typeset`open$$ = True), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              RGBColor[0.24, 0.42, 0.75], 
+              DiskBox[{0, 0}, 1], 
+              GrayLevel[1], 
+              InsetBox[
+               FormBox[
+                StyleBox[
+                "\"QE\"", Bold, 9, FontFamily -> "Helvetica", StripOnInput -> 
+                 False], TraditionalForm], {0, 0}]}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}], PlotRange -> {{-1.2, 1.2}, {-1.2, 1.2}}, 
+             Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Name: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Experiment\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Status: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TemplateBox[{
+                    StyleBox["\"\[Checkmark]\"", 
+                    RGBColor[0, 
+                    Rational[2, 3], 0], StripOnInput -> False], 
+                    "\" Completed\""}, "RowDefault"], "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxCloser"]], 
+              ButtonFunction :> (Typeset`open$$ = False), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              RGBColor[0.24, 0.42, 0.75], 
+              DiskBox[{0, 0}, 1], 
+              GrayLevel[1], 
+              InsetBox[
+               FormBox[
+                StyleBox[
+                "\"QE\"", Bold, 9, FontFamily -> "Helvetica", StripOnInput -> 
+                 False], TraditionalForm], {0, 0}]}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}], PlotRange -> {{-1.2, 1.2}, {-1.2, 1.2}}, 
+             Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Name: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Experiment\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Status: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TemplateBox[{
+                    StyleBox["\"\[Checkmark]\"", 
+                    RGBColor[0, 
+                    Rational[2, 3], 0], StripOnInput -> False], 
+                    "\" Completed\""}, "RowDefault"], "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Job ID: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  StyleBox[
+                  "\"?...\"", FontFamily -> "Courier", StripOnInput -> False],
+                   "SummaryItem"]}], ""}, {
+               RowBox[{
+                 TagBox["\"Shots: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"0 / 0\"", "SummaryItem"]}], ""}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`QUALink`QUAExecute[<|
+   "Status" -> "Completed", "Program" -> 
+    WolframQuantumComputation`QUALink`QUAProgram[<|
+      "Name" -> "Power Rabi", "Averages" -> 100, "Measurement" -> <||>, 
+       "SweepKey" -> "Amplitude", "SweepValues" -> {0., 0.25, 0.5, 0.75, 1.}, 
+       "SweepPoints" -> 5, "TotalShots" -> 500|>], "StartTime" -> 
+    DateObject[{2026, 6, 1, 14, 30, 0}, "Instant", "Gregorian", -8.], 
+    "Address" -> "192.168.1.10", 
+    "Streams" -> <|
+     "I" -> {0.12, 0.31, 0.55, 0.78, 0.91}, 
+      "Q" -> {0.08, 0.21, 0.45, 0.66, 0.81}|>|>],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->906972661,ExpressionUUID->"e3a20729-5b0b-4e5e-ac20-5e3fb6d08a61"]
+}, Open  ]],
+
+Cell["Fetch the job as a table with one row per sweep point:", "ExampleText",
+ CellID->1989669239,ExpressionUUID->"e782975b-1717-4283-ac7c-0b40ac563819"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"result", " ", "=", " ", 
+  RowBox[{"QUAFetch", "[", "job", "]"}]}]], "Input",
+ CellLabel->"In[2]:= ",
+ CellID->1231767977,ExpressionUUID->"4cd68e30-b01b-4ac0-af24-eeee2addf347"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 5, "ColumnCount" -> 6, "ColumnTypes" -> 
+      Grid[{{"SweepIndex", "Integer64"}, {"SweepValue", "Real64"}, {
+          ExtendedKey["Resonator", "I"], "Real64"}, {
+          ExtendedKey["Resonator", "Q"], "Real64"}, {
+          ExtendedKey["Resonator", "Magnitude"], "Real64"}, {
+          ExtendedKey["Resonator", "Phase"], "Real64"}}, Alignment -> Left], 
+      "Backend" -> "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-1b276b4d-84bd-4015-8bdb-2d542bcbcdf1", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> TableViewBox[
+     Tabular[<|
+      "RawSchema" -> <|
+        "ColumnProperties" -> <|
+          "SweepIndex" -> <|"ElementType" -> "Integer64"|>, 
+           "SweepValue" -> <|"ElementType" -> "Real64"|>, 
+           ExtendedKey["Resonator", "I"] -> <|"ElementType" -> "Real64"|>, 
+           ExtendedKey["Resonator", "Q"] -> <|"ElementType" -> "Real64"|>, 
+           ExtendedKey["Resonator", "Magnitude"] -> <|
+            "ElementType" -> "Real64"|>, 
+           ExtendedKey["Resonator", "Phase"] -> <|
+            "ElementType" -> "Real64"|>|>, "KeyColumns" -> None, "Backend" -> 
+         "WolframKernel"|>, "Options" -> {}, 
+       "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+             
+             TabularColumn[<|
+              "Data" -> {{1, 2, 3, 4, 5}, {}, None}, "ElementType" -> 
+               "Integer64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{0., 0.25, 0.5, 0.75, 1.}, {}, None}, "ElementType" -> 
+               "Real64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{0.12, 0.31, 0.55, 0.78, 0.91}, {}, None}, 
+               "ElementType" -> "Real64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{0.08, 0.21, 0.45, 0.66, 0.81}, {}, None}, 
+               "ElementType" -> "Real64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{0.14422205101855956`, 0.3744329045369811, 
+                 0.7106335201775948, 1.0217631819555841`, 
+                 1.2182774724995944`}, {}, None}, "ElementType" -> 
+               "Real64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{0.5880026035475676, 0.5954098754787326, 
+                 0.6857295109062863, 0.702256931509007, 
+                 0.7273240038344945}, {}, None}, "ElementType" -> 
+               "Real64"|>]}}]|>|>], Expression, 
+     AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+     TableViewBoxAlignment -> <|
+      "ColumnsIndexed" -> {
+        1 -> Right, 2 -> Right, 3 -> Right, 4 -> Right, 5 -> Right, 6 -> 
+         Right}|>, 
+     "TableViewBoxFieldType" -> <|
+      "ColumnsIndexed" -> {
+        1 -> Number, 2 -> Number, 3 -> Number, 4 -> Number, 5 -> Number, 6 -> 
+         Number}|>, 
+     "TableViewBoxItemDisplayRules" -> <|
+      "Columns" -> {{{Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+       "ColumnsIndexed" -> {
+        1 -> {Integer -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         2 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         3 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 3, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         4 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 3, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         5 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         6 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 3, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}}|>, 
+     "TableViewBoxHeaders" -> <|"ColumnsIndexed" -> {1 -> ItemBox[
+           TemplateBox[{"\"SweepIndex\""}, "Integer64TabularHeader"], 
+           Alignment -> {Automatic, Center}], 2 -> ItemBox[
+           TemplateBox[{"\"SweepValue\""}, "Real64TabularHeader"], 
+           Alignment -> {Automatic, Center}], 3 -> TypeSpecifier["Column"][{
+            
+            TemplateBox[<|"LabelBoxes" -> "\"Resonator\""|>, 
+             "CenteredTabularHeaderLabel"], 
+            TemplateBox[{"\"I\""}, "Real64TabularHeader"]}], 4 -> 
+         TypeSpecifier["Column"][{"\[SpanFromLeft]", 
+            TemplateBox[{"\"Q\""}, "Real64TabularHeader"]}], 5 -> 
+         TypeSpecifier["Column"][{"\[SpanFromLeft]", 
+            TemplateBox[{"\"Magnitude\""}, "Real64TabularHeader"]}], 6 -> 
+         TypeSpecifier["Column"][{"\[SpanFromLeft]", 
+            TemplateBox[{"\"Phase\""}, "Real64TabularHeader"]}]}|>, 
+     "TableViewBoxHeaderStyle" -> <|"Columns" -> {{"TabularPrimaryData"}}|>, 
+     "HeaderDimensions" -> {1, 2}, 
+     TableViewBoxItemSize -> <|
+      "ColumnsIndexed" -> {1 -> 6, 2 -> 6, 3 -> 6, 4 -> 6, 5 -> 6, 6 -> 6}|>],
+    "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {
+      1 -> {3, 6}, 2 -> {3, 6}, 3 -> {3, 6}, 4 -> {3, 6}, 5 -> {3, 6}, 
+       6 -> {3, 6}}|>|>,
+  "Tabular"]], "Output",
+ CellLabel->"Out[2]= ",
+ CellID->1022834448,ExpressionUUID->"8a8480db-a8b4-4e92-b0c4-76f87e26c52a"]
+}, Open  ]],
+
+Cell["Read the magnitude column of the readout element:", "ExampleText",
+ CellID->1465355656,ExpressionUUID->"507c029f-0012-443b-b75d-e8220cf9be4c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Normal", "[", 
+  RowBox[{"result", "[", 
+   RowBox[{"All", ",", " ", 
+    RowBox[{"ExtendedKey", "[", 
+     RowBox[{"\"\<Resonator\>\"", ",", " ", "\"\<Magnitude\>\""}], "]"}]}], 
+   "]"}], "]"}]], "Input",
+ CellLabel->"In[3]:= ",
+ CellID->1584493268,ExpressionUUID->"8eac238f-74e9-4b8d-a290-0e24e0075283"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "0.14422205101855956`", ",", "0.3744329045369811`", ",", 
+   "0.7106335201775948`", ",", "1.0217631819555841`", ",", 
+   "1.2182774724995944`"}], "}"}]], "Output",
+ CellLabel->"Out[3]= ",
+ CellID->346861392,ExpressionUUID->"95cc17b3-dd22-4c6e-b547-b8c148e40303"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "More Examples",
+ Cell[BoxData[
+  TemplateBox[{"MoreExamples", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Extended examples in standardized sections.", "MoreInfoText"], 
+       BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "352b6acf-a93b-4224-8779-658881cdabd0"]
+}], "ExtendedExamplesSection",
+ CellTags->"ExtendedExamples",
+ CellID->533848431,ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Scope", "ExampleSection",ExpressionUUID->
+   "32e79d70-f7af-47ff-bb41-513374ef55db"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1293636265,ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75"],
+
+Cell[CellGroupData[{
+
+Cell["Multiplexed readout", "ExampleSubsection",
+ CellID->236636333,ExpressionUUID->"6907c6ca-4513-4084-85c6-1c8dd4487642"],
+
+Cell[TextData[{
+ "A job that read two resonators carries per-element streams ",
+ Cell[BoxData["\"\<I_<elem>\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "c9c9bf53-7f92-4f78-82a7-5bd350349806"],
+ " and ",
+ Cell[BoxData["\"\<Q_<elem>\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "105f95bf-0de3-4a10-90eb-d6086bc38024"],
+ ":"
+}], "ExampleText",
+ CellID->316971077,ExpressionUUID->"92812103-9736-4122-89d3-d6e5bc3094c6"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"muxJob", " ", "=", " ", 
+  RowBox[{"QUAExecute", "[", 
+   RowBox[{"<|", 
+    RowBox[{
+     RowBox[{"\"\<Status\>\"", " ", "->", " ", "\"\<Completed\>\""}], ",", 
+     "\n", "   ", 
+     RowBox[{"\"\<Program\>\"", " ", "->", " ", 
+      RowBox[{"QUAProgram", "[", 
+       RowBox[{"<|", 
+        RowBox[{
+         RowBox[{"\"\<Name\>\"", " ", "->", " ", "\"\<Mux readout\>\""}], ",",
+          " ", 
+         RowBox[{"\"\<Averages\>\"", " ", "->", " ", "50"}], ",", "\n", 
+         "      ", 
+         RowBox[{"\"\<Measurement\>\"", " ", "->", " ", 
+          RowBox[{"<|", "|>"}]}], ",", " ", 
+         RowBox[{"\"\<SweepKey\>\"", " ", "->", " ", "\"\<Frequency\>\""}], ",",
+          "\n", "      ", 
+         RowBox[{"\"\<SweepValues\>\"", " ", "->", " ", 
+          RowBox[{"{", 
+           RowBox[{"6.0*^9", ",", " ", "6.1*^9", ",", " ", "6.2*^9"}], 
+           "}"}]}], ",", " ", 
+         RowBox[{"\"\<SweepPoints\>\"", " ", "->", " ", "3"}], ",", "\n", 
+         "      ", 
+         RowBox[{"\"\<TotalShots\>\"", " ", "->", " ", "150"}]}], "|>"}], 
+       "]"}]}], ",", "\n", "   ", 
+     RowBox[{"\"\<StartTime\>\"", " ", "->", " ", 
+      RowBox[{"DateObject", "[", 
+       RowBox[{"{", 
+        RowBox[{
+        "2026", ",", " ", "6", ",", " ", "1", ",", " ", "14", ",", " ", "30", 
+         ",", " ", "0"}], "}"}], "]"}]}], ",", " ", 
+     RowBox[{"\"\<Address\>\"", " ", "->", " ", "\"\<192.168.1.10\>\""}], ",",
+      "\n", "   ", 
+     RowBox[{"\"\<Streams\>\"", " ", "->", " ", 
+      RowBox[{"<|", 
+       RowBox[{
+        RowBox[{"\"\<I_rA\>\"", " ", "->", " ", 
+         RowBox[{"{", 
+          RowBox[{"0.12", ",", " ", "0.31", ",", " ", "0.55"}], "}"}]}], ",", 
+        " ", 
+        RowBox[{"\"\<Q_rA\>\"", " ", "->", " ", 
+         RowBox[{"{", 
+          RowBox[{"0.08", ",", " ", "0.21", ",", " ", "0.45"}], "}"}]}], ",", 
+        "\n", "      ", 
+        RowBox[{"\"\<I_rB\>\"", " ", "->", " ", 
+         RowBox[{"{", 
+          RowBox[{"0.05", ",", " ", "0.18", ",", " ", "0.40"}], "}"}]}], ",", 
+        " ", 
+        RowBox[{"\"\<Q_rB\>\"", " ", "->", " ", 
+         RowBox[{"{", 
+          RowBox[{"0.02", ",", " ", "0.10", ",", " ", "0.30"}], "}"}]}]}], 
+       "|>"}]}]}], "|>"}], "]"}]}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1940059632,ExpressionUUID->"261b63a6-db84-4fa9-941d-96975561e029"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["QUAExecute",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxOpener"]], 
+              ButtonFunction :> (Typeset`open$$ = True), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              RGBColor[0.24, 0.42, 0.75], 
+              DiskBox[{0, 0}, 1], 
+              GrayLevel[1], 
+              InsetBox[
+               FormBox[
+                StyleBox[
+                "\"QE\"", Bold, 9, FontFamily -> "Helvetica", StripOnInput -> 
+                 False], TraditionalForm], {0, 0}]}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}], PlotRange -> {{-1.2, 1.2}, {-1.2, 1.2}}, 
+             Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Name: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Experiment\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Status: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TemplateBox[{
+                    StyleBox["\"\[Checkmark]\"", 
+                    RGBColor[0, 
+                    Rational[2, 3], 0], StripOnInput -> False], 
+                    "\" Completed\""}, "RowDefault"], "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxCloser"]], 
+              ButtonFunction :> (Typeset`open$$ = False), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              RGBColor[0.24, 0.42, 0.75], 
+              DiskBox[{0, 0}, 1], 
+              GrayLevel[1], 
+              InsetBox[
+               FormBox[
+                StyleBox[
+                "\"QE\"", Bold, 9, FontFamily -> "Helvetica", StripOnInput -> 
+                 False], TraditionalForm], {0, 0}]}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}], PlotRange -> {{-1.2, 1.2}, {-1.2, 1.2}}, 
+             Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Name: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Experiment\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Status: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TemplateBox[{
+                    StyleBox["\"\[Checkmark]\"", 
+                    RGBColor[0, 
+                    Rational[2, 3], 0], StripOnInput -> False], 
+                    "\" Completed\""}, "RowDefault"], "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Job ID: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  StyleBox[
+                  "\"?...\"", FontFamily -> "Courier", StripOnInput -> False],
+                   "SummaryItem"]}], ""}, {
+               RowBox[{
+                 TagBox["\"Shots: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"0 / 0\"", "SummaryItem"]}], ""}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`QUALink`QUAExecute[<|
+   "Status" -> "Completed", "Program" -> 
+    WolframQuantumComputation`QUALink`QUAProgram[<|
+      "Name" -> "Mux readout", "Averages" -> 50, "Measurement" -> <||>, 
+       "SweepKey" -> "Frequency", "SweepValues" -> {6.*^9, 6.1*^9, 6.2*^9}, 
+       "SweepPoints" -> 3, "TotalShots" -> 150|>], "StartTime" -> 
+    DateObject[{2026, 6, 1, 14, 30, 0}, "Instant", "Gregorian", -8.], 
+    "Address" -> "192.168.1.10", 
+    "Streams" -> <|
+     "I_rA" -> {0.12, 0.31, 0.55}, "Q_rA" -> {0.08, 0.21, 0.45}, 
+      "I_rB" -> {0.05, 0.18, 0.4}, "Q_rB" -> {0.02, 0.1, 0.3}|>|>],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->607069022,ExpressionUUID->"bbfe2005-0e3d-4f62-9619-4c8c909cb47a"]
+}, Open  ]],
+
+Cell["Both resonators appear as column groups of one table:", "ExampleText",
+ CellID->1497001041,ExpressionUUID->"d8d993cd-7b39-4363-b493-700768b980cc"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Normal", "[", 
+  RowBox[{"ColumnKeys", "[", 
+   RowBox[{"QUAFetch", "[", "muxJob", "]"}], "]"}], "]"}]], "Input",
+ CellLabel->"In[2]:= ",
+ CellID->1753490840,ExpressionUUID->"7ab13d14-5a45-41f0-b28e-ec98650694be"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"\<\"SweepIndex\"\>", ",", "\<\"SweepValue\"\>", ",", 
+   RowBox[{"ExtendedKey", "[", 
+    RowBox[{"\<\"rA\"\>", ",", "\<\"I\"\>"}], "]"}], ",", 
+   RowBox[{"ExtendedKey", "[", 
+    RowBox[{"\<\"rA\"\>", ",", "\<\"Q\"\>"}], "]"}], ",", 
+   RowBox[{"ExtendedKey", "[", 
+    RowBox[{"\<\"rA\"\>", ",", "\<\"Magnitude\"\>"}], "]"}], ",", 
+   RowBox[{"ExtendedKey", "[", 
+    RowBox[{"\<\"rA\"\>", ",", "\<\"Phase\"\>"}], "]"}], ",", 
+   RowBox[{"ExtendedKey", "[", 
+    RowBox[{"\<\"rB\"\>", ",", "\<\"I\"\>"}], "]"}], ",", 
+   RowBox[{"ExtendedKey", "[", 
+    RowBox[{"\<\"rB\"\>", ",", "\<\"Q\"\>"}], "]"}], ",", 
+   RowBox[{"ExtendedKey", "[", 
+    RowBox[{"\<\"rB\"\>", ",", "\<\"Magnitude\"\>"}], "]"}], ",", 
+   RowBox[{"ExtendedKey", "[", 
+    RowBox[{"\<\"rB\"\>", ",", "\<\"Phase\"\>"}], "]"}]}], "}"}]], "Output",
+ CellLabel->"Out[2]= ",
+ CellID->2102568199,ExpressionUUID->"a5885deb-b7a9-4a85-a7ff-b1fd3f867ed2"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Per-shot data", "ExampleSubsection",
+ CellID->778033887,ExpressionUUID->"239f6a50-d253-49ce-9bb7-69ef03becd1b"],
+
+Cell[TextData[{
+ "When the program saved every shot of an element, its streams are ",
+ Cell[BoxData[
+  RowBox[{"{", 
+   RowBox[{"N_shots", ",", " ", "N_sweep"}], "}"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "e2cb7741-1ee8-438f-9bd3-9a9117f0d46c"],
+ " matrices; this job has four shots at two sweep points:"
+}], "ExampleText",
+ CellID->584888712,ExpressionUUID->"55297d16-aea6-4e5f-a70e-ea193cc778a5"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"perShotJob", " ", "=", " ", 
+  RowBox[{"QUAExecute", "[", 
+   RowBox[{"<|", 
+    RowBox[{
+     RowBox[{"\"\<Status\>\"", " ", "->", " ", "\"\<Completed\>\""}], ",", 
+     "\n", "   ", 
+     RowBox[{"\"\<Program\>\"", " ", "->", " ", 
+      RowBox[{"QUAProgram", "[", 
+       RowBox[{"<|", 
+        RowBox[{
+         RowBox[{"\"\<Name\>\"", " ", "->", " ", "\"\<Per shot\>\""}], ",", 
+         " ", 
+         RowBox[{"\"\<Averages\>\"", " ", "->", " ", "4"}], ",", "\n", 
+         "      ", 
+         RowBox[{"\"\<Measurement\>\"", " ", "->", " ", 
+          RowBox[{"<|", 
+           RowBox[{"\"\<qA1\>\"", " ", "->", " ", 
+            RowBox[{"<|", 
+             RowBox[{
+              
+              RowBox[{"\"\<Mode\>\"", " ", "->", 
+               " ", "\"\<DualDemodFull\>\""}], ",", " ", 
+              RowBox[{"\"\<SaveAll\>\"", " ", "->", " ", "True"}]}], "|>"}]}],
+            "|>"}]}], ",", "\n", "      ", 
+         RowBox[{"\"\<SweepKey\>\"", " ", "->", " ", "\"\<Amplitude\>\""}], ",",
+          " ", 
+         RowBox[{"\"\<SweepValues\>\"", " ", "->", " ", 
+          RowBox[{"{", 
+           RowBox[{"0.5", ",", " ", "1."}], "}"}]}], ",", " ", 
+         RowBox[{"\"\<SweepPoints\>\"", " ", "->", " ", "2"}], ",", "\n", 
+         "      ", 
+         RowBox[{"\"\<TotalShots\>\"", " ", "->", " ", "8"}]}], "|>"}], 
+       "]"}]}], ",", "\n", "   ", 
+     RowBox[{"\"\<StartTime\>\"", " ", "->", " ", 
+      RowBox[{"DateObject", "[", 
+       RowBox[{"{", 
+        RowBox[{
+        "2026", ",", " ", "6", ",", " ", "1", ",", " ", "14", ",", " ", "30", 
+         ",", " ", "0"}], "}"}], "]"}]}], ",", " ", 
+     RowBox[{"\"\<Address\>\"", " ", "->", " ", "\"\<192.168.1.10\>\""}], ",",
+      "\n", "   ", 
+     RowBox[{"\"\<Streams\>\"", " ", "->", " ", 
+      RowBox[{"<|", 
+       RowBox[{
+        RowBox[{"\"\<I_qA1\>\"", " ", "->", " ", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"0.10", ",", " ", "0.30"}], "}"}], ",", " ", 
+           RowBox[{"{", 
+            RowBox[{"0.12", ",", " ", "0.33"}], "}"}], ",", " ", 
+           RowBox[{"{", 
+            RowBox[{"0.11", ",", " ", "0.31"}], "}"}], ",", " ", 
+           RowBox[{"{", 
+            RowBox[{"0.13", ",", " ", "0.34"}], "}"}]}], "}"}]}], ",", "\n", 
+        "      ", 
+        RowBox[{"\"\<Q_qA1\>\"", " ", "->", " ", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"0.05", ",", " ", "0.20"}], "}"}], ",", " ", 
+           RowBox[{"{", 
+            RowBox[{"0.06", ",", " ", "0.22"}], "}"}], ",", " ", 
+           RowBox[{"{", 
+            RowBox[{"0.05", ",", " ", "0.21"}], "}"}], ",", " ", 
+           RowBox[{"{", 
+            RowBox[{"0.07", ",", " ", "0.23"}], "}"}]}], "}"}]}]}], 
+       "|>"}]}]}], "|>"}], "]"}]}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->122181400,ExpressionUUID->"e192fa37-0f59-4dbe-bd6b-cf2af6fdf29d"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["QUAExecute",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxOpener"]], 
+              ButtonFunction :> (Typeset`open$$ = True), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              RGBColor[0.24, 0.42, 0.75], 
+              DiskBox[{0, 0}, 1], 
+              GrayLevel[1], 
+              InsetBox[
+               FormBox[
+                StyleBox[
+                "\"QE\"", Bold, 9, FontFamily -> "Helvetica", StripOnInput -> 
+                 False], TraditionalForm], {0, 0}]}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}], PlotRange -> {{-1.2, 1.2}, {-1.2, 1.2}}, 
+             Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Name: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Experiment\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Status: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TemplateBox[{
+                    StyleBox["\"\[Checkmark]\"", 
+                    RGBColor[0, 
+                    Rational[2, 3], 0], StripOnInput -> False], 
+                    "\" Completed\""}, "RowDefault"], "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxCloser"]], 
+              ButtonFunction :> (Typeset`open$$ = False), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              RGBColor[0.24, 0.42, 0.75], 
+              DiskBox[{0, 0}, 1], 
+              GrayLevel[1], 
+              InsetBox[
+               FormBox[
+                StyleBox[
+                "\"QE\"", Bold, 9, FontFamily -> "Helvetica", StripOnInput -> 
+                 False], TraditionalForm], {0, 0}]}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}], PlotRange -> {{-1.2, 1.2}, {-1.2, 1.2}}, 
+             Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Name: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Experiment\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Status: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TemplateBox[{
+                    StyleBox["\"\[Checkmark]\"", 
+                    RGBColor[0, 
+                    Rational[2, 3], 0], StripOnInput -> False], 
+                    "\" Completed\""}, "RowDefault"], "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Job ID: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  StyleBox[
+                  "\"?...\"", FontFamily -> "Courier", StripOnInput -> False],
+                   "SummaryItem"]}], ""}, {
+               RowBox[{
+                 TagBox["\"Shots: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"0 / 0\"", "SummaryItem"]}], ""}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`QUALink`QUAExecute[<|
+   "Status" -> "Completed", "Program" -> 
+    WolframQuantumComputation`QUALink`QUAProgram[<|
+      "Name" -> "Per shot", "Averages" -> 4, 
+       "Measurement" -> <|
+        "qA1" -> <|"Mode" -> "DualDemodFull", "SaveAll" -> True|>|>, 
+       "SweepKey" -> "Amplitude", "SweepValues" -> {0.5, 1.}, "SweepPoints" -> 
+       2, "TotalShots" -> 8|>], "StartTime" -> 
+    DateObject[{2026, 6, 1, 14, 30, 0}, "Instant", "Gregorian", -8.], 
+    "Address" -> "192.168.1.10", 
+    "Streams" -> <|
+     "I_qA1" -> {{0.1, 0.3}, {0.12, 0.33}, {0.11, 0.31}, {0.13, 0.34}}, 
+      "Q_qA1" -> {{0.05, 0.2}, {0.06, 0.22}, {0.05, 0.21}, {0.07, 0.23}}|>|>],
+  
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->697178203,ExpressionUUID->"cff879c1-14ce-4e05-98c9-58cbf26c041f"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The table gains a ",
+ Cell[BoxData["\"\<Shot\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "635f8b30-a390-45b6-a617-739d746fc76c"],
+ " column and one row per shot and sweep point:"
+}], "ExampleText",
+ CellID->1443067794,ExpressionUUID->"641511d3-3d0e-4d62-9240-ef8e6b6200bb"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"QUAFetch", "[", "perShotJob", "]"}]], "Input",
+ CellLabel->"In[2]:= ",
+ CellID->539735147,ExpressionUUID->"fd79eec2-dfb1-4f80-a4bf-26afe1c267d4"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 8, "ColumnCount" -> 7, "ColumnTypes" -> 
+      Grid[{{"Shot", "Integer64"}, {"SweepIndex", "Integer64"}, {
+         "SweepValue", "Real64"}, {
+          ExtendedKey["qA1", "I"], "Real64"}, {
+          ExtendedKey["qA1", "Q"], "Real64"}, {
+          ExtendedKey["qA1", "Magnitude"], "Real64"}, {
+          ExtendedKey["qA1", "Phase"], "Real64"}}, Alignment -> Left], 
+      "Backend" -> "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-d48dbe4e-2035-4ce7-905e-95ed9f7e1f82", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> TableViewBox[
+     Tabular[<|
+      "RawSchema" -> <|
+        "ColumnProperties" -> <|
+          "Shot" -> <|"ElementType" -> "Integer64"|>, 
+           "SweepIndex" -> <|"ElementType" -> "Integer64"|>, 
+           "SweepValue" -> <|"ElementType" -> "Real64"|>, 
+           ExtendedKey["qA1", "I"] -> <|"ElementType" -> "Real64"|>, 
+           ExtendedKey["qA1", "Q"] -> <|"ElementType" -> "Real64"|>, 
+           ExtendedKey["qA1", "Magnitude"] -> <|"ElementType" -> "Real64"|>, 
+           ExtendedKey["qA1", "Phase"] -> <|"ElementType" -> "Real64"|>|>, 
+         "KeyColumns" -> None, "Backend" -> "WolframKernel"|>, 
+       "Options" -> {}, 
+       "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+             
+             TabularColumn[<|
+              "Data" -> {{1, 1, 2, 2, 3, 3, 4, 4}, {}, None}, "ElementType" -> 
+               "Integer64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{1, 2, 1, 2, 1, 2, 1, 2}, {}, None}, "ElementType" -> 
+               "Integer64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{0.5, 1., 0.5, 1., 0.5, 1., 0.5, 1.}, {}, None}, 
+               "ElementType" -> "Real64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{0.1, 0.3, 0.12, 0.33, 0.11, 0.31, 0.13, 0.34}, {}, 
+                 None}, "ElementType" -> "Real64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{0.05, 0.2, 0.06, 0.22, 0.05, 0.21, 0.07, 0.23}, {}, 
+                 None}, "ElementType" -> "Real64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{0.1118033988749895, 0.36055512754639896`, 
+                 0.1341640786499874, 0.3966106403010388, 0.12083045973594572`,
+                  0.3744329045369811, 0.147648230602334, 
+                 0.41048751503547587`}, {}, None}, "ElementType" -> 
+               "Real64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{0.4636476090008061, 0.5880026035475676, 
+                 0.4636476090008061, 0.5880026035475675, 0.4266274931268761, 
+                 0.5954098754787326, 0.49394136891958124`, 
+                 0.5947592574833528}, {}, None}, "ElementType" -> 
+               "Real64"|>]}}]|>|>], Expression, 
+     AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+     TableViewBoxAlignment -> <|
+      "ColumnsIndexed" -> {
+        1 -> Right, 2 -> Right, 3 -> Right, 4 -> Right, 5 -> Right, 6 -> 
+         Right, 7 -> Right}|>, 
+     "TableViewBoxFieldType" -> <|
+      "ColumnsIndexed" -> {
+        1 -> Number, 2 -> Number, 3 -> Number, 4 -> Number, 5 -> Number, 6 -> 
+         Number, 7 -> Number}|>, 
+     "TableViewBoxItemDisplayRules" -> <|
+      "Columns" -> {{{Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+       "ColumnsIndexed" -> {
+        1 -> {Integer -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         2 -> {Integer -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         3 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         4 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 3, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         5 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 3, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         6 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 3, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         7 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 3, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}}|>, 
+     "TableViewBoxHeaders" -> <|"ColumnsIndexed" -> {1 -> ItemBox[
+           TemplateBox[{"\"Shot\""}, "Integer64TabularHeader"], 
+           Alignment -> {Automatic, Center}], 2 -> ItemBox[
+           TemplateBox[{"\"SweepIndex\""}, "Integer64TabularHeader"], 
+           Alignment -> {Automatic, Center}], 3 -> ItemBox[
+           TemplateBox[{"\"SweepValue\""}, "Real64TabularHeader"], 
+           Alignment -> {Automatic, Center}], 4 -> TypeSpecifier["Column"][{
+            
+            TemplateBox[<|"LabelBoxes" -> "\"qA1\""|>, 
+             "CenteredTabularHeaderLabel"], 
+            TemplateBox[{"\"I\""}, "Real64TabularHeader"]}], 5 -> 
+         TypeSpecifier["Column"][{"\[SpanFromLeft]", 
+            TemplateBox[{"\"Q\""}, "Real64TabularHeader"]}], 6 -> 
+         TypeSpecifier["Column"][{"\[SpanFromLeft]", 
+            TemplateBox[{"\"Magnitude\""}, "Real64TabularHeader"]}], 7 -> 
+         TypeSpecifier["Column"][{"\[SpanFromLeft]", 
+            TemplateBox[{"\"Phase\""}, "Real64TabularHeader"]}]}|>, 
+     "TableViewBoxHeaderStyle" -> <|"Columns" -> {{"TabularPrimaryData"}}|>, 
+     "HeaderDimensions" -> {1, 2}, 
+     TableViewBoxItemSize -> <|
+      "ColumnsIndexed" -> {
+        1 -> 4, 2 -> 6, 3 -> 6, 4 -> 4, 5 -> 4, 6 -> 6, 7 -> 4}|>], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {
+      1 -> {3, 4}, 2 -> {3, 6}, 3 -> {3, 6}, 4 -> {3, 4}, 5 -> {3, 4}, 
+       6 -> {3, 6}, 7 -> {3, 4}}|>|>,
+  "Tabular"]], "Output",
+ CellLabel->"Out[2]= ",
+ CellID->63379209,ExpressionUUID->"eb97951b-45f3-4cd0-9bda-a30b242e6b0f"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Gate-level counts", "ExampleSubsection",
+ CellID->2137773191,ExpressionUUID->"791ae4fa-1958-4836-8a2c-84cfb108e4f1"],
+
+Cell["\<\
+A gate-level job carries one classical-bit register, one bit per measured \
+clbit per shot; this one holds five shots of two clbits:\
+\>", "ExampleText",
+ CellID->309654430,ExpressionUUID->"d22cf7d6-267a-456f-a0cb-0ff194f6ae5c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"gateJob", " ", "=", " ", 
+  RowBox[{"QUAExecute", "[", 
+   RowBox[{"<|", 
+    RowBox[{
+     RowBox[{"\"\<Status\>\"", " ", "->", " ", "\"\<Completed\>\""}], ",", 
+     "\n", "   ", 
+     RowBox[{"\"\<Program\>\"", " ", "->", " ", 
+      RowBox[{"QUAProgram", "[", 
+       RowBox[{"<|", 
+        RowBox[{
+         RowBox[{"\"\<Name\>\"", " ", "->", " ", "\"\<Bell\>\""}], ",", " ", 
+         RowBox[{"\"\<Kind\>\"", " ", "->", " ", "\"\<GateLevel\>\""}], ",", 
+         "\n", "      ", 
+         RowBox[{"\"\<StreamNames\>\"", " ", "->", " ", 
+          RowBox[{"{", "\"\<c\>\"", "}"}]}], ",", " ", 
+         RowBox[{"\"\<ClbitCount\>\"", " ", "->", " ", "2"}]}], "|>"}], 
+       "]"}]}], ",", "\n", "   ", 
+     RowBox[{"\"\<StartTime\>\"", " ", "->", " ", 
+      RowBox[{"DateObject", "[", 
+       RowBox[{"{", 
+        RowBox[{
+        "2026", ",", " ", "6", ",", " ", "1", ",", " ", "14", ",", " ", "30", 
+         ",", " ", "0"}], "}"}], "]"}]}], ",", " ", 
+     RowBox[{"\"\<Address\>\"", " ", "->", " ", "\"\<192.168.1.10\>\""}], ",",
+      "\n", "   ", 
+     RowBox[{"\"\<Streams\>\"", " ", "->", " ", 
+      RowBox[{"<|", 
+       RowBox[{"\"\<c\>\"", " ", "->", " ", 
+        RowBox[{"{", 
+         RowBox[{
+         "False", ",", " ", "False", ",", " ", "True", ",", " ", "True", ",", 
+          " ", "False", ",", " ", "False", ",", " ", "True", ",", " ", "True",
+           ",", " ", "True", ",", " ", "True"}], "}"}]}], "|>"}]}]}], "|>"}], 
+   "]"}]}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->705999891,ExpressionUUID->"17a22a47-301c-46fe-9b0b-c1fedab87ba7"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["QUAExecute",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxOpener"]], 
+              ButtonFunction :> (Typeset`open$$ = True), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              RGBColor[0.24, 0.42, 0.75], 
+              DiskBox[{0, 0}, 1], 
+              GrayLevel[1], 
+              InsetBox[
+               FormBox[
+                StyleBox[
+                "\"QE\"", Bold, 9, FontFamily -> "Helvetica", StripOnInput -> 
+                 False], TraditionalForm], {0, 0}]}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}], PlotRange -> {{-1.2, 1.2}, {-1.2, 1.2}}, 
+             Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Name: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Experiment\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Status: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TemplateBox[{
+                    StyleBox["\"\[Checkmark]\"", 
+                    RGBColor[0, 
+                    Rational[2, 3], 0], StripOnInput -> False], 
+                    "\" Completed\""}, "RowDefault"], "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxCloser"]], 
+              ButtonFunction :> (Typeset`open$$ = False), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              RGBColor[0.24, 0.42, 0.75], 
+              DiskBox[{0, 0}, 1], 
+              GrayLevel[1], 
+              InsetBox[
+               FormBox[
+                StyleBox[
+                "\"QE\"", Bold, 9, FontFamily -> "Helvetica", StripOnInput -> 
+                 False], TraditionalForm], {0, 0}]}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}], PlotRange -> {{-1.2, 1.2}, {-1.2, 1.2}}, 
+             Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Name: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Experiment\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Status: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TemplateBox[{
+                    StyleBox["\"\[Checkmark]\"", 
+                    RGBColor[0, 
+                    Rational[2, 3], 0], StripOnInput -> False], 
+                    "\" Completed\""}, "RowDefault"], "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Job ID: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  StyleBox[
+                  "\"?...\"", FontFamily -> "Courier", StripOnInput -> False],
+                   "SummaryItem"]}], ""}, {
+               RowBox[{
+                 TagBox["\"Shots: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"0 / 0\"", "SummaryItem"]}], ""}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`QUALink`QUAExecute[<|
+   "Status" -> "Completed", "Program" -> 
+    WolframQuantumComputation`QUALink`QUAProgram[<|
+      "Name" -> "Bell", "Kind" -> "GateLevel", "StreamNames" -> {"c"}, 
+       "ClbitCount" -> 2|>], "StartTime" -> 
+    DateObject[{2026, 6, 1, 14, 30, 0}, "Instant", "Gregorian", -8.], 
+    "Address" -> "192.168.1.10", 
+    "Streams" -> <|
+     "c" -> {False, False, True, True, False, False, True, True, True, 
+        True}|>|>],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1529790625,ExpressionUUID->"826e1a41-7190-43bd-b86b-8187f5ea02f8"]
+}, Open  ]],
+
+Cell["\<\
+The register is reshaped into bitstring counts and probabilities:\
+\>", "ExampleText",
+ CellID->703697117,ExpressionUUID->"a948f052-e45e-461a-8f38-d8bfd97afe52"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"QUAFetch", "[", "gateJob", "]"}]], "Input",
+ CellLabel->"In[2]:= ",
+ CellID->1368367374,ExpressionUUID->"e46df109-b144-46b4-a028-9200f265045a"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 2, "ColumnCount" -> 3, "ColumnTypes" -> 
+      Grid[{{"Bitstring", "String"}, {"Counts", "Integer64"}, {
+         "Probability", "Real64"}}, Alignment -> Left], "Backend" -> 
+      "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-057f8b1c-c5bb-4cf1-9407-11c4a2b2aa1d", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> TableViewBox[
+     Tabular[<|
+      "RawSchema" -> <|
+        "ColumnProperties" -> <|
+          "Bitstring" -> <|"ElementType" -> "String"|>, 
+           "Counts" -> <|"ElementType" -> "Integer64"|>, 
+           "Probability" -> <|"ElementType" -> "Real64"|>|>, "KeyColumns" -> 
+         None, "Backend" -> "WolframKernel"|>, "Options" -> {}, 
+       "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+             
+             TabularColumn[<|
+              "Data" -> {{3, {0, 2, 4}, "1100"}, {}, None}, "ElementType" -> 
+               "String"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{3, 2}, {}, None}, "ElementType" -> "Integer64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{0.6, 0.4}, {}, None}, "ElementType" -> 
+               "Real64"|>]}}]|>|>], Expression, 
+     AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+     TableViewBoxAlignment -> <|
+      "ColumnsIndexed" -> {1 -> Left, 2 -> Right, 3 -> Right}|>, 
+     "TableViewBoxFieldType" -> <|
+      "ColumnsIndexed" -> {1 -> String, 2 -> Number, 3 -> Number}|>, 
+     "TableViewBoxItemDisplayRules" -> <|
+      "Columns" -> {{{Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+       "ColumnsIndexed" -> {
+        1 -> {}, 
+         2 -> {Integer -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         3 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 3, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}}|>, 
+     "TableViewBoxHeaders" -> <|
+      "ColumnsIndexed" -> {
+        1 -> TemplateBox[{"\"Bitstring\""}, "StringTabularHeader"], 2 -> 
+         TemplateBox[{"\"Counts\""}, "Integer64TabularHeader"], 3 -> 
+         TemplateBox[{"\"Probability\""}, "Real64TabularHeader"]}|>, 
+     "TableViewBoxHeaderStyle" -> <|"Columns" -> {{"TabularPrimaryData"}}|>, 
+     TableViewBoxItemSize -> <|
+      "ColumnsIndexed" -> {1 -> 6, 2 -> 4, 3 -> 7}|>], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {1 -> {3, 6}, 2 -> {3, 4}, 3 -> {3, 7}}|>|>,
+  "Tabular"]], "Output",
+ CellLabel->"Out[2]= ",
+ CellID->2094548249,ExpressionUUID->"28756eda-7de1-41ad-a2c2-d1d72d7d281d"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Generalizations & Extensions", "ExampleSection",ExpressionUUID->
+   "a148ce84-caec-4483-aa99-5b7bd6d55bf1"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1020263627,ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Options", "ExampleSection",ExpressionUUID->
+   "b26b6366-7922-4236-a426-38c0f5de13f0"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2061341341,ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Applications", "ExampleSection",ExpressionUUID->
+   "d5715ee2-1cae-4f33-89b2-0e99ea9caa6e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->258228157,ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Properties & Relations", "ExampleSection",ExpressionUUID->
+   "d18b1e1f-4c4c-49a5-bb54-1e5e145ddf4e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2123667759,ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Possible Issues", "ExampleSection",ExpressionUUID->
+   "dda06a82-eb41-4b48-8510-6cb821647761"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1305812373,ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f"],
+
+Cell[TextData[{
+ "A job whose status is ",
+ Cell[BoxData["\"\<Error\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "2463d6b6-5843-4c5c-9cb5-2410cafeace1"],
+ " gives a ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Failure"]], "paclet:ref/Failure"},
+   "RefLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "95fd5322-0ae2-454b-b8b5-ccc07226ba99"],
+ " carrying the original error message instead of a table:"
+}], "ExampleText",
+ CellID->1872846089,ExpressionUUID->"9754c23a-ae5c-4281-b535-7460fcadd107"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"QUAFetch", "[", 
+  RowBox[{"QUAExecute", "[", 
+   RowBox[{"<|", 
+    RowBox[{
+     RowBox[{"\"\<Status\>\"", " ", "->", " ", "\"\<Error\>\""}], ",", " ", 
+     RowBox[{"\"\<Error\>\"", " ", "->", " ", "\"\<server error\>\""}], ",", 
+     "\n", "   ", 
+     RowBox[{"\"\<StartTime\>\"", " ", "->", " ", 
+      RowBox[{"DateObject", "[", 
+       RowBox[{"{", 
+        RowBox[{
+        "2026", ",", " ", "6", ",", " ", "1", ",", " ", "14", ",", " ", "30", 
+         ",", " ", "0"}], "}"}], "]"}]}], ",", "\n", "   ", 
+     RowBox[{"\"\<Program\>\"", " ", "->", " ", 
+      RowBox[{"QUAProgram", "[", 
+       RowBox[{"<|", 
+        RowBox[{
+         RowBox[{"\"\<Name\>\"", " ", "->", " ", "\"\<Power Rabi\>\""}], ",", 
+         " ", 
+         RowBox[{"\"\<SweepValues\>\"", " ", "->", " ", 
+          RowBox[{"{", "}"}]}]}], "|>"}], "]"}]}], ",", "\n", "   ", 
+     RowBox[{"\"\<Streams\>\"", " ", "->", " ", 
+      RowBox[{"<|", "|>"}]}]}], "|>"}], "]"}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1215203386,ExpressionUUID->"0e88ed56-db89-4edc-b162-3767c4aaeb71"],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"QUAFetch", "::", "jobError"}], "MessageName"], 
+  RowBox[{":", " "}], 
+  RowBox[{"job", " ", 
+   RowBox[{"failed", ":", " "}]}], 
+  RowBox[{"server", " ", "error"}]}]], "Message", "MSG",
+ CellID->682158918,ExpressionUUID->"318b9c49-7215-45a6-b374-b454637199f4"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["Failure",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            FrameBox[
+             StyleBox["\"\[WarningSign]\"", 
+              Directive["Message", 35], StripOnInput -> False], 
+             ContentPadding -> False, FrameStyle -> None, 
+             FrameMargins -> {{0, 0}, {0, 0}}, StripOnInput -> False], 
+            GridBox[{{
+               TagBox[
+                GridBox[{{
+                   TagBox["\"Message: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox[
+                   "\"job failed: \\!\\(\\*TagBox[\\\"\\\\\\\"server \
+error\\\\\\\"\\\", Function[Short[Slot[1], 3]]]\\)\"", "SummaryItem"]}}, 
+                 GridBoxItemSize -> {"Columns" -> {6.5, All, Automatic}}, 
+                 GridBoxAlignment -> {"Columns" -> {{Left}}}, 
+                 GridBoxSpacings -> {"Columns" -> {{0}}}], "SummaryItem"]}, {
+               TagBox[
+                GridBox[{{
+                   TagBox["\"Tag: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox["\"JobError\"", "SummaryItem"]}}, 
+                 GridBoxItemSize -> {"Columns" -> {6.5, All, Automatic}}, 
+                 GridBoxAlignment -> {"Columns" -> {{Left}}}, 
+                 GridBoxSpacings -> {"Columns" -> {{0}}}], "SummaryItem"]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            FrameBox[
+             StyleBox["\"\[WarningSign]\"", 
+              Directive["Message", 35], StripOnInput -> False], 
+             ContentPadding -> False, FrameStyle -> None, 
+             FrameMargins -> {{0, 0}, {0, 0}}, StripOnInput -> False], 
+            GridBox[{{
+               TagBox[
+                GridBox[{{
+                   TagBox["\"Message: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox[
+                   "\"job failed: \\!\\(\\*TagBox[\\\"\\\\\\\"server \
+error\\\\\\\"\\\", Function[Short[Slot[1], 3]]]\\)\"", "SummaryItem"]}}, 
+                 GridBoxItemSize -> {"Columns" -> {6.5, All, Automatic}}, 
+                 GridBoxAlignment -> {"Columns" -> {{Left}}}, 
+                 GridBoxSpacings -> {"Columns" -> {{0}}}], "SummaryItem"]}, {
+               TagBox[
+                GridBox[{{
+                   TagBox["\"Tag: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox["\"JobError\"", "SummaryItem"]}}, 
+                 GridBoxItemSize -> {"Columns" -> {6.5, All, Automatic}}, 
+                 GridBoxAlignment -> {"Columns" -> {{Left}}}, 
+                 GridBoxSpacings -> {"Columns" -> {{0}}}], "SummaryItem"]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  Failure[
+  "JobError", <|
+   "MessageTemplate" :> 
+    MessageName[WolframQuantumComputation`QUALink`QUAFetch, "jobError"], 
+    "MessageParameters" -> {"server error"}|>],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1849681854,ExpressionUUID->"d4507556-f5d1-4072-9638-66db7b6514a4"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Interactive Examples", "ExampleSection",ExpressionUUID->
+   "e1fe5ce4-66df-44f8-b96d-14ea9265eaf2"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1653164318,ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Neat Examples", "ExampleSection",ExpressionUUID->
+   "898193c6-0d9f-4097-90dd-7bc455972e43"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->589267740,ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"c83e5b59-d200-4539-afdc-500ed06d3c87"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"d4e38c0c-d937-44f2-85a5-7c0e8fc755ab"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "4c68d818-8923-4121-80f8-cf0eabb4c0de"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Categorization",
+ Cell[BoxData[
+  TemplateBox[{"Metadata", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Metadata such as page URI, context, and type of documentation page.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "4b3d4122-3cd4-481f-a8ff-5aefbb03e00d"]
+}], "CategorizationSection",
+ CellID->1755438392,ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a"],
+
+Cell["WolframQuantumComputation/QUALink", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec"],
+
+Cell["WolframQuantumComputation`QUALink`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191"],
+
+Cell["WolframQuantumComputation/QUALink/ref/QUAFetch", "Categorization",
+ CellLabel->"URI",
+ CellID->1141877058,ExpressionUUID->"dc6d9ce6-53cd-4131-98ef-340b93c7a9f8"]
+}, Closed]],
+
+Cell["Keywords", "KeywordsSection",
+ CellID->477174294,ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6"],
+
+Cell[CellGroupData[{
+
+Cell["Syntax Templates", "TemplatesSection",
+ CellID->1872225408,ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Additional Function Template",
+ CellID->1562036412,ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Arguments Pattern",
+ CellID->158391909,ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Local Variables",
+ CellID->1360575930,ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Color Equal Signs",
+ CellID->793782254,ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{5, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "QUAFetch", "context" -> "WolframQuantumComputation`QUALink`", 
+    "keywords" -> {
+     "QUAFetch", "QUALink", "QUAExecute", "Tabular", "measurement", "I/Q", 
+      "magnitude", "phase", "multiplexed readout", "bitstring counts", "OPX"},
+     "summary" -> "", "paclet" -> "WolframQuantumComputation/QUALink", "uri" -> 
+    "WolframQuantumComputation/QUALink/ref/QUAFetch", "type" -> "Symbol", 
+    "index" -> True, "language" -> "en"}},
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"c207366e-060a-406b-a297-9e30e1628f43"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{
+ "ExtendedExamples"->{
+  Cell[31939, 827, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
+   CellTags->"ExtendedExamples",
+   CellID->533848431]}
+ }
+*)
+(*CellTagsIndex
+CellTagsIndex->{
+ {"ExtendedExamples", 87787, 2139}
+ }
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 106, 1, 70, "ObjectName",ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec",
+ CellID->1224892054],
+Cell[685, 25, 1279, 36, 70, "Usage",ExpressionUUID->"c8fc01c5-a5cf-4100-8512-1ae2275d8d88",
+ CellID->38413307],
+Cell[1967, 63, 551, 14, 70, "Notes",ExpressionUUID->"f5403faa-d040-4c49-9ebe-29559b1f82a3",
+ CellID->1798147401],
+Cell[2521, 79, 735, 18, 70, "Notes",ExpressionUUID->"3d5a719b-72e9-42c4-b5d0-c091e0554aa0",
+ CellID->844681989],
+Cell[3259, 99, 647, 15, 70, "Notes",ExpressionUUID->"05f2e2a1-6df7-4c36-b770-88ca4fa107fb",
+ CellID->2073722686],
+Cell[3909, 116, 1510, 43, 70, "Notes",ExpressionUUID->"b49707b9-3fde-43a5-939f-46903158f7f3",
+ CellID->1370450921],
+Cell[5422, 161, 841, 23, 70, "Notes",ExpressionUUID->"aa124162-4acf-40de-9de2-a72f7ef5fcbe",
+ CellID->1728409084],
+Cell[6266, 186, 799, 21, 70, "Notes",ExpressionUUID->"c2198279-eb9b-4cf3-bcd4-7ac6533dba84",
+ CellID->2129122227],
+Cell[7068, 209, 848, 21, 70, "Notes",ExpressionUUID->"83572cfa-2840-4818-90e5-af41412530d7",
+ CellID->1477033945],
+Cell[7919, 232, 1110, 32, 70, "Notes",ExpressionUUID->"4bbcbf6e-864a-4460-bd4f-6d1a4bf7f7c9",
+ CellID->164913118]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9066, 269, 459, 13, 70, "SeeAlsoSection",ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e",
+ CellID->1559318232],
+Cell[9528, 284, 1126, 31, 70, "SeeAlso",ExpressionUUID->"77d600eb-ce43-48d7-8e57-84bbf412acd3",
+ CellID->639866715]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[10691, 320, 435, 12, 70, "TechNotesSection",ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74",
+ CellID->792424486],
+Cell[11129, 334, 239, 5, 70, "Tutorials",ExpressionUUID->"786a7f30-cd0c-46f1-9f5a-949427ccbd1f",
+ CellID->125422419]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11405, 344, 116, 1, 70, "MoreAboutSection",ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5",
+ CellID->38303248],
+Cell[11524, 347, 314, 7, 70, "MoreAbout",ExpressionUUID->"92ee69bd-cf52-4470-a53b-9605a62d4484",
+ CellID->993269025]
+}, Open  ]],
+Cell[11853, 357, 471, 13, 70, "RelatedLinksSection",ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea",
+ CellID->47113304],
+Cell[CellGroupData[{
+Cell[12349, 374, 531, 14, 70, "ExamplesInitializationSection",ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5",
+ CellID->1718580883],
+Cell[12883, 390, 194, 3, 70, "ExampleInitialization",ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502",
+ CellID->1969679695]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[13114, 398, 442, 12, 70, "PrimaryExamplesSection",ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42",
+ CellID->880084151],
+Cell[13559, 412, 617, 14, 70, "ExampleText",ExpressionUUID->"8d53a41b-70d2-41ed-9cab-60d81c9eda4c",
+ CellID->1440440268],
+Cell[CellGroupData[{
+Cell[14201, 430, 2153, 50, 70, "Input",ExpressionUUID->"dc3e5265-1f1d-4011-bc53-5c9a944a29a2",
+ CellID->1885745508],
+Cell[16357, 482, 6535, 142, 70, "Output",ExpressionUUID->"e3a20729-5b0b-4e5e-ac20-5e3fb6d08a61",
+ CellID->906972661]
+}, Open  ]],
+Cell[22907, 627, 153, 1, 70, "ExampleText",ExpressionUUID->"e782975b-1717-4283-ac7c-0b40ac563819",
+ CellID->1989669239],
+Cell[CellGroupData[{
+Cell[23085, 632, 201, 4, 70, "Input",ExpressionUUID->"4cd68e30-b01b-4ac0-af24-eeee2addf347",
+ CellID->1231767977],
+Cell[23289, 638, 7776, 158, 70, "Output",ExpressionUUID->"8a8480db-a8b4-4e92-b0c4-76f87e26c52a",
+ CellID->1022834448]
+}, Open  ]],
+Cell[31080, 799, 148, 1, 70, "ExampleText",ExpressionUUID->"507c029f-0012-443b-b75d-e8220cf9be4c",
+ CellID->1465355656],
+Cell[CellGroupData[{
+Cell[31253, 804, 330, 8, 70, "Input",ExpressionUUID->"8eac238f-74e9-4b8d-a290-0e24e0075283",
+ CellID->1584493268],
+Cell[31586, 814, 304, 7, 70, "Output",ExpressionUUID->"95cc17b3-dd22-4c6e-b547-b8c148e40303",
+ CellID->346861392]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[31939, 827, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
+ CellTags->"ExtendedExamples",
+ CellID->533848431],
+Cell[CellGroupData[{
+Cell[32451, 844, 242, 5, 70, "ExampleSection",ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75",
+ CellID->1293636265],
+Cell[CellGroupData[{
+Cell[32718, 853, 123, 1, 70, "ExampleSubsection",ExpressionUUID->"6907c6ca-4513-4084-85c6-1c8dd4487642",
+ CellID->236636333],
+Cell[32844, 856, 464, 11, 70, "ExampleText",ExpressionUUID->"92812103-9736-4122-89d3-d6e5bc3094c6",
+ CellID->316971077],
+Cell[CellGroupData[{
+Cell[33333, 871, 2353, 55, 70, "Input",ExpressionUUID->"261b63a6-db84-4fa9-941d-96975561e029",
+ CellID->1940059632],
+Cell[35689, 928, 6572, 142, 70, "Output",ExpressionUUID->"bbfe2005-0e3d-4f62-9619-4c8c909cb47a",
+ CellID->607069022]
+}, Open  ]],
+Cell[42276, 1073, 152, 1, 70, "ExampleText",ExpressionUUID->"d8d993cd-7b39-4363-b493-700768b980cc",
+ CellID->1497001041],
+Cell[CellGroupData[{
+Cell[42453, 1078, 237, 5, 70, "Input",ExpressionUUID->"7ab13d14-5a45-41f0-b28e-ec98650694be",
+ CellID->1753490840],
+Cell[42693, 1085, 959, 20, 70, "Output",ExpressionUUID->"a5885deb-b7a9-4a85-a7ff-b1fd3f867ed2",
+ CellID->2102568199]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[43701, 1111, 117, 1, 70, "ExampleSubsection",ExpressionUUID->"239f6a50-d253-49ce-9bb7-69ef03becd1b",
+ CellID->778033887],
+Cell[43821, 1114, 425, 9, 70, "ExampleText",ExpressionUUID->"55297d16-aea6-4e5f-a70e-ea193cc778a5",
+ CellID->584888712],
+Cell[CellGroupData[{
+Cell[44271, 1127, 2918, 70, 70, "Input",ExpressionUUID->"e192fa37-0f59-4dbe-bd6b-cf2af6fdf29d",
+ CellID->122181400],
+Cell[47192, 1199, 6647, 145, 70, "Output",ExpressionUUID->"cff879c1-14ce-4e05-98c9-58cbf26c041f",
+ CellID->697178203]
+}, Open  ]],
+Cell[53854, 1347, 316, 7, 70, "ExampleText",ExpressionUUID->"641511d3-3d0e-4d62-9240-ef8e6b6200bb",
+ CellID->1443067794],
+Cell[CellGroupData[{
+Cell[54195, 1358, 169, 3, 70, "Input",ExpressionUUID->"fd79eec2-dfb1-4f80-a4bf-26afe1c267d4",
+ CellID->539735147],
+Cell[54367, 1363, 8889, 179, 70, "Output",ExpressionUUID->"eb97951b-45f3-4cd0-9bda-a30b242e6b0f",
+ CellID->63379209]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[63305, 1548, 122, 1, 70, "ExampleSubsection",ExpressionUUID->"791ae4fa-1958-4836-8a2c-84cfb108e4f1",
+ CellID->2137773191],
+Cell[63430, 1551, 238, 4, 70, "ExampleText",ExpressionUUID->"d22cf7d6-267a-456f-a0cb-0ff194f6ae5c",
+ CellID->309654430],
+Cell[CellGroupData[{
+Cell[63693, 1559, 1597, 36, 70, "Input",ExpressionUUID->"17a22a47-301c-46fe-9b0b-c1fedab87ba7",
+ CellID->705999891],
+Cell[65293, 1597, 6431, 141, 70, "Output",ExpressionUUID->"826e1a41-7190-43bd-b86b-8187f5ea02f8",
+ CellID->1529790625]
+}, Open  ]],
+Cell[71739, 1741, 171, 3, 70, "ExampleText",ExpressionUUID->"a948f052-e45e-461a-8f38-d8bfd97afe52",
+ CellID->703697117],
+Cell[CellGroupData[{
+Cell[71935, 1748, 167, 3, 70, "Input",ExpressionUUID->"e46df109-b144-46b4-a028-9200f265045a",
+ CellID->1368367374],
+Cell[72105, 1753, 3548, 73, 70, "Output",ExpressionUUID->"28756eda-7de1-41ad-a2c2-d1d72d7d281d",
+ CellID->2094548249]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[75692, 1831, 265, 5, 70, "ExampleSection",ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7",
+ CellID->1020263627],
+Cell[75960, 1838, 244, 5, 70, "ExampleSection",ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0",
+ CellID->2061341341],
+Cell[76207, 1845, 248, 5, 70, "ExampleSection",ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95",
+ CellID->258228157],
+Cell[76458, 1852, 259, 5, 70, "ExampleSection",ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438",
+ CellID->2123667759],
+Cell[CellGroupData[{
+Cell[76742, 1861, 252, 5, 70, "ExampleSection",ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f",
+ CellID->1305812373],
+Cell[76997, 1868, 560, 15, 70, "ExampleText",ExpressionUUID->"9754c23a-ae5c-4281-b535-7460fcadd107",
+ CellID->1872846089],
+Cell[CellGroupData[{
+Cell[77582, 1887, 1094, 25, 70, "Input",ExpressionUUID->"0e88ed56-db89-4edc-b162-3767c4aaeb71",
+ CellID->1215203386],
+Cell[78679, 1914, 309, 8, 70, "Message",ExpressionUUID->"318b9c49-7215-45a6-b374-b454637199f4",
+ CellID->682158918],
+Cell[78991, 1924, 4687, 95, 70, "Output",ExpressionUUID->"d4507556-f5d1-4072-9638-66db7b6514a4",
+ CellID->1849681854]
+}, Open  ]]
+}, Open  ]],
+Cell[83705, 2023, 257, 5, 70, "ExampleSection",ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7",
+ CellID->1653164318],
+Cell[83965, 2030, 249, 5, 70, "ExampleSection",ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e",
+ CellID->589267740]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[84251, 2040, 110, 1, 70, "MetadataSection",ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd",
+ CellID->311882160],
+Cell[84364, 2043, 476, 12, 70, "History",ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046",
+ CellID->341476719],
+Cell[CellGroupData[{
+Cell[84865, 2059, 485, 13, 70, "CategorizationSection",ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329",
+ CellID->1755438392],
+Cell[85353, 2074, 134, 2, 70, "Categorization",ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a",
+ CellID->686433507],
+Cell[85490, 2078, 161, 2, 70, "Categorization",ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec",
+ CellID->605800465],
+Cell[85654, 2082, 158, 2, 70, "Categorization",ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191",
+ CellID->468444828],
+Cell[85815, 2086, 167, 2, 70, "Categorization",ExpressionUUID->"dc6d9ce6-53cd-4131-98ef-340b93c7a9f8",
+ CellID->1141877058]
+}, Closed]],
+Cell[85997, 2091, 110, 1, 70, "KeywordsSection",ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6",
+ CellID->477174294],
+Cell[CellGroupData[{
+Cell[86132, 2096, 120, 1, 70, "TemplatesSection",ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c",
+ CellID->1872225408],
+Cell[86255, 2099, 149, 2, 70, "Template",ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72",
+ CellID->1562036412],
+Cell[86407, 2103, 137, 2, 70, "Template",ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec",
+ CellID->158391909],
+Cell[86547, 2107, 136, 2, 70, "Template",ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9",
+ CellID->1360575930],
+Cell[86686, 2111, 137, 2, 70, "Template",ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648",
+ CellID->793782254]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

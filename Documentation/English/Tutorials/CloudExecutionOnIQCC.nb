@@ -1,0 +1,2111 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     97286,       2102]
+NotebookOptionsPosition[     87410,       1915]
+NotebookOutlinePosition[     88426,       1943]
+CellTagsIndexPosition[     88383,       1940]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Cloud Execution on IQCC", "Title",
+ CellID->509267359,ExpressionUUID->"4ddb5767-1f00-4973-a411-49eacd07850d"],
+
+Cell[TextData[{
+ "JWT setup, cloud connect, automatic hardware derivation, and the typed \
+failure surfaces. Cloud mode lets a Wolfram Language user drive a real \
+OPX1000 on the IQCC cluster without provisioning a local QMM server, and the \
+entire workflow stays inside the same ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAProgram"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAProgram", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "e9c26397-baf5-4eed-adce-9c75341ea40e"],
+ " / ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAExecute"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAExecute", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "02d3cea5-2f2d-4096-8b85-b5fd814e7a20"],
+ " / ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAFetch"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAFetch", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "16112325-eed5-4e17-a9cb-e8d16a328020"],
+ " surface used in Direct mode."
+}], "Text",
+ CellID->38413307,ExpressionUUID->"908b0ccf-3339-4002-8d1b-bc80c5eae7c6"],
+
+Cell["Why Cloud mode is different", "Section",
+ CellID->1798147401,ExpressionUUID->"da4e74d7-35fd-4103-b2a8-eef633d8df4a"],
+
+Cell[TextData[{
+ "The IQCC cloud lets a Wolfram Language user execute a QUALink program \
+against real OPX1000 hardware (for example the ",
+ Cell[BoxData["\"\<arbel\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "167b3430-9c16-4cfe-9131-62d7bf71171c"],
+ " backend) without provisioning a local QMM server. Cloud mode is built on \
+top of ",
+ Cell[BoxData[
+  RowBox[{"iqcc_cloud", "_client"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "636583f0-fef0-4ed0-95dd-b9d0d731ef26"],
+ ": a JWT cached at ",
+ Cell["~/.config/iqcc_cloud/config.toml", "InlineCode",ExpressionUUID->
+  "11fd4e6c-6ab5-4cac-b003-2dfdf4eaa0d2"],
+ " authenticates each session, and the live cloud-state blob exposes the \
+qubit wiring and per-qubit calibration that QUALink auto-derives into the OPX \
+config."
+}], "Text",
+ CellID->844681989,ExpressionUUID->"013b6f5a-6791-43ee-8efc-eb1279c776ed"],
+
+Cell["\<\
+This tutorial walks the end-to-end Cloud workflow: token management, \
+connection, automatic hardware derivation, calibration access, and the typed \
+failures you will encounter at each step.\
+\>", "Text",
+ CellID->2073722686,ExpressionUUID->"48f7669c-5180-4bd9-af71-434d35e80aac"],
+
+Cell[BoxData[
+ RowBox[{"Needs", "[", "\"\<WolframQuantumComputation`QUALink`\>\"", 
+  "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellID->1370450921,ExpressionUUID->"bb387717-9e76-4ac8-ad30-a971c416174c"],
+
+Cell[BoxData[
+ RowBox[{"Needs", "[", "\"\<WolframQuantumComputation`QUALink`\>\"", 
+  "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellID->1728409084,ExpressionUUID->"a323b5cf-530c-4366-8ec3-a14ca47bc110"],
+
+Cell["Token management", "Section",
+ CellID->2129122227,ExpressionUUID->"248bd761-d3b2-4263-be1b-aa1769877bd2"],
+
+Cell[TextData[{
+ "The JWT comes from the IQCC dashboard (https://cloud.i-qcc.com). Tokens are \
+short-lived (about two weeks on Arbel). ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUACloudToken"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUACloudToken", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "ce29e655-8fe9-4315-a735-72c8257fa21b"],
+ " inspects, installs, and refreshes the cached tokens, interchangeable with \
+the ",
+ Cell["iqcc-cloud", "InlineCode",ExpressionUUID->
+  "7d888296-6cf6-4e87-9a35-aa5d9719922d"],
+ " CLI; either tool can read or write the same TOML file."
+}], "Text",
+ CellID->1477033945,ExpressionUUID->"f3219f7d-de28-4293-9037-90364bfcf360"],
+
+Cell["List all cached tokens with their statuses:", "Text",
+ CellID->164913118,ExpressionUUID->"20f1cb55-4636-4d0c-ae56-ee9fbdb177e0"],
+
+Cell[BoxData[
+ RowBox[{"QUACloudToken", "[", "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellID->1937154924,ExpressionUUID->"37da9e82-3b74-4d54-ad24-2d89d010a56d"],
+
+Cell[TextData[{
+ "Status values are ",
+ Cell[BoxData["\"\<OK\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "aeb59c74-8243-440a-ad74-34218943c8d5"],
+ ", ",
+ Cell[BoxData["\"\<ExpiringSoon\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "ba296848-2f6b-4c6a-b8c8-b805651db6a8"],
+ " (< 3 days remaining), ",
+ Cell[BoxData["\"\<Expired\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "50ae5ca8-8ab0-464e-81e0-b01991a3538b"],
+ ", ",
+ Cell[BoxData["\"\<NoToken\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "561ed78f-b748-42bd-bdaf-df559371ab16"],
+ ", or one of three diagnostic codes. When a token is expiring or expired, \
+install a fresh JWT from the dashboard:"
+}], "Text",
+ CellID->945325434,ExpressionUUID->"5a44ed61-3e50-45c9-95c8-cf856e2bb204"],
+
+Cell[BoxData[
+ RowBox[{"QUACloudToken", "[", 
+  RowBox[{"\"\<arbel\>\"", " ", "->", 
+   " ", "\"\<eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...\>\""}], "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellID->208522248,ExpressionUUID->"96bc4477-e146-4e5d-b697-ea1ed232fabf"],
+
+Cell[TextData[{
+ "The JWT shape is validated (three non-empty base64-url parts) before the \
+file is touched: malformed tokens return ",
+ Cell[BoxData[
+  RowBox[{"Failure", "[", 
+   RowBox[{"\"\<BadJWT\>\"", ",", " ", "..."}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "efa8ea62-c4e5-41fd-9334-d7c0a43f15ae"],
+ " without mutating state. The file is written ",
+ Cell[BoxData[
+  RowBox[{"chmod", " ", "0", "o600"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "6cbf3175-3fce-4428-8596-6c2d24168f87"],
+ "."
+}], "Text",
+ CellID->320640136,ExpressionUUID->"082a20a8-bebe-491b-bad2-4783225289c5"],
+
+Cell["Connection", "Section",
+ CellID->560324074,ExpressionUUID->"d8eeaa5b-d946-4d53-a88f-e7122e263b97"],
+
+Cell["With a valid token in place, open the connection:", "Text",
+ CellID->1158499561,ExpressionUUID->"1ef42a65-d029-441e-91af-a7d6f65c9aac"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"qm", " ", "=", " ", 
+   RowBox[{"QUAConnect", "[", 
+    RowBox[{"\"\<arbel\>\"", ",", " ", 
+     RowBox[{"\"\<Mode\>\"", " ", "->", " ", "\"\<Cloud\>\""}], ",", " ", 
+     RowBox[{"\"\<Backend\>\"", " ", "->", " ", "\"\<arbel\>\""}]}], "]"}]}], 
+  ";"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellID->1791376566,ExpressionUUID->"5cb91500-4d18-42f7-922a-0a9158ef86bb"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAConnect"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAConnect", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "e4533c35-5de3-4533-ae8c-b269ee8f72b2"],
+ " runs a preflight JWT check. A missing token short-circuits to ",
+ Cell[BoxData[
+  RowBox[{"Failure", "[", 
+   RowBox[{"\"\<NoCloudToken\>\"", ",", " ", "..."}], "]"}]], "InlineFormula",
+  
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "c50ade3e-4d9e-4294-9883-e3e0219c57c3"],
+ " before invoking ",
+ Cell[BoxData[
+  RowBox[{"iqcc_cloud", "_client"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "af9c97f6-e492-464d-a559-31c685e123eb"],
+ "; an expired token returns ",
+ Cell[BoxData[
+  RowBox[{"Failure", "[", 
+   RowBox[{"\"\<CloudTokenExpired\>\"", ",", " ", "..."}], "]"}]], 
+  "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "16720d20-ec34-49af-b56b-42e546e979bb"],
+ ". The reason for the preflight: ",
+ Cell[BoxData[
+  RowBox[{"iqcc_cloud", "_client"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "06169e56-f9b7-4c81-bdf0-4232bddf5a62"],
+ " does not raise on expired tokens during ",
+ Cell[".access_rights", "InlineCode",ExpressionUUID->
+  "a9fdac99-c14a-4ffe-8095-08df9776a826"],
+ " or ",
+ Cell[".summary()", "InlineCode",ExpressionUUID->
+  "56871c6f-a2bf-4190-aa54-f5d841d45787"],
+ "; it logs and returns empty data. Without the preflight, a Cloud-mode \
+session would silently come back with ",
+ Cell[BoxData[
+  RowBox[{"Connected", " ", "->", " ", "True"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "c67514c8-fa69-40b9-add5-f4eb5bd5a6c4"],
+ " and zero rights."
+}], "Text",
+ CellID->1730940878,ExpressionUUID->"232b981f-cbcf-43b3-81ba-77459b33dd2f"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"qm", "[", "\"\<Connected\>\"", "]"}], ",", " ", 
+   RowBox[{"qm", "[", "\"\<Mode\>\"", "]"}], ",", " ", 
+   RowBox[{"qm", "[", "\"\<Backend\>\"", "]"}]}], "}"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellID->234207732,ExpressionUUID->"fbe20439-54fe-4695-967a-cc120681a443"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "\<\"Cloud\"\>", ",", "\<\"arbel\"\>"}], 
+  "}"}]], "Output",
+ CellID->172241097,ExpressionUUID->"726e843a-a969-46db-8fa9-697edf4bc333"],
+
+Cell[TextData[{
+ "A Cloud connect also fetches the backend's ",
+ Cell[BoxData["transpiler_target"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "b1b62dc9-050d-4fe0-863d-fc87887032de"],
+ ", the machine-readable device description a gate-level transpiler needs: ",
+ Cell[BoxData[
+  RowBox[{"qm", "[", "\"\<CouplingMap\>\"", "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "d11f5281-0fd9-4222-b0ad-050bb9d9aa9d"],
+ " (directed ",
+ Cell[BoxData["cz"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "ccccc2ca-25e2-484c-9299-926d93ae1abd"],
+ " pairs), ",
+ Cell[BoxData[
+  RowBox[{"qm", "[", "\"\<CZErrors\>\"", "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "0fa04688-612f-4973-acdf-dbac2fc2afc6"],
+ " and ",
+ Cell[BoxData[
+  RowBox[{"qm", "[", "\"\<CZBellFidelity\>\"", "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "00d69051-d1ed-4d61-8578-7028cbd4578e"],
+ " (per-pair gate error and Bell-state fidelity), and ",
+ Cell[BoxData[
+  RowBox[{"qm", "[", "\"\<DeviceModel\>\"", "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "999083b6-77f1-482c-be62-294c494a41be"],
+ " / ",
+ Cell[BoxData[
+  RowBox[{"qm", "[", "\"\<TargetSpec\>\"", "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "7b1f9432-75f5-4577-812f-e42a263b19cd"],
+ " (the full normalized error model and a QiskitTarget spec). Those drive \
+gate-level transpilation of QuantumFramework circuits onto the device; this \
+tutorial stays on the pulse-level execution path."
+}], "Text",
+ CellID->1528447020,ExpressionUUID->"0eef1607-5b2d-46dd-b505-37a5ddef9fbe"],
+
+Cell["Auto-derived hardware profile", "Section",
+ CellID->419490180,ExpressionUUID->"421fc965-497f-4104-beed-582bb4aa7cf1"],
+
+Cell[TextData[{
+ "The big win of Cloud mode is that the hardware specification (controllers, \
+FEMs, upconverters, port assignment, mixer correction matrices) lives on the \
+cloud state and is pulled into ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAProgram"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAProgram", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "27adbc19-dfbe-4ccd-b256-6ebdb496d7cb"],
+ " automatically. Pass the connection handle as ",
+ Cell[BoxData["\"\<Hardware\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "0f980108-6113-4634-af24-c78788b9306f"],
+ " and add a ",
+ Cell[BoxData["\"\<QubitMap\>\""], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "334962d8-db7f-4f15-9408-d0053df7574f"],
+ " naming the qubit each element targets:"
+}], "Text",
+ CellID->459718093,ExpressionUUID->"b5bb765b-4b4a-40ba-8d55-874333c4fa4e"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"cal", " ", "=", " ", 
+   RowBox[{"qm", "[", 
+    RowBox[{"\"\<Calibration\>\"", ",", " ", "\"\<qA1\>\""}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{"prog", " ", "=", " ", 
+   RowBox[{"QUAProgram", "[", "\n", "  ", 
+    RowBox[{
+     RowBox[{"\"\<Qubit\>\"", "          ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"cal", "[", "\"\<XYFrequency\>\"", "]"}], ",", " ", 
+        RowBox[{"Exp", "[", 
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"t", " ", "-", " ", "24"}], ")"}], "^", "2"}]}], "/", 
+          "200"}], "]"}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"t", ",", " ", "0", ",", " ", "48"}], "}"}]}], "}"}]}], ",", 
+     "\n", "  ", 
+     RowBox[{"\"\<Resonator\>\"", "      ", "->", " ", 
+      RowBox[{"cal", "[", "\"\<ResonatorFrequency\>\"", "]"}]}], ",", "\n", 
+     "  ", 
+     RowBox[{"\"\<Amplitude\>\"", "      ", "->", " ", 
+      RowBox[{"Range", "[", 
+       RowBox[{"0", ",", " ", "1.99", ",", " ", "0.05"}], "]"}]}], ",", "\n", 
+     "  ", 
+     RowBox[{"\"\<Averages\>\"", "       ", "->", " ", "500"}], ",", "\n", 
+     "  ", 
+     RowBox[{"\"\<Thermalization\>\"", " ", "->", " ", "100000"}], ",", "\n", 
+     "  ", 
+     RowBox[{"\"\<DriveShape\>\"", "     ", "->", " ", "\"\<Calibrated\>\""}],
+      ",", "\n", "  ", 
+     RowBox[{"\"\<Hardware\>\"", "       ", "->", " ", "qm"}], ",", "\n", 
+     "  ", 
+     RowBox[{"\"\<QubitMap\>\"", "       ", "->", " ", 
+      RowBox[{"<|", 
+       RowBox[{
+        RowBox[{"\"\<Qubit\>\"", " ", "->", " ", "\"\<qA1.xy\>\""}], ",", " ", 
+        RowBox[{"\"\<Resonator\>\"", " ", "->", " ", "\"\<qA1.rr\>\""}]}], 
+       "|>"}]}]}], "]"}]}], ";"}]}], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellID->1033036918,ExpressionUUID->"660334c9-7049-4adc-8720-1bb897af8885"],
+
+Cell[TextData[{
+ "The hardware part of the config (controllers ",
+ Cell[BoxData["con1"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "d56c92ab-8c02-450a-b286-0ceff6d8c2be"],
+ ", ",
+ Cell[BoxData["con2"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "06eb0cee-f13c-40c4-802b-001c8aa61271"],
+ ", MW-FEM band selection, upconverter LO frequencies, port indices, DRAG \
+correction matrices) is built from ",
+ Cell[BoxData[
+  RowBox[{"qm", "[", "\"\<Wiring\>\"", "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "5ea9cc63-d804-4bb5-ac1b-cfcf97de53c7"],
+ " matched against the qubit map. A manual ",
+ Cell[BoxData[
+  RowBox[{"\"\<Hardware\>\"", " ", "->", " ", 
+   RowBox[{"<|", "...", "|>"}]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "3c29aa67-791e-4cb6-a625-98d452102d1c"],
+ " Association is always supported as an escape hatch."
+}], "Text",
+ CellID->866890859,ExpressionUUID->"58f01b10-4e45-460a-9faa-d1b7b5a13ef1"],
+
+Cell["Calibration access", "Section",
+ CellID->525523923,ExpressionUUID->"c8e10b47-4f98-48ca-a291-9d1f34bff300"],
+
+Cell[TextData[{
+ "The cloud state also carries per-qubit calibration: the readout integration \
+angle, the calibrated readout pulse duration and amplitude, the x180 \
+amplitude and DRAG parameters, and the flux operating-point bias. ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAProgram"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAProgram", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "cfaf0737-bcc5-4142-a40a-c750b041d208"],
+ " resolves these via a priority chain: explicit user option, then \
+calibration from ",
+ Cell[BoxData["qm"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "f0f7f860-6e06-4d3e-9902-df5a9508c50d"],
+ ", then per-element default."
+}], "Text",
+ CellID->256178540,ExpressionUUID->"1fec34e0-c3db-4101-a29b-38154e051ea9"],
+
+Cell[BoxData[
+ RowBox[{"Keys", " ", "@", " ", 
+  RowBox[{"qm", "[", 
+   RowBox[{"\"\<Calibration\>\"", ",", " ", "\"\<qA1\>\""}], "]"}]}]], "Input",\
+
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellID->909471688,ExpressionUUID->"f2c406e3-7ee8-4cec-b8a6-fbb745ddbe2c"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"\<\"Qubit\"\>", ",", "\<\"XYFrequency\"\>", 
+   ",", "\<\"XYLOFrequency\"\>", ",", "\<\"XYCorrectionMatrix\"\>", 
+   ",", "\<\"XYDriveAmplitude\"\>", ",", "\<\"XYDriveDuration\"\>", 
+   ",", "\<\"XYDriveShape\"\>", ",", "\<\"XYDriveTimeAverage\"\>", 
+   ",", "\<\"CalibratedDriveIntegral\"\>", ",", "\<\"XYHalfPiAmplitude\"\>", 
+   ",", "\<\"XYHalfPiDuration\"\>", ",", "\<\"XYHalfPiIntegral\"\>", 
+   ",", "\<\"XYDriveAlpha\"\>", ",", "\<\"XYDriveAnharmonicity\"\>", 
+   ",", "\<\"XYDriveAxisAngle\"\>", ",", "\<\"XYDriveDetuning\"\>", 
+   ",", "\<\"FluxJointOffset\"\>", ",", "\<\"FluxIndependentOffset\"\>", 
+   ",", "\<\"FluxPoint\"\>", ",", "\<\"FluxBiasValue\"\>", 
+   ",", "\<\"FluxPortSpec\"\>", ",", "\<\"ResonatorFrequency\"\>", 
+   ",", "\<\"ResonatorLOFrequency\"\>", 
+   ",", "\<\"ResonatorCorrectionMatrix\"\>", ",", "\<\"ReadoutAmplitude\"\>", 
+   ",", "\<\"ReadoutDuration\"\>", ",", "\<\"IntegrationWeightsAngle\"\>", 
+   ",", "\<\"ReadoutPulse\"\>", ",", "\<\"DrachmaReadoutOperation\"\>", 
+   ",", "\<\"TimeOfFlight\"\>", ",", "\<\"StateTimestamp\"\>", 
+   ",", "\<\"StateAgeHours\"\>"}], "}"}]], "Output",
+ CellID->280498120,ExpressionUUID->"7451b1ab-6e19-4035-9e37-8586327d4d21"],
+
+Cell[TextData[{
+ "When ",
+ Cell[BoxData[
+  RowBox[{"\"\<Hardware\>\"", " ", "->", " ", "qm"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "35c68435-53bd-4235-91d8-88427fc535df"],
+ " is supplied, ReadoutAngle / ReadoutDuration / ReadoutAmplitude / \
+DriveAmplitude / FluxBias resolve from the calibration snapshot automatically \
+unless the user overrides them. Set ",
+ Cell[BoxData[
+  RowBox[{"\"\<DriveShape\>\"", " ", "->", " ", "\"\<Calibrated\>\""}]], 
+  "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "de28ac7b-4f41-487e-b6a6-c7424106dbb7"],
+ " to also inject the calibrated DragCosine envelope; ",
+ Cell[BoxData[
+  RowBox[{"\"\<FluxBias\>\"", " ", "->", " ", "Off"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "64c9ce34-f0fc-4d63-b6b5-411193700d3a"],
+ " disables flux entirely."
+}], "Text",
+ CellID->114882444,ExpressionUUID->"2bbe3e17-72f7-467b-b1ed-944f47f6a15e"],
+
+Cell["Submission", "Section",
+ CellID->664384155,ExpressionUUID->"7967a270-7d18-4511-ac55-c1f2f96c7133"],
+
+Cell["The submission API is identical to Direct mode:", "Text",
+ CellID->209778917,ExpressionUUID->"b2bd5e05-1390-4218-a701-f124e6d8430b"],
+
+Cell[BoxData[
+ RowBox[{"job", " ", "=", " ", 
+  RowBox[{"QUAExecute", "[", 
+   RowBox[{"qm", ",", " ", "prog"}], "]"}]}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellID->1171984781,ExpressionUUID->"d42e81b8-05a8-4d7e-9f07-b45ccb602bef"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["QUAExecute",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxOpener"]], 
+              ButtonFunction :> (Typeset`open$$ = True), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              RGBColor[0.24, 0.42, 0.75], 
+              DiskBox[{0, 0}, 1], 
+              GrayLevel[1], 
+              InsetBox[
+               FormBox[
+                StyleBox[
+                "\"QE\"", Bold, 9, FontFamily -> "Helvetica", StripOnInput -> 
+                 False], TraditionalForm], {0, 0}]}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}], PlotRange -> {{-1.2, 1.2}, {-1.2, 1.2}}, 
+             Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Name: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Power Rabi\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Status: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TemplateBox[{
+                    StyleBox["\"\[Checkmark]\"", 
+                    RGBColor[0, 
+                    Rational[2, 3], 0], StripOnInput -> False], 
+                    "\" Completed\""}, "RowDefault"], "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxCloser"]], 
+              ButtonFunction :> (Typeset`open$$ = False), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              RGBColor[0.24, 0.42, 0.75], 
+              DiskBox[{0, 0}, 1], 
+              GrayLevel[1], 
+              InsetBox[
+               FormBox[
+                StyleBox[
+                "\"QE\"", Bold, 9, FontFamily -> "Helvetica", StripOnInput -> 
+                 False], TraditionalForm], {0, 0}]}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}], PlotRange -> {{-1.2, 1.2}, {-1.2, 1.2}}, 
+             Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Name: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Power Rabi\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Status: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TemplateBox[{
+                    StyleBox["\"\[Checkmark]\"", 
+                    RGBColor[0, 
+                    Rational[2, 3], 0], StripOnInput -> False], 
+                    "\" Completed\""}, "RowDefault"], "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Job ID: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  StyleBox[
+                  "\"cloud-arbel...\"", FontFamily -> "Courier", StripOnInput -> 
+                   False], "SummaryItem"]}], ""}, {
+               RowBox[{
+                 TagBox["\"Shots: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"20000 / 20,000\"", "SummaryItem"]}], ""}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`QUALink`QUAExecute[<|
+   "ID" -> "cloud-arbel", "Status" -> "Completed", "Progress" -> 1., 
+    "Elapsed" -> Quantity[11.264145`7.503243223555736, "Seconds"], "ETA" -> 
+    Quantity[0, "Seconds"], "ShotsCompleted" -> 20000, "TotalShots" -> 20000, 
+    "Name" -> "Power Rabi", "Error" -> None, "StartTime" -> 
+    DateObject[{2026, 11, 30, 9, 43, 3.587001`7.307306486092213}, "Instant", 
+      "Gregorian", -8.], "Address" -> "cloud://arbel", "Program" -> 
+    WolframQuantumComputation`QUALink`QUAProgram[<|
+      "Python" -> 
+       "with program() as prog:\n    a = declare(fixed)\n    I = \
+declare(fixed)\n    Q = declare(fixed)\n    n = declare(int)\n    I_st = \
+declare_stream()\n    Q_st = declare_stream()\n\n    \
+update_frequency(\"twpaA.pump\", 8433000000 - 8100000000)\n    play(\"pump\" \
+* amp(0.22025126814115065), \"twpaA.pump\")\n    with for_(n, 0, n < 500, n + \
+1):\n        with for_(a, 0., a < 1.975, a + 0.05):\n            align()\n    \
+        play(\"qubit_drive\" * amp(a), \"Qubit\")\n            \
+align(\"Qubit\", \"Resonator\")\n            measure(\"resonator_readout\", \
+\"Resonator\", None,\n                dual_demod.full(\"cos\", \"sin\", I),\n \
+               dual_demod.full(\"minus_sin\", \"cos\", Q))\n            \
+save(I, I_st)\n            save(Q, Q_st)\n            wait(25000, \"Resonator\
+\")  # thermalization reset\n\n    with stream_processing():\n        \
+I_st.buffer(40).average().save(\"I\")\n        \
+Q_st.buffer(40).average().save(\"Q\")", 
+       "IR" -> <|
+        "Header" -> <|
+          "Averages" -> 500, "DriveElement" -> "Qubit", 
+           "ReadoutElements" -> {"Resonator"}, 
+           "AllElements" -> {"Qubit", "Resonator"}, "DCElements" -> {}, 
+           "DrivePulse" -> "qubit_drive", "IVars" -> {"I"}, "QVars" -> {"Q"}, 
+           "SweepKey" -> "Amplitude", 
+           "SweepData" -> <|"Key" -> "Amplitude", "Values" -> CompressedData["
+
+1:eJxFy00KgkAYxvHpKO3c1/69Q0cQrGXnqRt4BNetBIUgCIIWiRGKEqZTjWYf
+DP6hZzPM8/zesbuceSOllKP+Wa9sfBneQKYTmw3/UAa1pd/JYm6zZz9IHNkc
+cSf6BJ+yn7m74DJcjitwJe6Kq+gr/I295q7BaZzG3XEP3BNncAbX4jrcC9fj
+etwb98F95Qf1mo6c
+              "], "Points" -> 40, "VarType" -> "fixed", "IsStandard" -> True, 
+             "IsCustom" -> False, "Min" -> 0., "Max" -> 1.9500000000000002`, 
+             "Step" -> 0.05|>, "Sweep2D" -> None, "HasSequence" -> False|>, 
+         "Declarations" -> {<|
+           "Head" -> "Declare", "Name" -> "a", "Type" -> "fixed"|>, <|
+           "Head" -> "Declare", "Name" -> "I", "Type" -> "fixed"|>, <|
+           "Head" -> "Declare", "Name" -> "Q", "Type" -> "fixed"|>, <|
+           "Head" -> "Declare", "Name" -> "n", "Type" -> "int"|>}, 
+         "Streams" -> {<|"Head" -> "DeclareStream", "Name" -> "I_st"|>, <|
+           "Head" -> "DeclareStream", "Name" -> "Q_st"|>}, 
+         "Body" -> {<|
+           "Head" -> "UpdateFrequency", "Element" -> "twpaA.pump", 
+            "FrequencyExpr" -> "8433000000 - 8100000000"|>, <|
+           "Head" -> "Play", "Pulse" -> "pump", "Element" -> "twpaA.pump", 
+            "AmpExpr" -> "0.22025126814115065", "DurationExpr" -> None, 
+            "Chirp" -> None|>, <|
+           "Head" -> "For", "Var" -> "n", "Start" -> "0", "EndExpr" -> 
+            "n < 500", "StepExpr" -> "n + 1", 
+            "Body" -> {<|
+              "Head" -> "ForSweep", 
+               "SweepData" -> <|
+                "Key" -> "Amplitude", "Values" -> CompressedData["
+1:eJxFy00KgkAYxvHpKO3c1/69Q0cQrGXnqRt4BNetBIUgCIIWiRGKEqZTjWYf
+DP6hZzPM8/zesbuceSOllKP+Wa9sfBneQKYTmw3/UAa1pd/JYm6zZz9IHNkc
+cSf6BJ+yn7m74DJcjitwJe6Kq+gr/I295q7BaZzG3XEP3BNncAbX4jrcC9fj
+etwb98F95Qf1mo6c
+                  "], "Points" -> 40, "VarType" -> "fixed", "IsStandard" -> 
+                 True, "IsCustom" -> False, "Min" -> 0., "Max" -> 
+                 1.9500000000000002`, "Step" -> 0.05|>, 
+               "Body" -> {<|"Head" -> "Align", "Elements" -> {}|>, <|
+                 "Head" -> "Play", "Pulse" -> "qubit_drive", "Element" -> 
+                  "Qubit", "AmpExpr" -> "a", "DurationExpr" -> None, "Chirp" -> 
+                  None|>, <|
+                 "Head" -> "Align", "Elements" -> {"Qubit", "Resonator"}|>, <|
+                 "Head" -> "Measure", "Pulse" -> "resonator_readout", 
+                  "Element" -> "Resonator", "RawStream" -> None, 
+                  "Processes" -> {<|
+                    "Kind" -> "DualDemodFull", "Weight1" -> "cos", "Weight2" -> 
+                    "sin", "Target" -> "I", "FEMKind" -> "MWFEM"|>, <|
+                    "Kind" -> "DualDemodFull", "Weight1" -> "minus_sin", 
+                    "Weight2" -> "cos", "Target" -> "Q", "FEMKind" -> 
+                    "MWFEM"|>}|>, <|
+                 "Head" -> "Save", "Source" -> "I", "Stream" -> "I_st"|>, <|
+                 "Head" -> "Save", "Source" -> "Q", "Stream" -> "Q_st"|>, <|
+                 "Head" -> "Wait", "DurationExpr" -> "25000", "Element" -> 
+                  "Resonator", "Comment" -> "thermalization reset", "Kind" -> 
+                  "Normal"|>}|>}|>}, 
+         "StreamProcessing" -> {<|
+           "Head" -> "StreamPipeline", "Source" -> "I_st", 
+            "Ops" -> {<|"Op" -> "Buffer", "N" -> 40|>, <|
+              "Op" -> "Average"|>, <|"Op" -> "Save", "Name" -> "I"|>}, 
+            "Meta" -> <|
+             "Element" -> "Resonator", "Role" -> "I", "InnerAxis" -> None, 
+              "Units" -> "Demod"|>|>, <|
+           "Head" -> "StreamPipeline", "Source" -> "Q_st", 
+            "Ops" -> {<|"Op" -> "Buffer", "N" -> 40|>, <|
+              "Op" -> "Average"|>, <|"Op" -> "Save", "Name" -> "Q"|>}, 
+            "Meta" -> <|
+             "Element" -> "Resonator", "Role" -> "Q", "InnerAxis" -> None, 
+              "Units" -> "Demod"|>|>}|>, 
+       "Config" -> <|
+        "controllers" -> <|
+          "con1" -> <|
+            "type" -> "opx1000", 
+             "fems" -> <|
+              1 -> <|"type" -> "MW", 
+                 "analog_outputs" -> <|
+                  "2" -> <|
+                    "band" -> 2, "delay" -> 0, "shareable" -> False, 
+                    "sampling_rate" -> 1000000000, "full_scale_power_dbm" -> 
+                    0, "upconverter_frequency" -> 5.175*^9|>, 
+                   "1" -> <|
+                    "band" -> 2, "delay" -> 0, "shareable" -> False, 
+                    "sampling_rate" -> 1000000000, 
+                    "full_scale_power_dbm" -> -2, "upconverter_frequency" -> 
+                    7.46*^9|>, 
+                   "8" -> <|
+                    "band" -> 3, "delay" -> 0, "shareable" -> False, 
+                    "sampling_rate" -> 1000000000, 
+                    "full_scale_power_dbm" -> -5, "upconverter_frequency" -> 
+                    8100000000|>|>, 
+                 "analog_inputs" -> <|
+                  "1" -> <|
+                    "band" -> 2, "downconverter_frequency" -> 7.46*^9, 
+                    "sampling_rate" -> 1000000000, "shareable" -> False|>|>, 
+                 "digital_outputs" -> <||>|>, 
+               5 -> <|"type" -> "LF", 
+                 "analog_outputs" -> <|
+                  "1" -> <|
+                    "offset" -> 0.022808490938243522`, "output_mode" -> 
+                    "direct", "sampling_rate" -> 1000000000, 
+                    "upsampling_mode" -> "mw"|>|>, "analog_inputs" -> <||>, 
+                 "digital_outputs" -> <||>|>|>|>|>, 
+         "elements" -> <|
+          "Qubit" -> <|
+            "MWInput" -> <|
+              "port" -> 
+               WolframQuantumComputation`QUALink`ConfigGeneration`iPortRef[
+                "con1", 1, 2], "upconverter" -> 1|>, 
+             "intermediate_frequency" -> -97759323, 
+             "operations" -> <|"qubit_drive" -> "qubit_drive"|>|>, 
+           "Resonator" -> <|
+            "MWInput" -> <|
+              "port" -> 
+               WolframQuantumComputation`QUALink`ConfigGeneration`iPortRef[
+                "con1", 1, 1], "upconverter" -> 1|>, 
+             "MWOutput" -> <|
+              "port" -> 
+               WolframQuantumComputation`QUALink`ConfigGeneration`iPortRef[
+                "con1", 1, 1]|>, "intermediate_frequency" -> -334507000, 
+             "operations" -> <|"resonator_readout" -> "resonator_readout"|>, 
+             "time_of_flight" -> 372, "smearing" -> 0|>, 
+           "twpaA.pump" -> <|
+            "MWInput" -> <|
+              "port" -> 
+               WolframQuantumComputation`QUALink`ConfigGeneration`iPortRef[
+                "con1", 1, 8], "upconverter" -> 1|>, "intermediate_frequency" -> 
+             300000000, "operations" -> <|"pump" -> "twpaA.pump.pump.pulse"|>,
+              "sticky" -> <|
+              "analog" -> True, "digital" -> True, "duration" -> 200|>|>|>, 
+         "pulses" -> <|
+          "qubit_drive" -> <|
+            "operation" -> "control", "length" -> 48, 
+             "waveforms" -> <|
+              "I" -> "qubit_drive_wf", "Q" -> "qubit_drive_wf_q"|>|>, 
+           "resonator_readout" -> <|
+            "operation" -> "measurement", "length" -> 1120, 
+             "waveforms" -> <|
+              "I" -> "resonator_readout_wf", "Q" -> 
+               "resonator_readout_wf_q"|>, "digital_marker" -> "ON", 
+             "integration_weights" -> <|
+              "cos" -> "resonator_cos", "sin" -> "resonator_sin", "minus_sin" -> 
+               "resonator_minus_sin"|>|>, 
+           "twpaA.pump.pump.pulse" -> <|
+            "operation" -> "control", "length" -> 200, 
+             "waveforms" -> <|
+              "I" -> "twpaA.pump.pump.wf.I", "Q" -> "twpaA.pump.pump.wf.Q"|>, 
+             "digital_marker" -> "ON"|>|>, 
+         "waveforms" -> <|
+          "qubit_drive_wf" -> <|
+            "type" -> "arbitrary", "samples" -> CompressedData["
+1:eJxTTMoPSmVkYGAwAOLKgOte2rzlNlsuM+6dGxxlL+si2dNjWmVfwNbTr+TS
+a9/ppfYoct9M+8ktsav2Xl9sn5dyOfSR1Bp7o4I9KnkHN9kv49jTE/lpu33K
+h4tFNR177QPZEw9qbD1oP2W169mafUfsE2uc3aIvHbePWmvzbsujU/aWi3xm
+dT08a8//6u3EaQkX7FfGi3yz3XXR/q9tRNaE75fsqyUdfJ8IXbGvi6v11Ga/
+au/x73Ye54Wr9qsOWMm8zLxmL8w1OZ770jV7yzbHxils1+E0TBymzhOqrwFq
+Dszc/1B7VkPtFYC6wwrqrgSoO5Og7ob5A+avXKg/10H9bQkNhxpouMyDhlMf
+NNzaoeFoAg1XWDgzQAEAAvO10A==
+              "]|>, 
+           "qubit_drive_wf_q" -> <|
+            "type" -> "arbitrary", "samples" -> CompressedData["
+1:eJxTTMoPSmVkYGAwYECA3PyI5JvXnfb/5ZJ5d25N0H6Hzb/vJ8yI3n//2RHz
+j0xJ+1nKnm7NfJ66X21Z1raL6Zn7I7/dUtUqydk/4eIdlbZ/efuVHG4HLa0t
+2G/M3LZjo0Hhfk2Zy/5mUwv3Sxx/8jR9ZeH+yewJVq9yCvdz3r+95OKDgv3T
+mkvV5rEX7J9So/gn/lTufm31R8+y/2btZ/ohF6K9NX2/isya83MYUvbPucMZ
+Gv0wfv+NN9N8b+qH759vIXL4iobPfutbXxyWPjLazwyh7adBxO2vQNTZT4To
+s5eHmGP//zvYXHs1iD32kyH22k+FuMOeA+Iue6g77aHutof6wx7qL3tliD/t
+p0L8bR8HCQd7bUi42HNCwsn+CSTc7D0g4WjPzA0OV/sqSDjbH7mg0qVfZ2wD
+AI2Qvi4=
+              "]|>, 
+           "resonator_readout_wf" -> <|
+            "type" -> "constant", "sample" -> 0.015372920516317449`|>, 
+           "resonator_readout_wf_q" -> <|
+            "type" -> "constant", "sample" -> 0.|>, 
+           "twpaA.pump.pump.wf.I" -> <|"type" -> "constant", "sample" -> 1.|>,
+            "twpaA.pump.pump.wf.Q" -> <|
+            "type" -> "constant", "sample" -> 0.|>|>, 
+         "digital_waveforms" -> <|"ON" -> <|"samples" -> {{1, 0}}|>|>, 
+         "integration_weights" -> <|
+          "resonator_cos" -> <|
+            "cosine" -> {{0.46466334703779366`, 1120}}, 
+             "sine" -> {{0.885487421660881, 1120}}|>, 
+           "resonator_sin" -> <|
+            "cosine" -> {{-0.885487421660881, 1120}}, 
+             "sine" -> {{0.46466334703779366`, 1120}}|>, 
+           "resonator_minus_sin" -> <|
+            "cosine" -> {{0.885487421660881, 1120}}, 
+             "sine" -> {{-0.46466334703779366`, 1120}}|>|>, 
+         "oscillators" -> <||>, "mixers" -> <||>|>, "ConfigPython" -> 
+       "{\n    \"controllers\": {\n        \"con1\": {\n            \"type\": \
+\"opx1000\",\n            \"fems\": {\n                \"1\": {\n             \
+       \"type\": \"MW\",\n                    \"analog_outputs\": {\n         \
+               \"2\": {\n                            \"band\": 2,\n           \
+                 \"delay\": 0,\n                            \"shareable\": \
+False,\n                            \"sampling_rate\": 1000000000,\n          \
+                  \"full_scale_power_dbm\": 0,\n                            \
+\"upconverter_frequency\": 5.175e9\n                        },\n              \
+          \"1\": {\n                            \"band\": 2,\n                \
+            \"delay\": 0,\n                            \"shareable\": False,\n\
+                            \"sampling_rate\": 1000000000,\n                  \
+          \"full_scale_power_dbm\": -2,\n                            \
+\"upconverter_frequency\": 7.46e9\n                        },\n               \
+         \"8\": {\n                            \"band\": 3,\n                 \
+           \"delay\": 0,\n                            \"shareable\": False,\n \
+                           \"sampling_rate\": 1000000000,\n                   \
+         \"full_scale_power_dbm\": -5,\n                            \
+\"upconverter_frequency\": 8100000000\n                        }\n            \
+        },\n                    \"analog_inputs\": {\n                        \
+\"1\": {\n                            \"band\": 2,\n                          \
+  \"downconverter_frequency\": 7.46e9,\n                            \
+\"sampling_rate\": 1000000000,\n                            \"shareable\": \
+False\n                        }\n                    },\n                    \
+\"digital_outputs\": {\n\n                    }\n                },\n         \
+       \"5\": {\n                    \"type\": \"LF\",\n                    \
+\"analog_outputs\": {\n                        \"1\": {\n                     \
+       \"offset\": 0.022808490938243522,\n                            \
+\"output_mode\": \"direct\",\n                            \"sampling_rate\": \
+1000000000,\n                            \"upsampling_mode\": \"mw\"\n        \
+                }\n                    },\n                    \
+\"analog_inputs\": {\n\n                    },\n                    \
+\"digital_outputs\": {\n\n                    }\n                }\n          \
+  }\n        }\n    },\n    \"elements\": {\n        \"Qubit\": {\n           \
+ \"MWInput\": {\n                \"port\": (\"con1\", 1, 2),\n                \
+\"upconverter\": 1\n            },\n            \"intermediate_frequency\": \
+-97759323,\n            \"operations\": {\n                \"qubit_drive\": \
+\"qubit_drive\"\n            }\n        },\n        \"Resonator\": {\n        \
+    \"MWInput\": {\n                \"port\": (\"con1\", 1, 1),\n             \
+   \"upconverter\": 1\n            },\n            \"MWOutput\": {\n          \
+      \"port\": (\"con1\", 1, 1)\n            },\n            \
+\"intermediate_frequency\": -334507000,\n            \"operations\": {\n      \
+          \"resonator_readout\": \"resonator_readout\"\n            },\n      \
+      \"time_of_flight\": 372,\n            \"smearing\": 0\n        },\n     \
+   \"twpaA.pump\": {\n            \"MWInput\": {\n                \"port\": (\
+\"con1\", 1, 8),\n                \"upconverter\": 1\n            },\n        \
+    \"intermediate_frequency\": 300000000,\n            \"operations\": {\n   \
+             \"pump\": \"twpaA.pump.pump.pulse\"\n            },\n            \
+\"sticky\": {\n                \"analog\": True,\n                \
+\"digital\": True,\n                \"duration\": 200\n            }\n        \
+}\n    },\n    \"pulses\": {\n        \"qubit_drive\": {\n            \
+\"operation\": \"control\",\n            \"length\": 48,\n            \
+\"waveforms\": {\n                \"I\": \"qubit_drive_wf\",\n                \
+\"Q\": \"qubit_drive_wf_q\"\n            }\n        },\n        \
+\"resonator_readout\": {\n            \"operation\": \"measurement\",\n       \
+     \"length\": 1120,\n            \"waveforms\": {\n                \"I\": \
+\"resonator_readout_wf\",\n                \"Q\": \"resonator_readout_wf_q\"\n\
+            },\n            \"digital_marker\": \"ON\",\n            \
+\"integration_weights\": {\n                \"cos\": \"resonator_cos\",\n     \
+           \"sin\": \"resonator_sin\",\n                \"minus_sin\": \
+\"resonator_minus_sin\"\n            }\n        },\n        \
+\"twpaA.pump.pump.pulse\": {\n            \"operation\": \"control\",\n       \
+     \"length\": 200,\n            \"waveforms\": {\n                \"I\": \
+\"twpaA.pump.pump.wf.I\",\n                \"Q\": \"twpaA.pump.pump.wf.Q\"\n  \
+          },\n            \"digital_marker\": \"ON\"\n        }\n    },\n    \
+\"waveforms\": {\n        \"qubit_drive_wf\": {\n            \"type\": \
+\"arbitrary\",\n            \"samples\": [1.999393865644466e-17, \
+0.0016068497098136016, 0.0063987245681156575, 0.014290113454538317, \
+0.02514019434745277, 0.03875534729628174, 0.054892609574104564, \
+0.07326401135327457, 0.09354171453381585, 0.11536386302208396, \
+0.13834104006132944, 0.1620632173829476, 0.1861070721706453, \
+0.21004354126612662, 0.2334454778113171, 0.2558952736941657, \
+0.27699231177529754, 0.2963601149103566, 0.31365306419356614, \
+0.3285625665352895, 0.34082256151302603, 0.35021426922595345, \
+0.35657009442744075, 0.3597766172661952, 0.3597766172661952, \
+0.35657009442744075, 0.35021426922595345, 0.3408225615130261, \
+0.3285625665352896, 0.31365306419356614, 0.2963601149103567, \
+0.27699231177529765, 0.25589527369416576, 0.23344547781131714, \
+0.2100435412661268, 0.18610707217064532, 0.1620632173829476, \
+0.13834104006132944, 0.11536386302208408, 0.09354171453381596, \
+0.07326401135327466, 0.05489260957410466, 0.038755347296281814, \
+0.025140194347452786, 0.014290113454538357, 0.0063987245681156775, \
+0.0016068497098136016, 0.]\n        },\n        \"qubit_drive_wf_q\": {\n     \
+       \"type\": \"arbitrary\",\n            \"samples\": [0., \
+-0.000575047632711085, -0.0011398335267933095, -0.0016842790645867495, \
+-0.0021986686025713266, -0.002673822847255593, -0.0031012626598865443, \
+-0.0034733603668815447, -0.003783475875844107, -0.004026075168170025, \
+-0.004196829053740458, -0.004292690425422165, -0.004311948634766492, \
+-0.004254260018571448, -0.0041206540315597085, -0.003913514875734677, \
+-0.0036365389542392743, -0.0032946689089542644, -0.002894005418936808, \
+-0.0024416983336581644, -0.0019458190837704841, -0.0014152166462356088, \
+-0.0008593596341215543, -0.0002881673289779928, 0.00028816732897798974, \
+0.0008593596341215533, 0.001415216646235608, 0.0019458190837704818, \
+0.0024416983336581623, 0.0028940054189368065, 0.0032946689089542623, \
+0.003636538954239274, 0.0039135148757346765, 0.004120654031559708, \
+0.004254260018571448, 0.004311948634766492, 0.004292690425422165, \
+0.004196829053740458, 0.004026075168170026, 0.003783475875844109, \
+0.003473360366881547, 0.0031012626598865465, 0.0026738228472555953, \
+0.0021986686025713287, 0.0016842790645867512, 0.0011398335267933108, \
+0.0005750476327110864, 1.0567129255552554e-18]\n        },\n        \
+\"resonator_readout_wf\": {\n            \"type\": \"constant\",\n            \
+\"sample\": 0.015372920516317449\n        },\n        \
+\"resonator_readout_wf_q\": {\n            \"type\": \"constant\",\n          \
+  \"sample\": 0.\n        },\n        \"twpaA.pump.pump.wf.I\": {\n           \
+ \"type\": \"constant\",\n            \"sample\": 1.\n        },\n        \
+\"twpaA.pump.pump.wf.Q\": {\n            \"type\": \"constant\",\n            \
+\"sample\": 0.\n        }\n    },\n    \"digital_waveforms\": {\n        \"ON\
+\": {\n            \"samples\": [\n                [1., 0.]\n            ]\n  \
+      }\n    },\n    \"integration_weights\": {\n        \"resonator_cos\": {\
+\n            \"cosine\": [\n                [0.46466334703779366, 1120.]\n   \
+         ],\n            \"sine\": [\n                [0.885487421660881, \
+1120.]\n            ]\n        },\n        \"resonator_sin\": {\n            \
+\"cosine\": [\n                [-0.885487421660881, 1120.]\n            ],\n  \
+          \"sine\": [\n                [0.46466334703779366, 1120.]\n         \
+   ]\n        },\n        \"resonator_minus_sin\": {\n            \"cosine\": \
+[\n                [0.885487421660881, 1120.]\n            ],\n            \
+\"sine\": [\n                [-0.46466334703779366, 1120.]\n            ]\n   \
+     }\n    },\n    \"oscillators\": {\n\n    },\n    \"mixers\": {\n\n    }\n\
+}", "HardwareProvenance" -> "Connect", 
+       "Waveforms" -> <|"qubit_drive_wf" -> CompressedData["
+1:eJxTTMoPSmVkYGAwAOLKgOte2rzlNlsuM+6dGxxlL+si2dNjWmVfwNbTr+TS
+a9/ppfYoct9M+8ktsav2Xl9sn5dyOfSR1Bp7o4I9KnkHN9kv49jTE/lpu33K
+h4tFNR177QPZEw9qbD1oP2W169mafUfsE2uc3aIvHbePWmvzbsujU/aWi3xm
+dT08a8//6u3EaQkX7FfGi3yz3XXR/q9tRNaE75fsqyUdfJ8IXbGvi6v11Ga/
+au/x73Ye54Wr9qsOWMm8zLxmL8w1OZ770jV7yzbHxils1+E0TBymzhOqrwFq
+Dszc/1B7VkPtFYC6wwrqrgSoO5Og7ob5A+avXKg/10H9bQkNhxpouMyDhlMf
+NNzaoeFoAg1XWDgzQAEAAvO10A==
+          "], "qubit_drive_wf_q" -> CompressedData["
+1:eJxTTMoPSmVkYGAwYECA3PyI5JvXnfb/5ZJ5d25N0H6Hzb/vJ8yI3n//2RHz
+j0xJ+1nKnm7NfJ66X21Z1raL6Zn7I7/dUtUqydk/4eIdlbZ/efuVHG4HLa0t
+2G/M3LZjo0Hhfk2Zy/5mUwv3Sxx/8jR9ZeH+yewJVq9yCvdz3r+95OKDgv3T
+mkvV5rEX7J9So/gn/lTufm31R8+y/2btZ/ohF6K9NX2/isya83MYUvbPucMZ
+Gv0wfv+NN9N8b+qH759vIXL4iobPfutbXxyWPjLazwyh7adBxO2vQNTZT4To
+s5eHmGP//zvYXHs1iD32kyH22k+FuMOeA+Iue6g77aHutof6wx7qL3tliD/t
+p0L8bR8HCQd7bUi42HNCwsn+CSTc7D0g4WjPzA0OV/sqSDjbH7mg0qVfZ2wD
+AI2Qvi4=
+          "], "resonator_readout_wf" -> 0.015372920516317449`, 
+         "resonator_readout_wf_q" -> 0.|>, 
+       "Elements" -> <|
+        "Qubit" -> <|
+          "Frequency" -> 5.077240676812594*^9, "IF" -> -97759323, "LO" -> 
+           5.175*^9, "Type" -> "Drive", 
+           "Ports" -> <|
+            "Controller" -> "con1", "FEM" -> 1, "Port" -> 2, "Line" -> "xy", 
+             "Upconverter" -> 1, "Band" -> 2, "LO" -> 5.175*^9, "Power" -> 
+             0|>, "Duration" -> 48, "DriveAmplitude" -> 0.3597766172661952|>, 
+         "Resonator" -> <|
+          "Frequency" -> 7125493000, "IF" -> -334507000, "LO" -> 7.46*^9, 
+           "Type" -> "Readout", 
+           "Ports" -> <|
+            "Controller" -> "con1", "FEM" -> 1, "Port" -> 1, "Line" -> "rr", 
+             "InputPort" -> 1, "Upconverter" -> 1, "Band" -> 2, "LO" -> 
+             7.46*^9, "Power" -> -2|>, "ReadoutDuration" -> 1120, 
+           "ReadoutAmplitude" -> 0.015372920516317449`|>|>, 
+       "Variables" -> <|
+        "n" -> <|"Type" -> "int", "Kind" -> "Counter"|>, 
+         "I" -> <|"Type" -> "fixed", "Kind" -> "Measurement"|>, 
+         "Q" -> <|"Type" -> "fixed", "Kind" -> "Measurement"|>, 
+         "a" -> <|"Type" -> "fixed", "Kind" -> "Sweep"|>|>, 
+       "Streams" -> <|"I" -> "I_st", "Q" -> "Q_st"|>, 
+       "StreamNames" -> {"I", "Q"}, 
+       "Measurement" -> <|
+        "Resonator" -> <|"Mode" -> "DualDemodFull", "SaveAll" -> False|>|>, 
+       "Name" -> "Power Rabi", "SweepPoints" -> 40, "TotalShots" -> 20000, 
+       "SweepValues" -> CompressedData["
+1:eJxFy00KgkAYxvHpKO3c1/69Q0cQrGXnqRt4BNetBIUgCIIWiRGKEqZTjWYf
+DP6hZzPM8/zesbuceSOllKP+Wa9sfBneQKYTmw3/UAa1pd/JYm6zZz9IHNkc
+cSf6BJ+yn7m74DJcjitwJe6Kq+gr/I295q7BaZzG3XEP3BNncAbX4jrcC9fj
+etwb98F95Qf1mo6c
+        "], "SweepKey" -> "Amplitude", "Averages" -> 500, "Timeline" -> Null, 
+       "Summary" -> 
+       "Experiment: Power Rabi\nElements:\n  Qubit: Drive at 5.077 GHz (LO \
+5.175, IF -97.7593 MHz)\n  Resonator: Readout at 7.125 GHz (LO 7.46, IF \
+-334.507 MHz)\nSweep: Amplitude = 0. to 1.95 (40 points)\nAverages: 500\n\
+Total shots: 20000"|>], 
+    "Calibration" -> <|
+     "Backend" -> "arbel", "StateTimestamp" -> 
+      "2026-11-30 17:22:38.954218+00:00", "StateAgeHours" -> 
+      0.34010124694444444`, "StateProducer" -> "iqcc-remote-calibration", 
+      "Warning" -> None|>, "Streams" -> <|"I" -> CompressedData["
+1:eJxTTMoPSmVkYGDQAOLyffOl+iep7f/y90qFoZb6/oOnFrr28avtF4iw3GIQ
+pLL/5rnvwd0iKvvZGqc6K7cq7v8R/Hjp7E3y+225ri/e0CKzX6j5wKnALaL7
+xYEKnecL7094ekFJOpJnv/Ltn3WrTv3bB9TWvabkz76MiW9r7E1e2KWBgM4L
+Oz7dTXP1NRjsjUGglM0eZG51H6c9WJ2LgD3IfIEcHvt2sZvn1HmE7PeUTJaY
+8kfQ/tMl36QLIbz2M/KEmhvW8tkDna9fK8JjD3Lvif5/dl48TNrHub7aZYE0
+WLy3CwE612XRi31LCoAmLv2/D2T9sRDO/b3T84SMGYX2c6yRiXrCIQbmK+dL
+7j/ubd4puERm/zeNmP5NPxXA/Jc8Kvu3nCjbV39OBexvgWlq++/7905/56O2
+HwB0rpRd
+       "], "Q" -> CompressedData["
+1:eJxTTMoPSmVkYGDQAGLr+/69+enW+yVZwvjmpljvP73QddvnDVb75VtfB4r8
+s9r/qy5rz54Aq/0+5p2OBcxW+9e5P6zSmGCxX1r/rkpQrcX+DUUZE3lXme8/
+7m3eubLefL9p3C5PlZ+m+/+s/HhpqYPp/oSnF5Suc5nud+nOeX55g/H+ee+X
+HwsXMd4/54jChrhwo/2djglPXbKM9gONT2D9bLhfu13sZtIrw/3VIuvc5/YZ
+7l8EdM5fZcP9QGNur20z3D/NuTtHW95wv1DzgVNnIw33nz1z5swUE6P972rs
+Tb1YjPf3H/qq8cHMGCz/ltEETC8sMtm/4pi3+csU0/1AZ7PFxpmB3X8qzXw/
+0Fm/I8+Z7/93peLlN0uL/VcrXqrdPWCx3w1oLYep5X4+3U1z7Qut9n+65Jtk
+8hoSLm/ircDu+vrLaj8AMO2j+w==
+       "], "__qpu_execution_time_seconds" -> 2.1351449489593506`, 
+      "__total_python_runtime_seconds" -> 2.87392520904541, 
+      "__fridge_info" -> {"MCX_flange", "stage_4K"}|>|>],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellID->754099734,ExpressionUUID->"dbb9f006-8ce8-4901-83a1-a556cfa9e3db"],
+
+Cell[BoxData[
+ RowBox[{"measurement", " ", "=", " ", 
+  RowBox[{"QUAFetch", "[", "job", "]"}]}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellID->1487711836,ExpressionUUID->"176ae521-dfaa-465f-9fde-c5c3ef2349ea"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 40, "ColumnCount" -> 6, "ColumnTypes" -> 
+      Grid[{{"SweepIndex", "Integer64"}, {"SweepValue", "Real64"}, {
+          ExtendedKey["Resonator", "I"], "Real64"}, {
+          ExtendedKey["Resonator", "Q"], "Real64"}, {
+          ExtendedKey["Resonator", "Magnitude"], "Real64"}, {
+          ExtendedKey["Resonator", "Phase"], "Real64"}}, Alignment -> Left], 
+      "Backend" -> "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-ebdd70bd-73c4-49d4-a3db-5e7b39e9ff0d", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> TableViewBox[
+     Tabular[<|
+      "RawSchema" -> <|
+        "ColumnProperties" -> <|
+          "SweepIndex" -> <|"ElementType" -> "Integer64"|>, 
+           "SweepValue" -> <|"ElementType" -> "Real64"|>, 
+           ExtendedKey["Resonator", "I"] -> <|"ElementType" -> "Real64"|>, 
+           ExtendedKey["Resonator", "Q"] -> <|"ElementType" -> "Real64"|>, 
+           ExtendedKey["Resonator", "Magnitude"] -> <|
+            "ElementType" -> "Real64"|>, 
+           ExtendedKey["Resonator", "Phase"] -> <|
+            "ElementType" -> "Real64"|>|>, "KeyColumns" -> None, "Backend" -> 
+         "WolframKernel"|>, "Options" -> {}, 
+       "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+             
+             TabularColumn[<|
+              "Data" -> {{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 
+                 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 
+                 31, 32, 33, 34, 35, 36, 37, 38, 39, 40}, {}, None}, 
+               "ElementType" -> "Integer64"|>], 
+             TabularColumn[<|"Data" -> {CompressedData["
+1:eJxFy00KgkAYxvHpKO3c1/69Q0cQrGXnqRt4BNetBIUgCIIWiRGKEqZTjWYf
+DP6hZzPM8/zesbuceSOllKP+Wa9sfBneQKYTmw3/UAa1pd/JYm6zZz9IHNkc
+cSf6BJ+yn7m74DJcjitwJe6Kq+gr/I295q7BaZzG3XEP3BNncAbX4jrcC9fj
+etwb98F95Qf1mo6c
+                 "], {}, None}, "ElementType" -> "Real64"|>], 
+             TabularColumn[<|"Data" -> {CompressedData["
+1:eJxTTMoPSmVkYGDQAOLyffOl+iep7f/y90qFoZb6/oOnFrr28avtF4iw3GIQ
+pLL/5rnvwd0iKvvZGqc6K7cq7v8R/Hjp7E3y+225ri/e0CKzX6j5wKnALaL7
+xYEKnecL7094ekFJOpJnv/Ltn3WrTv3bB9TWvabkz76MiW9r7E1e2KWBgM4L
+Oz7dTXP1NRjsjUGglM0eZG51H6c9WJ2LgD3IfIEcHvt2sZvn1HmE7PeUTJaY
+8kfQ/tMl36QLIbz2M/KEmhvW8tkDna9fK8JjD3Lvif5/dl48TNrHub7aZYE0
+WLy3CwE612XRi31LCoAmLv2/D2T9sRDO/b3T84SMGYX2c6yRiXrCIQbmK+dL
+7j/ubd4puERm/zeNmP5NPxXA/Jc8Kvu3nCjbV39OBexvgWlq++/7905/56O2
+HwB0rpRd
+                 "], {}, None}, "ElementType" -> "Real64"|>], 
+             TabularColumn[<|"Data" -> {CompressedData["
+1:eJxTTMoPSmVkYGDQAGLr+/69+enW+yVZwvjmpljvP73QddvnDVb75VtfB4r8
+s9r/qy5rz54Aq/0+5p2OBcxW+9e5P6zSmGCxX1r/rkpQrcX+DUUZE3lXme8/
+7m3eubLefL9p3C5PlZ+m+/+s/HhpqYPp/oSnF5Suc5nud+nOeX55g/H+ee+X
+HwsXMd4/54jChrhwo/2djglPXbKM9gONT2D9bLhfu13sZtIrw/3VIuvc5/YZ
+7l8EdM5fZcP9QGNur20z3D/NuTtHW95wv1DzgVNnIw33nz1z5swUE6P972rs
+Tb1YjPf3H/qq8cHMGCz/ltEETC8sMtm/4pi3+csU0/1AZ7PFxpmB3X8qzXw/
+0Fm/I8+Z7/93peLlN0uL/VcrXqrdPWCx3w1oLYep5X4+3U1z7Qut9n+65Jtk
+8hoSLm/ircDu+vrLaj8AMO2j+w==
+                 "], {}, None}, "ElementType" -> "Real64"|>], 
+             TabularColumn[<|"Data" -> {CompressedData["
+1:eJwBTQGy/iFib1JlAQAAACgAAACWtzPHHKM9P+A8zDC1vT0/ZSySoXDhPD+q
+CqaNa9c8PyqkZnRnKjw/oEw6z+RyOz9B0CnMS885P8Osjt6YgTk/Ha9cdURH
+OD8lmBNcWAE4P5hGWyzRQTY/09XWjehWNT/rH9HvCx41P2wqvZ2LtDM/Eqpc
+eCsYMz9ih93sv3MyPzyaVQa7oDI/ixqvxDo7Mj9ipeCpDl8yPyfP9YS26TE/
+1GMDCne5MT90xpf8/xcyP6OwEsuJgjE/g6WWEv7EMT8OVDqMaYoyPwwyWzLJ
+HDM/qL1NRXJCMz+Ts3mxAwg0P7wp8R1XdjQ/hOtq4ER8NT8/Huxwc5c2P1T+
+clWa1Dc/ZMxCt2JvOD8vcmADBgw5P21/5numxDk/P58bhAiZOj8jXIpqb0c8
+P+aO/aDv2zw/0oBvmtSwPD/yEXQVjzE9PzkDia0=
+                 "], {}, None}, "ElementType" -> "Real64"|>], 
+             TabularColumn[<|"Data" -> {CompressedData["
+1:eJwBTQGy/iFib1JlAQAAACgAAADZsKhtMWL/v+Ow14R8iP+/ndumYyNn/7/t
+aQzYmuT+v1MEJGTo9v6/SSFyt3RU/r8WacGDOyD+v4ULngheqv2/0rQyxja9
+/L9xrmWI8mz8vw03WXjisPu/rZ5NtOCT+r8IidIiWnv6v/gRbEq4hPi/Xnqo
+XeR/+L9JK09UxGD3v1DPyxhatva/a8EJQYpQ9r84XTNvuY/1v5BkDaUt8PW/
+kncr47cD9b+Var5ZQx31v1u8w1jswfW/UFZ43gqn9b/muYMs2BX2v0Nmyxbx
+h/e/EyQX9hEK+L+Vhq6kaVr4vzDJFPkcvPm/faq4EZqb+r9W21cd92H7v4vc
+3nRSLPy/IvRwamXF/L9DaMTqUD39v9SjLDhSo/2/6v1Vh1VU/r8qXFNgVe7+
+vzT50cqKCP+/4zlzjg+b/7++vYHKMGf/v9H+u+Y=
+                 "], {}, None}, "ElementType" -> "Real64"|>]}}]|>|>], 
+     Expression, 
+     AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+     TableViewBoxAlignment -> <|
+      "ColumnsIndexed" -> {
+        1 -> Right, 2 -> Right, 3 -> Right, 4 -> Right, 5 -> Right, 6 -> 
+         Right}|>, 
+     "TableViewBoxFieldType" -> <|
+      "ColumnsIndexed" -> {
+        1 -> Number, 2 -> Number, 3 -> Number, 4 -> Number, 5 -> Number, 6 -> 
+         Number}|>, 
+     "TableViewBoxItemDisplayRules" -> <|
+      "Columns" -> {{{Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+       "ColumnsIndexed" -> {
+        1 -> {Integer -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         2 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         3 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 6, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         4 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 6, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         5 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 6, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}, 
+         6 -> {Real -> 
+           Function[{
+             Tabular`Typesetting`TableView`Private`val$, 
+              Tabular`Typesetting`TableView`Private`pos$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`val$]]}}|>, 
+     "TableViewBoxHeaders" -> <|"ColumnsIndexed" -> {1 -> ItemBox[
+           TemplateBox[{"\"SweepIndex\""}, "Integer64TabularHeader"], 
+           Alignment -> {Automatic, Center}], 2 -> ItemBox[
+           TemplateBox[{"\"SweepValue\""}, "Real64TabularHeader"], 
+           Alignment -> {Automatic, Center}], 3 -> TypeSpecifier["Column"][{
+            
+            TemplateBox[<|"LabelBoxes" -> "\"Resonator\""|>, 
+             "CenteredTabularHeaderLabel"], 
+            TemplateBox[{"\"I\""}, "Real64TabularHeader"]}], 4 -> 
+         TypeSpecifier["Column"][{"\[SpanFromLeft]", 
+            TemplateBox[{"\"Q\""}, "Real64TabularHeader"]}], 5 -> 
+         TypeSpecifier["Column"][{"\[SpanFromLeft]", 
+            TemplateBox[{"\"Magnitude\""}, "Real64TabularHeader"]}], 6 -> 
+         TypeSpecifier["Column"][{"\[SpanFromLeft]", 
+            TemplateBox[{"\"Phase\""}, "Real64TabularHeader"]}]}|>, 
+     "TableViewBoxHeaderStyle" -> <|"Columns" -> {{"TabularPrimaryData"}}|>, 
+     "HeaderDimensions" -> {1, 2}, 
+     TableViewBoxItemSize -> <|
+      "ColumnsIndexed" -> {1 -> 6, 2 -> 6, 3 -> 6, 4 -> 6, 5 -> 6, 6 -> 6}|>],
+    "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {
+      1 -> {3, 6}, 2 -> {3, 6}, 3 -> {3, 6}, 4 -> {3, 6}, 5 -> {3, 6}, 
+       6 -> {3, 6}}|>|>,
+  "Tabular"]], "Output",
+ CellID->601149219,ExpressionUUID->"01a01d3c-a860-4cde-8521-109a88dfa31b"],
+
+Cell[TextData[{
+ "The ",
+ Cell[BoxData[
+  RowBox[{"iqcc_cloud", "_client"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "4c9ca9e2-e168-406c-b6e9-0b54dc3e7473"],
+ " adapter's ",
+ Cell[BoxData[
+  RowBox[{"execute", 
+   RowBox[{"(", ")"}]}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "752f3ea6-f957-45e4-a725-150b689c4cb5"],
+ " is synchronous: ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAExecute"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAExecute", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "47ad5724-0ed2-419c-bcaf-55ada0d81795"],
+ " returns only when the streams are already in hand. There is no live \
+polling loop on the WL side."
+}], "Text",
+ CellID->2086900942,ExpressionUUID->"f1a86d6a-d6ea-405f-b3ff-37e7d4a51c7a"],
+
+Cell["\<\
+The in-phase quadrature against the drive amplitude traces the Rabi \
+oscillation of qA1:\
+\>", "Text",
+ CellID->1143765953,ExpressionUUID->"a211b53e-6608-4216-92ab-8e0d7c98f99b"],
+
+Cell[BoxData[
+ RowBox[{"ListLinePlot", "[", 
+  RowBox[{
+   RowBox[{"Transpose", "[", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Normal", " ", "@", " ", 
+       RowBox[{"measurement", "[", 
+        RowBox[{"All", ",", " ", "\"\<SweepValue\>\""}], "]"}]}], ",", "\n", 
+      "    ", 
+      RowBox[{"Normal", " ", "@", " ", 
+       RowBox[{"measurement", "[", 
+        RowBox[{"All", ",", " ", 
+         RowBox[{"ExtendedKey", "[", 
+          RowBox[{"\"\<Resonator\>\"", ",", " ", "\"\<I\>\""}], "]"}]}], 
+        "]"}]}]}], "}"}], "]"}], ",", "\n", "  ", 
+   RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+   RowBox[{"FrameLabel", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"\"\<drive amplitude (fraction of calibrated)\>\"", ",", 
+      " ", "\"\<I (V\[CenterDot]ns)\>\""}], "}"}]}], ",", "\n", "  ", 
+   RowBox[{"PlotMarkers", " ", "->", " ", "Automatic"}]}], "]"}]], "Input",
+ CellProlog:>Scan[Needs, {"WolframQuantumComputation`QUALink`"}],
+ CellID->1153119597,ExpressionUUID->"d8dfdd41-5b3b-4cb1-845b-a4f2f63840cd"],
+
+Cell[BoxData[
+ GraphicsBox[{{}, 
+   InterpretationBox[{
+     TagBox[{{{}, {}, 
+        TagBox[
+         {RGBColor[0.24, 0.6, 0.8], PointSize[
+           NCache[
+            Rational[7, 360], 0.019444444444444445`]], AbsoluteThickness[2], 
+          LineBox[CompressedData["
+1:eJxTTMoPSmViYGDQAGIQDQPl++ZL9U9S2z9rJgistP/y90qFoZY6lL/T/uCp
+ha59/Gr7TYxB4LC9QITlFoMgFaj8Sfub574Hd4uo7IeYdsGerXGqs3KrIlT9
+ZfsfwY+Xzt4kvz89DQSu2dtyXV+8oUUGqv+mvVDzgVOBW0T3nz0DAnfsxYEG
+Os8Xhpr3wD7h6QUl6UgeqPqH9sq3f9atOvVvH8T8x/ZA67rXlPzZB9H/xD5j
+4tsae5MXdhD7ntmDKZ0XdhDzXtjz6W6aq6/BYA8x76U92JhSNnuIea/B7q3u
+47SHmPcGYp6LgD3EvHdg9wvk8NhDzPtg3y5285w6jxBU/Qf7PSWTJab8EYSa
+/9H+0yXfpAshvFD9n+xn5Ak1N6zlg9r32R4Y/Pq1IjDzvoDD90T/PzuIeV/s
+vXiYtI9zfbWDmPfVPgtkgcV7qP++2YcAg9dl0QtoeHy3X1IAdOHS//sg5v0A
++/9YCCc0fH/Y907PEzJmFIKG5097jjUyUU84xKDx8wssr5wvCY2/3/bHvc07
+BZfIQOPjj/03jZj+TT8VoOb9Acu/5IGlh7/2W06U7as/pwI17x8kvKbB0s9/
++/v+vdPf+ajtBwB+LSE4
+           "]]},
+         Annotation[#, "Charting`Private`Tag#1"]& ]}, 
+       TagBox[
+        {RGBColor[0.24, 0.6, 0.8], PointSize[
+          NCache[
+           Rational[7, 360], 0.019444444444444445`]], AbsoluteThickness[2], 
+         GeometricTransformationBox[InsetBox[
+           FormBox[
+            StyleBox[
+             GraphicsBox[
+              {EdgeForm[None], DiskBox[{0, 0}]},
+              PlotRangePadding->Scaled[0.15]],
+             StripOnInput->False,
+             GraphicsBoxOptions->{DefaultBaseStyle->Directive[
+               PointSize[
+                Rational[7, 360]], 
+               RGBColor[0.24, 0.6, 0.8], 
+               AbsoluteThickness[2]]}],
+            TraditionalForm], {0., 0.}, Automatic, Offset[
+           10.976]], CompressedData["
+1:eJxTTMoPSmVmYGDQAGJGIGZiQIDyffOl+iep7Z81EwRW2n/5e6XCUEsdyt9p
+f/DUQtc+frX9JsYgcNheIMJyi0GQClT+pP3Nc9+Du0VU9kNMu2DP1jjVWblV
+Ear+sv2P4MdLZ2+S35+eBgLX7G25ri/e0CID1X/TXqj5wKnALaL7z54BgTv2
+4kADnecLQ817YJ/w9IKSdCQPVP1De+XbP+tWnfq3D2L+Y3ugdd1rSv7sg+h/
+Yp8x8W2NvckLO4h9z+zBlM4LO4h5L+z5dDfN1ddgsIeY99IebEwpmz3EvNdg
+91b3cdpDzHsDMc9FwB5i3juw+wVyeOwh5n2wbxe7eU6dRwiq/oP9npLJElP+
+CELN/2j/6ZJv0oUQXqj+T/Yz8oSaG9byQe37bA8Mfv1aEZh5X8Dhe6L/nx3E
+vC/2XjxM2se5vtpBzPtqnwWywOI91H/f7EOAweuy6AU0PL7bLykAunDp/30Q
+836A/X8shBMavj/se6fnCRkzCkHD86c9xxqZqCccYtD4+QWWV86XhMbfb/vj
+3uadgktkoPHxx/6bRkz/pp8KUPP+gOVf8sDSw1/7LSfK9tWfU4Ga9w8SXtNg
+6ee//X3/3unvfNT2AwCKlSE6
+          "]]},
+        Annotation[#, "Charting`Private`Tag#1"]& ]},
+      {"WolframDynamicHighlight", <|
+       "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>}], 
+     StyleBox[
+      DynamicBox[(Charting`HighlightActionBox["DynamicHighlight", {}, 
+        Slot["HighlightElements"], 
+        Slot["LayoutOptions"], 
+        Slot["Meta"], 
+        Charting`HighlightActionFunction["DynamicHighlight", {{{}, {}, 
+           Annotation[{
+             Hue[0.67, 0.6, 0.6], 
+             Directive[
+              PointSize[
+               Rational[7, 360]], 
+              RGBColor[0.24, 0.6, 0.8], 
+              AbsoluteThickness[2]], 
+             Line[CompressedData["
+1:eJxTTMoPSmViYGDQAGIQDQPl++ZL9U9S2z9rJgistP/y90qFoZY6lL/T/uCp
+ha59/Gr7TYxB4LC9QITlFoMgFaj8Sfub574Hd4uo7IeYdsGerXGqs3KrIlT9
+ZfsfwY+Xzt4kvz89DQSu2dtyXV+8oUUGqv+mvVDzgVOBW0T3nz0DAnfsxYEG
+Os8Xhpr3wD7h6QUl6UgeqPqH9sq3f9atOvVvH8T8x/ZA67rXlPzZB9H/xD5j
+4tsae5MXdhD7ntmDKZ0XdhDzXtjz6W6aq6/BYA8x76U92JhSNnuIea/B7q3u
+47SHmPcGYp6LgD3EvHdg9wvk8NhDzPtg3y5285w6jxBU/Qf7PSWTJab8EYSa
+/9H+0yXfpAshvFD9n+xn5Ak1N6zlg9r32R4Y/Pq1IjDzvoDD90T/PzuIeV/s
+vXiYtI9zfbWDmPfVPgtkgcV7qP++2YcAg9dl0QtoeHy3X1IAdOHS//sg5v0A
++/9YCCc0fH/Y907PEzJmFIKG5097jjUyUU84xKDx8wssr5wvCY2/3/bHvc07
+BZfIQOPjj/03jZj+TT8VoOb9Acu/5IGlh7/2W06U7as/pwI17x8kvKbB0s9/
++/v+vdPf+ajtBwB+LSE4
+              "]]}, "Charting`Private`Tag#1"]}, {
+           Annotation[{
+             Directive[
+              PointSize[
+               Rational[7, 360]], 
+              RGBColor[0.24, 0.6, 0.8], 
+              AbsoluteThickness[2]], 
+             GeometricTransformation[
+              Inset[
+               Style[
+                Graphics[{
+                  EdgeForm[], 
+                  Disk[{0, 0}]}, PlotRangePadding -> Scaled[0.15]], 
+                GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                    PointSize[
+                    Rational[7, 360]], 
+                    RGBColor[0.24, 0.6, 0.8], 
+                    AbsoluteThickness[2]]}], {0., 0.}, Automatic, 
+               Offset[10.976]], CompressedData["
+1:eJxTTMoPSmVmYGDQAGJGIGZiQIDyffOl+iep7Z81EwRW2n/5e6XCUEsdyt9p
+f/DUQtc+frX9JsYgcNheIMJyi0GQClT+pP3Nc9+Du0VU9kNMu2DP1jjVWblV
+Ear+sv2P4MdLZ2+S35+eBgLX7G25ri/e0CID1X/TXqj5wKnALaL7z54BgTv2
+4kADnecLQ817YJ/w9IKSdCQPVP1De+XbP+tWnfq3D2L+Y3ugdd1rSv7sg+h/
+Yp8x8W2NvckLO4h9z+zBlM4LO4h5L+z5dDfN1ddgsIeY99IebEwpmz3EvNdg
+91b3cdpDzHsDMc9FwB5i3juw+wVyeOwh5n2wbxe7eU6dRwiq/oP9npLJElP+
+CELN/2j/6ZJv0oUQXqj+T/Yz8oSaG9byQe37bA8Mfv1aEZh5X8Dhe6L/nx3E
+vC/2XjxM2se5vtpBzPtqnwWywOI91H/f7EOAweuy6AU0PL7bLykAunDp/30Q
+836A/X8shBMavj/se6fnCRkzCkHD86c9xxqZqCccYtD4+QWWV86XhMbfb/vj
+3uadgktkoPHxx/6bRkz/pp8KUPP+gOVf8sDSw1/7LSfK9tWfU4Ga9w8SXtNg
+6ee//X3/3unvfNT2AwCKlSE6
+              "]]}, "Charting`Private`Tag#1"]}}, <|
+         "HighlightElements" -> <|
+           "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+          "LayoutOptions" -> <|
+           "PanelPlotLayout" -> <||>, 
+            "PlotRange" -> {{
+              0, 1.9500000000000002`}, {-0.00017673353105783463`, 
+              0.00006884568184614181}}, 
+            "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+            "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+            "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), 
+            "DefaultStyle" -> {
+              Directive[
+               PointSize[
+                Rational[7, 360]], 
+               RGBColor[0.24, 0.6, 0.8], 
+               AbsoluteThickness[2]]}, 
+            "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+                (Identity[#]& )[
+                 Part[#, 1]], 
+                (Identity[#]& )[
+                 Part[#, 2]]}& ), 
+              "ScalingFunctions" -> {{Identity, Identity}, {
+                Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+            False|>, 
+          "Meta" -> <|
+           "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+            ListLinePlot, "GroupHighlight" -> False|>|>]]& )[<|
+        "HighlightElements" -> <|
+          "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+         "LayoutOptions" -> <|
+          "PanelPlotLayout" -> <||>, 
+           "PlotRange" -> {{
+             0, 1.9500000000000002`}, {-0.00017673353105783463`, 
+             0.00006884568184614181}}, 
+           "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+           "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+           "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), 
+           "DefaultStyle" -> {
+             Directive[
+              PointSize[
+               Rational[7, 360]], 
+              RGBColor[0.24, 0.6, 0.8], 
+              AbsoluteThickness[2]]}, 
+           "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+               (Identity[#]& )[
+                Part[#, 1]], 
+               (Identity[#]& )[
+                Part[#, 2]]}& ), 
+             "ScalingFunctions" -> {{Identity, Identity}, {
+               Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+           False|>, 
+         "Meta" -> <|
+          "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+           ListLinePlot, "GroupHighlight" -> False|>|>]],
+      Selectable->False]},
+    Annotation[{{{}, {}, 
+       Annotation[{
+         Hue[0.67, 0.6, 0.6], 
+         Directive[
+          PointSize[
+           Rational[7, 360]], 
+          RGBColor[0.24, 0.6, 0.8], 
+          AbsoluteThickness[2]], 
+         Line[CompressedData["
+1:eJxTTMoPSmViYGDQAGIQDQPl++ZL9U9S2z9rJgistP/y90qFoZY6lL/T/uCp
+ha59/Gr7TYxB4LC9QITlFoMgFaj8Sfub574Hd4uo7IeYdsGerXGqs3KrIlT9
+ZfsfwY+Xzt4kvz89DQSu2dtyXV+8oUUGqv+mvVDzgVOBW0T3nz0DAnfsxYEG
+Os8Xhpr3wD7h6QUl6UgeqPqH9sq3f9atOvVvH8T8x/ZA67rXlPzZB9H/xD5j
+4tsae5MXdhD7ntmDKZ0XdhDzXtjz6W6aq6/BYA8x76U92JhSNnuIea/B7q3u
+47SHmPcGYp6LgD3EvHdg9wvk8NhDzPtg3y5285w6jxBU/Qf7PSWTJab8EYSa
+/9H+0yXfpAshvFD9n+xn5Ak1N6zlg9r32R4Y/Pq1IjDzvoDD90T/PzuIeV/s
+vXiYtI9zfbWDmPfVPgtkgcV7qP++2YcAg9dl0QtoeHy3X1IAdOHS//sg5v0A
++/9YCCc0fH/Y907PEzJmFIKG5097jjUyUU84xKDx8wssr5wvCY2/3/bHvc07
+BZfIQOPjj/03jZj+TT8VoOb9Acu/5IGlh7/2W06U7as/pwI17x8kvKbB0s9/
++/v+vdPf+ajtBwB+LSE4
+          "]]}, "Charting`Private`Tag#1"]}, {
+       Annotation[{
+         Directive[
+          PointSize[
+           Rational[7, 360]], 
+          RGBColor[0.24, 0.6, 0.8], 
+          AbsoluteThickness[2]], 
+         GeometricTransformation[
+          Inset[
+           Style[
+            Graphics[{
+              EdgeForm[], 
+              Disk[{0, 0}]}, PlotRangePadding -> Scaled[0.15]], 
+            GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                PointSize[
+                 Rational[7, 360]], 
+                RGBColor[0.24, 0.6, 0.8], 
+                AbsoluteThickness[2]]}], {0., 0.}, Automatic, 
+           Offset[10.976]], CompressedData["
+1:eJxTTMoPSmVmYGDQAGJGIGZiQIDyffOl+iep7Z81EwRW2n/5e6XCUEsdyt9p
+f/DUQtc+frX9JsYgcNheIMJyi0GQClT+pP3Nc9+Du0VU9kNMu2DP1jjVWblV
+Ear+sv2P4MdLZ2+S35+eBgLX7G25ri/e0CID1X/TXqj5wKnALaL7z54BgTv2
+4kADnecLQ817YJ/w9IKSdCQPVP1De+XbP+tWnfq3D2L+Y3ugdd1rSv7sg+h/
+Yp8x8W2NvckLO4h9z+zBlM4LO4h5L+z5dDfN1ddgsIeY99IebEwpmz3EvNdg
+91b3cdpDzHsDMc9FwB5i3juw+wVyeOwh5n2wbxe7eU6dRwiq/oP9npLJElP+
+CELN/2j/6ZJv0oUQXqj+T/Yz8oSaG9byQe37bA8Mfv1aEZh5X8Dhe6L/nx3E
+vC/2XjxM2se5vtpBzPtqnwWywOI91H/f7EOAweuy6AU0PL7bLykAunDp/30Q
+836A/X8shBMavj/se6fnCRkzCkHD86c9xxqZqCccYtD4+QWWV86XhMbfb/vj
+3uadgktkoPHxx/6bRkz/pp8KUPP+gOVf8sDSw1/7LSfK9tWfU4Ga9w8SXtNg
+6ee//X3/3unvfNT2AwCKlSE6
+          "]]}, "Charting`Private`Tag#1"]}}, <|
+     "HighlightElements" -> <|
+       "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+      "LayoutOptions" -> <|
+       "PanelPlotLayout" -> <||>, 
+        "PlotRange" -> {{0, 1.9500000000000002`}, {-0.00017673353105783463`, 
+          0.00006884568184614181}}, "Frame" -> {{True, True}, {True, True}}, 
+        "AxesOrigin" -> {0, 0}, "ImageSize" -> {360, 360/GoldenRatio}, 
+        "Axes" -> {True, True}, "LabelStyle" -> {}, "AspectRatio" -> 
+        GoldenRatio^(-1), "DefaultStyle" -> {
+          Directive[
+           PointSize[
+            Rational[7, 360]], 
+           RGBColor[0.24, 0.6, 0.8], 
+           AbsoluteThickness[2]]}, 
+        "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+            (Identity[#]& )[
+             Part[#, 1]], 
+            (Identity[#]& )[
+             Part[#, 2]]}& ), 
+          "ScalingFunctions" -> {{Identity, Identity}, {
+            Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>, 
+      "Meta" -> <|
+       "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+        ListLinePlot, "GroupHighlight" -> False|>|>, 
+     "DynamicHighlight"]], {{}, {}}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0, 0},
+  DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+  DisplayFunction->Identity,
+  Frame->{{True, True}, {True, True}},
+  FrameLabel->{{
+     FormBox[
+      TagBox["\"I (V\[CenterDot]ns)\"", HoldForm], TraditionalForm], None}, {
+     FormBox[
+      TagBox["\"drive amplitude (fraction of calibrated)\"", HoldForm], 
+      TraditionalForm], None}},
+  FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+  GridLines->{None, None},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  Method->{
+   "AxisPadding" -> Scaled[0.02], "DefaultBoundaryStyle" -> Automatic, 
+    "DefaultGraphicsInteraction" -> {
+     "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+      "Effects" -> {
+       "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+        "Droplines" -> {
+         "freeformCursorMode" -> True, 
+          "placement" -> {"x" -> "All", "y" -> "None"}}}}, "DefaultMeshStyle" -> 
+    AbsolutePointSize[6], "DefaultPlotStyle" -> {
+      Directive[
+       RGBColor[0.24, 0.6, 0.8], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.95, 0.627, 0.1425], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.455, 0.7, 0.21], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.922526, 0.385626, 0.209179], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.578, 0.51, 0.85], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.772079, 0.431554, 0.102387], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0., 0.6, 0.6], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.9, 0.36, 0.684], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.56, 0.7, 0.], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.9, 0.54, 0.], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.585, 0.5976, 0.9], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.9, 0.45, 0.45], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.7632186717367254, 0.8174402144034898, 0.], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.8554632469481959, 0.24885384718327969`, 0.8334053873948551], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.032972823413648836`, 0.7396719749139476, 0.534700104525218], 
+       AbsoluteThickness[2]]}, "DomainPadding" -> Scaled[0.02], 
+    "RangePadding" -> Scaled[0.05], "OptimizePlotMarkers" -> True, 
+    "IncludeHighlighting" -> Automatic, "HighlightStyle" -> Automatic, 
+    "OptimizePlotMarkers" -> True, "IncludeHighlighting" -> "CurrentSet", 
+    "HighlightStyle" -> Automatic, "OptimizePlotMarkers" -> True, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& )}},
+  PlotInteractivity:>True,
+  PlotRange->{{0, 1.9500000000000002`}, {-0.00017673353105783463`, 
+    0.00006884568184614181}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.05], 
+     Scaled[0.05]}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellID->1407854865,ExpressionUUID->"166634c9-3947-4ce8-89cb-1c534f2baaf1"],
+
+Cell["Measurement-mode hardware availability", "Section",
+ CellID->1529078487,ExpressionUUID->"5ab49c7f-9dc6-421c-8a60-f5879ed65824"],
+
+Cell["\<\
+QUALink emits the QUA-SDK primitives for every measurement mode \
+(DualDemodFull, DualDemodSliced, DualDemodMovingWindow, DualDemodAccumulated, \
+RawADC, TimeTagging) on every OPX variant. On a Direct-mode QMM or an OPX+ on \
+premise, all six modes round-trip end-to-end. On the IQCC Arbel cluster \
+(OPX1000 + MW-FEM), the production deployment currently accepts only a \
+subset. This is an Arbel deployment limitation, not a QUALink emission bug.\
+\>", "Text",
+ CellID->732087007,ExpressionUUID->"3b468d06-43f5-45a3-811e-17c1df3c1bc3"],
+
+Cell["As of 2026-05-19 the Arbel-qA1 status is:", "Text",
+ CellID->624055607,ExpressionUUID->"422ff619-36dc-46df-80e5-4490519115f5"],
+
+Cell[TextData[{
+ "Supported: DualDemodFull (default, averaged or with ",
+ Cell[BoxData[
+  RowBox[{"\"\<SaveAll\>\"", " ", "->", " ", "True"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "284ce054-ddcf-4cd8-9b5d-935bc2330366"],
+ " per shot). Hardware verification passes 21/21 tests at ~1.2 s QPU."
+}], "Text",
+ CellID->2021238907,ExpressionUUID->"3c5bf34c-d744-4e9a-a125-f41858fd721e"],
+
+Cell[TextData[{
+ "Rejected at server-side compile: DualDemodSliced, DualDemodMovingWindow, \
+DualDemodAccumulated, and RawADC. Each rejection returns metadata streams \
+only (no I/Q payload), which ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUAFetch"]], 
+    "paclet:WolframQuantumComputation/QUALink/ref/QUAFetch", 
+    "WolframQuantumComputation/QUALink Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "12bd93e7-1db5-45ad-b6e5-cdcfb405fdd9"],
+ " surfaces as a clear ",
+ Cell[BoxData[
+  RowBox[{"QUAFetch", "::", "jobError"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "841b6348-1cc3-4c33-8f5c-8cf4103caa8e"],
+ ". TimeTagging is not tested (no SPCM / edge detector wired on Arbel)."
+}], "Text",
+ CellID->671854562,ExpressionUUID->"6cfe7b43-e9d1-4248-a8c5-1ec59c8f9fb1"],
+
+Cell[TextData[{
+ "The snapshot tests plus the ",
+ Cell["qm.qua", "InlineCode",ExpressionUUID->
+  "e6a6fdb1-912a-4349-8cff-f00a52fccede"],
+ " client-side compile confirm QUALink's emission is correct for every mode; \
+the limitation is on the production MW-FEM deployment. The minimal \
+verification probe is ",
+ Cell["Tests/HardwareRabi_arbel_NewModes.wl", "InlineCode",ExpressionUUID->
+  "94eaa686-1171-48c4-85db-bf1546d452fa"],
+ " in the ",
+ ButtonBox["QUALink source repository",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://github.com/mbahram/QUALink"], None}],
+ ". Re-run that script after QM / IQCC announce support for the new modes on \
+MW-FEM to confirm the modes light up end-to-end. The script is idempotent and \
+costs zero QPU on rejected runs (the failures happen in compile, before \
+reaching the QPU)."
+}], "Text",
+ CellID->1708904927,ExpressionUUID->"894455d9-b218-436b-ac22-c3e4412924f0"],
+
+Cell["Failure modes", "Section",
+ CellID->1956548963,ExpressionUUID->"2dcda4ba-ae43-4c2a-bcae-a095429a401a"],
+
+Cell["Every adverse path is a typed Failure:", "Text",
+ CellID->1762720937,ExpressionUUID->"4ff95368-582e-4e38-af9b-d8e0a15a72c4"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  RowBox[{"Failure", "[", "\"\<NoCloudToken\>\"", "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "c1d0ab8e-f361-45c6-ad6f-6cfe029d2066"],
+ " (no ",
+ Cell[BoxData[
+  RowBox[{
+   RowBox[{
+    RowBox[{"[", "tokens", "]"}], "."}], "<", "backend", ">"}]], 
+  "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "8bad692f-9363-4c7e-9f9d-32cad152dda5"],
+ " entry), ",
+ Cell[BoxData[
+  RowBox[{"Failure", "[", "\"\<CloudTokenExpired\>\"", "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "a5c270cf-633e-4f5b-860d-8812740e9c8a"],
+ " (token expired), ",
+ Cell[BoxData[
+  RowBox[{"Failure", "[", "\"\<NoIQCCClient\>\"", "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "c21deea8-cbe6-4930-a118-0fbb788b1ccd"],
+ " (",
+ Cell[BoxData[
+  RowBox[{"iqcc_cloud", "_client"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "28aa6f50-8d3c-4106-a367-408b8370180b"],
+ " not installed), ",
+ Cell[BoxData[
+  RowBox[{"Failure", "[", "\"\<CloudConnectFailure\>\"", "]"}]], 
+  "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "e9893e13-fb2a-4174-bba0-f90c96eea469"],
+ " (connect raised), ",
+ Cell[BoxData[
+  RowBox[{"Failure", "[", "\"\<CloudAuthFailure\>\"", "]"}]], "InlineFormula",
+  
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "ea9a5a58-816c-4474-b725-49b8ddbfc614"],
+ " (adapter rejected auth), and ",
+ Cell[BoxData[
+  RowBox[{"Failure", "[", "\"\<MissingBackend\>\"", "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "2c4c2d8a-064f-4af8-84e6-5ddd5d3fe523"],
+ " (Backend option is non-string)."
+}], "Text",
+ CellID->388868767,ExpressionUUID->"5c32b5a5-f055-41e6-a1dc-8ed8902db172"],
+
+Cell["\<\
+All emit the QF-style red Message banner in the front end and carry \
+MessageTemplate / MessageParameters in their Association for programmatic \
+consumers.\
+\>", "Text",
+ CellID->883174433,ExpressionUUID->"bd44037b-d599-47cb-bf19-3ae4772e79c8"],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "TutorialMoreAboutSection",
+ CellChangeTimes->{{3.843042384656711*^9, 3.843042386024461*^9}},
+ CellID->23220180,ExpressionUUID->"5257eb3e-c622-464d-9014-cc39ccdeadf5"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["QUALink"]], 
+   "paclet:WolframQuantumComputation/QUALink/guide/QUALink"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"4a347439-c0f5-46d7-9677-a1c5868fe5fd"]], \
+"TutorialMoreAbout",
+ CellID->10553460,ExpressionUUID->"6639bb56-921f-4391-9208-f1cb7294f481"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Related Tech Notes", "RelatedTutorialsSection",
+ CellID->415694126,ExpressionUUID->"b2e45423-8573-455e-a176-5d94c88daeca"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUALinkWorkflow"]], 
+    "paclet:WolframQuantumComputation/QUALink/tutorial/QUALinkWorkflow"},
+   "RefLinkPlain",
+   BaseStyle->{"InlineFormula"}]], "InlineFormula",ExpressionUUID->
+  "ba0bf6bb-dbec-482a-8580-9400845b00f3"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["OneSpecThreeConsumers"]], 
+    "paclet:WolframQuantumComputation/QUALink/tutorial/OneSpecThreeConsumers"},
+   "RefLinkPlain",
+   BaseStyle->{"InlineFormula"}]], "InlineFormula",ExpressionUUID->
+  "071ee73f-32da-4f97-974d-1027bb916488"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["QUALinkAndTransmonLab"]], 
+    "paclet:WolframQuantumComputation/QUALink/tutorial/QUALinkAndTransmonLab"},
+   "RefLinkPlain",
+   BaseStyle->{"InlineFormula"}]], "InlineFormula",ExpressionUUID->
+  "52369f8e-b317-4bd2-b8c0-656ca8f88549"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SingleQubitCharacterization"]], 
+    "paclet:WolframQuantumComputation/QUALink/tutorial/\
+SingleQubitCharacterization"},
+   "RefLinkPlain",
+   BaseStyle->{"InlineFormula"}]], "InlineFormula",ExpressionUUID->
+  "318472f5-d294-4128-ae69-b06cbd33a4bf"]
+}], "RelatedTutorials",
+ CellID->1224371575,ExpressionUUID->"1620ab2e-cb6c-4a96-8d68-e456553a3d90"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"38acdcf9-123b-4203-93d8-59fc1f9c4ab9"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"9e04c779-a98d-4274-b63e-a9437d005a21"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"e5363c95-b3fd-42e2-a6c8-60e1218df4dd"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "991fde72-3054-4dea-97b6-83b389d54674"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"72ab9502-89c9-4b16-9ce4-9a5270f3244a"],
+
+Cell[CellGroupData[{
+
+Cell["Categorization", "CategorizationSection",
+ CellID->1122911449,ExpressionUUID->"92ac9f0b-ee9b-473e-a1b0-116a912bcdd0"],
+
+Cell["Tutorial", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"42f179a2-5985-429e-8a53-eaef0eb8edd1"],
+
+Cell["WolframQuantumComputation/QUALink", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"5ee37782-a9f3-410a-9c77-31ee5fde0f9c"],
+
+Cell["WolframQuantumComputation`QUALink`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"ede4e8bf-a791-499c-bac0-9252a967c621"],
+
+Cell["\<\
+WolframQuantumComputation/QUALink/tutorial/CloudExecutionOnIQCC\
+\>", "Categorization",
+ CellLabel->"URI",
+ CellID->810581828,ExpressionUUID->"a42baaec-66e6-4226-bb8b-8e4852527f19"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["Keywords", "KeywordsSection",
+ CellID->1427428552,ExpressionUUID->"cad3e2f5-97ed-4ec0-b746-8f0b1d4c7db5"],
+
+Cell["QUALink", "Keywords",
+ CellID->739481171,ExpressionUUID->"a7b654bb-e30e-450a-9ce5-c97f2ece132a"],
+
+Cell["IQCC", "Keywords",
+ CellID->381270345,ExpressionUUID->"a209d928-8e2a-430c-844f-f51a07e937c4"],
+
+Cell["cloud", "Keywords",
+ CellID->280865291,ExpressionUUID->"fc819666-8ba5-43d8-9129-e042f3ce74d2"],
+
+Cell["Arbel", "Keywords",
+ CellID->275084908,ExpressionUUID->"2a40a9b5-f5f0-4ea1-a83b-9da51a0e2507"],
+
+Cell["JWT", "Keywords",
+ CellID->1146889612,ExpressionUUID->"e6a572f9-cbee-41a2-a7da-12261f305665"],
+
+Cell["OPX1000", "Keywords",
+ CellID->697423106,ExpressionUUID->"666b0b80-ea1c-4a77-bcef-c73d45ad6280"],
+
+Cell["calibration", "Keywords",
+ CellID->1617870867,ExpressionUUID->"a2319524-bef6-4b59-8d10-e71aed6fa834"],
+
+Cell["QUAConnect", "Keywords",
+ CellID->1426532689,ExpressionUUID->"4c7caa59-e7f6-454a-ac12-d4ae08ad9eb0"],
+
+Cell["QUACloudToken", "Keywords",
+ CellID->111044987,ExpressionUUID->"6706d618-665c-4c75-878c-6ac4f9ae0fed"],
+
+Cell["QUAExecute", "Keywords",
+ CellID->814491458,ExpressionUUID->"3552c335-45bd-4d63-ab86-5f7af9829a40"],
+
+Cell["QUAFetch", "Keywords",
+ CellID->624484476,ExpressionUUID->"bccc389d-1387-48ae-8643-532896bbc68b"],
+
+Cell["QUAProgram", "Keywords",
+ CellID->1053942053,ExpressionUUID->"e981aac9-6e5a-47f7-91d9-dc96e5213783"],
+
+Cell["measurement mode", "Keywords",
+ CellID->1306043011,ExpressionUUID->"0ae83c6a-4719-4b07-b455-d3fcebfeb20c"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 771},
+WindowMargins->{{4, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "CloudExecutionOnIQCC", "context" -> 
+    "WolframQuantumComputation`QUALink`", 
+    "keywords" -> {
+     "QUALink", "IQCC", "cloud", "Arbel", "JWT", "OPX1000", "calibration", 
+      "QUAConnect", "QUACloudToken", "QUAExecute", "QUAFetch", "QUAProgram", 
+      "measurement mode"}, "summary" -> "", "paclet" -> 
+    "WolframQuantumComputation/QUALink", "uri" -> 
+    "WolframQuantumComputation/QUALink/tutorial/CloudExecutionOnIQCC", "type" -> 
+    "Tutorial", "index" -> True, "language" -> "en"}},
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "TechNotePageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"d301168b-d1fb-48ec-b587-e40ee4be4221"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 115, 1, 70, "Title",ExpressionUUID->"4ddb5767-1f00-4973-a411-49eacd07850d",
+ CellID->509267359],
+Cell[694, 25, 1374, 36, 70, "Text",ExpressionUUID->"908b0ccf-3339-4002-8d1b-bc80c5eae7c6",
+ CellID->38413307],
+Cell[2071, 63, 122, 1, 70, "Section",ExpressionUUID->"da4e74d7-35fd-4103-b2a8-eef633d8df4a",
+ CellID->1798147401],
+Cell[2196, 66, 907, 19, 70, "Text",ExpressionUUID->"013b6f5a-6791-43ee-8efc-eb1279c776ed",
+ CellID->844681989],
+Cell[3106, 87, 291, 5, 70, "Text",ExpressionUUID->"48f7669c-5180-4bd9-af71-434d35e80aac",
+ CellID->2073722686],
+Cell[3400, 94, 244, 4, 70, "Input",ExpressionUUID->"bb387717-9e76-4ac8-ad30-a971c416174c",
+ CellID->1370450921],
+Cell[3647, 100, 244, 4, 70, "Input",ExpressionUUID->"a323b5cf-530c-4366-8ec3-a14ca47bc110",
+ CellID->1728409084],
+Cell[3894, 106, 111, 1, 70, "Section",ExpressionUUID->"248bd761-d3b2-4263-be1b-aa1769877bd2",
+ CellID->2129122227],
+Cell[4008, 109, 790, 18, 70, "Text",ExpressionUUID->"f3219f7d-de28-4293-9037-90364bfcf360",
+ CellID->1477033945],
+Cell[4801, 129, 134, 1, 70, "Text",ExpressionUUID->"20f1cb55-4636-4d0c-ae56-ee9fbdb177e0",
+ CellID->164913118],
+Cell[4938, 132, 203, 3, 70, "Input",ExpressionUUID->"37da9e82-3b74-4d54-ad24-2d89d010a56d",
+ CellID->1937154924],
+Cell[5144, 137, 833, 20, 70, "Text",ExpressionUUID->"5a44ed61-3e50-45c9-95c8-cf856e2bb204",
+ CellID->945325434],
+Cell[5980, 159, 303, 5, 70, "Input",ExpressionUUID->"96bc4477-e146-4e5d-b697-ea1ed232fabf",
+ CellID->208522248],
+Cell[6286, 166, 637, 15, 70, "Text",ExpressionUUID->"082a20a8-bebe-491b-bad2-4783225289c5",
+ CellID->320640136],
+Cell[6926, 183, 104, 1, 70, "Section",ExpressionUUID->"d8eeaa5b-d946-4d53-a88f-e7122e263b97",
+ CellID->560324074],
+Cell[7033, 186, 141, 1, 70, "Text",ExpressionUUID->"1ef42a65-d029-441e-91af-a7d6f65c9aac",
+ CellID->1158499561],
+Cell[7177, 189, 441, 9, 70, "Input",ExpressionUUID->"5cb91500-4d18-42f7-922a-0a9158ef86bb",
+ CellID->1791376566],
+Cell[7621, 200, 1868, 48, 70, "Text",ExpressionUUID->"232b981f-cbcf-43b3-81ba-77459b33dd2f",
+ CellID->1730940878],
+Cell[9492, 250, 364, 7, 70, "Input",ExpressionUUID->"fbe20439-54fe-4695-967a-cc120681a443",
+ CellID->234207732],
+Cell[9859, 259, 188, 4, 70, "Output",ExpressionUUID->"726e843a-a969-46db-8fa9-697edf4bc333",
+ CellID->172241097],
+Cell[10050, 265, 1651, 38, 70, "Text",ExpressionUUID->"0eef1607-5b2d-46dd-b505-37a5ddef9fbe",
+ CellID->1528447020],
+Cell[11704, 305, 123, 1, 70, "Section",ExpressionUUID->"421fc965-497f-4104-beed-582bb4aa7cf1",
+ CellID->419490180],
+Cell[11830, 308, 1000, 23, 70, "Text",ExpressionUUID->"b5bb765b-4b4a-40ba-8d55-874333c4fa4e",
+ CellID->459718093],
+Cell[12833, 333, 1905, 46, 70, "Input",ExpressionUUID->"660334c9-7049-4adc-8720-1bb897af8885",
+ CellID->1033036918],
+Cell[14741, 381, 992, 23, 70, "Text",ExpressionUUID->"58f01b10-4e45-460a-9faa-d1b7b5a13ef1",
+ CellID->866890859],
+Cell[15736, 406, 112, 1, 70, "Section",ExpressionUUID->"c8e10b47-4f98-48ca-a291-9d1f34bff300",
+ CellID->525523923],
+Cell[15851, 409, 886, 20, 70, "Text",ExpressionUUID->"1fec34e0-c3db-4101-a29b-38154e051ea9",
+ CellID->256178540],
+Cell[16740, 431, 291, 6, 70, "Input",ExpressionUUID->"f2c406e3-7ee8-4cec-b8a6-fbb745ddbe2c",
+ CellID->909471688],
+Cell[17034, 439, 1240, 19, 70, "Output",ExpressionUUID->"7451b1ab-6e19-4035-9e37-8586327d4d21",
+ CellID->280498120],
+Cell[18277, 460, 927, 21, 70, "Text",ExpressionUUID->"2bbe3e17-72f7-467b-b1ed-944f47f6a15e",
+ CellID->114882444],
+Cell[19207, 483, 104, 1, 70, "Section",ExpressionUUID->"7967a270-7d18-4511-ac55-c1f2f96c7133",
+ CellID->664384155],
+Cell[19314, 486, 138, 1, 70, "Text",ExpressionUUID->"b2bd5e05-1390-4218-a701-f124e6d8430b",
+ CellID->209778917],
+Cell[19455, 489, 273, 5, 70, "Input",ExpressionUUID->"d42e81b8-05a8-4d7e-9f07-b45ccb602bef",
+ CellID->1171984781],
+Cell[19731, 496, 30856, 544, 70, "Output",ExpressionUUID->"dbb9f006-8ce8-4901-83a1-a556cfa9e3db",
+ CellID->754099734],
+Cell[50590, 1042, 248, 4, 70, "Input",ExpressionUUID->"176ae521-dfaa-465f-9fde-c5c3ef2349ea",
+ CellID->1487711836],
+Cell[50841, 1048, 9563, 182, 70, "Output",ExpressionUUID->"01a01d3c-a860-4cde-8521-109a88dfa31b",
+ CellID->601149219],
+Cell[60407, 1232, 895, 25, 70, "Text",ExpressionUUID->"f1a86d6a-d6ea-405f-b3ff-37e7d4a51c7a",
+ CellID->2086900942],
+Cell[61305, 1259, 189, 4, 70, "Text",ExpressionUUID->"a211b53e-6608-4216-92ab-8e0d7c98f99b",
+ CellID->1143765953],
+Cell[61497, 1265, 1036, 23, 70, "Input",ExpressionUUID->"d8dfdd41-5b3b-4cb1-845b-a4f2f63840cd",
+ CellID->1153119597],
+Cell[62536, 1290, 14489, 337, 70, "Output",ExpressionUUID->"166634c9-3947-4ce8-89cb-1c534f2baaf1",
+ CellID->1407854865],
+Cell[77028, 1629, 133, 1, 70, "Section",ExpressionUUID->"5ab49c7f-9dc6-421c-8a60-f5879ed65824",
+ CellID->1529078487],
+Cell[77164, 1632, 547, 8, 70, "Text",ExpressionUUID->"3b468d06-43f5-45a3-811e-17c1df3c1bc3",
+ CellID->732087007],
+Cell[77714, 1642, 132, 1, 70, "Text",ExpressionUUID->"422ff619-36dc-46df-80e5-4490519115f5",
+ CellID->624055607],
+Cell[77849, 1645, 405, 8, 70, "Text",ExpressionUUID->"3c5bf34c-d744-4e9a-a125-f41858fd721e",
+ CellID->2021238907],
+Cell[78257, 1655, 863, 20, 70, "Text",ExpressionUUID->"6cfe7b43-e9d1-4248-a8c5-1ec59c8f9fb1",
+ CellID->671854562],
+Cell[79123, 1677, 920, 19, 70, "Text",ExpressionUUID->"894455d9-b218-436b-ac22-c3e4412924f0",
+ CellID->1708904927],
+Cell[80046, 1698, 108, 1, 70, "Section",ExpressionUUID->"2dcda4ba-ae43-4c2a-bcae-a095429a401a",
+ CellID->1956548963],
+Cell[80157, 1701, 130, 1, 70, "Text",ExpressionUUID->"4ff95368-582e-4e38-af9b-d8e0a15a72c4",
+ CellID->1762720937],
+Cell[80290, 1704, 1718, 47, 70, "Text",ExpressionUUID->"5c32b5a5-f055-41e6-a1dc-8ed8902db172",
+ CellID->388868767],
+Cell[82011, 1753, 255, 5, 70, "Text",ExpressionUUID->"bd44037b-d599-47cb-bf19-3ae4772e79c8",
+ CellID->883174433],
+Cell[CellGroupData[{
+Cell[82291, 1762, 190, 2, 70, "TutorialMoreAboutSection",ExpressionUUID->"5257eb3e-c622-464d-9014-cc39ccdeadf5",
+ CellID->23220180],
+Cell[82484, 1766, 369, 10, 70, "TutorialMoreAbout",ExpressionUUID->"6639bb56-921f-4391-9208-f1cb7294f481",
+ CellID->10553460]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[82890, 1781, 128, 1, 70, "RelatedTutorialsSection",ExpressionUUID->"b2e45423-8573-455e-a176-5d94c88daeca",
+ CellID->415694126],
+Cell[83021, 1784, 1381, 38, 70, "RelatedTutorials",ExpressionUUID->"1620ab2e-cb6c-4a96-8d68-e456553a3d90",
+ CellID->1224371575]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[84451, 1828, 110, 1, 70, "MetadataSection",ExpressionUUID->"38acdcf9-123b-4203-93d8-59fc1f9c4ab9",
+ CellID->311882160],
+Cell[84564, 1831, 476, 12, 70, "History",ExpressionUUID->"72ab9502-89c9-4b16-9ce4-9a5270f3244a",
+ CellID->341476719],
+Cell[CellGroupData[{
+Cell[85065, 1847, 123, 1, 70, "CategorizationSection",ExpressionUUID->"92ac9f0b-ee9b-473e-a1b0-116a912bcdd0",
+ CellID->1122911449],
+Cell[85191, 1850, 136, 2, 70, "Categorization",ExpressionUUID->"42f179a2-5985-429e-8a53-eaef0eb8edd1",
+ CellID->686433507],
+Cell[85330, 1854, 161, 2, 70, "Categorization",ExpressionUUID->"5ee37782-a9f3-410a-9c77-31ee5fde0f9c",
+ CellID->605800465],
+Cell[85494, 1858, 158, 2, 70, "Categorization",ExpressionUUID->"ede4e8bf-a791-499c-bac0-9252a967c621",
+ CellID->468444828],
+Cell[85655, 1862, 191, 4, 70, "Categorization",ExpressionUUID->"a42baaec-66e6-4226-bb8b-8e4852527f19",
+ CellID->810581828]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[85883, 1871, 111, 1, 70, "KeywordsSection",ExpressionUUID->"cad3e2f5-97ed-4ec0-b746-8f0b1d4c7db5",
+ CellID->1427428552],
+Cell[85997, 1874, 102, 1, 70, "Keywords",ExpressionUUID->"a7b654bb-e30e-450a-9ce5-c97f2ece132a",
+ CellID->739481171],
+Cell[86102, 1877, 99, 1, 70, "Keywords",ExpressionUUID->"a209d928-8e2a-430c-844f-f51a07e937c4",
+ CellID->381270345],
+Cell[86204, 1880, 100, 1, 70, "Keywords",ExpressionUUID->"fc819666-8ba5-43d8-9129-e042f3ce74d2",
+ CellID->280865291],
+Cell[86307, 1883, 100, 1, 70, "Keywords",ExpressionUUID->"2a40a9b5-f5f0-4ea1-a83b-9da51a0e2507",
+ CellID->275084908],
+Cell[86410, 1886, 99, 1, 70, "Keywords",ExpressionUUID->"e6a572f9-cbee-41a2-a7da-12261f305665",
+ CellID->1146889612],
+Cell[86512, 1889, 102, 1, 70, "Keywords",ExpressionUUID->"666b0b80-ea1c-4a77-bcef-c73d45ad6280",
+ CellID->697423106],
+Cell[86617, 1892, 107, 1, 70, "Keywords",ExpressionUUID->"a2319524-bef6-4b59-8d10-e71aed6fa834",
+ CellID->1617870867],
+Cell[86727, 1895, 106, 1, 70, "Keywords",ExpressionUUID->"4c7caa59-e7f6-454a-ac12-d4ae08ad9eb0",
+ CellID->1426532689],
+Cell[86836, 1898, 108, 1, 70, "Keywords",ExpressionUUID->"6706d618-665c-4c75-878c-6ac4f9ae0fed",
+ CellID->111044987],
+Cell[86947, 1901, 105, 1, 70, "Keywords",ExpressionUUID->"3552c335-45bd-4d63-ab86-5f7af9829a40",
+ CellID->814491458],
+Cell[87055, 1904, 103, 1, 70, "Keywords",ExpressionUUID->"bccc389d-1387-48ae-8643-532896bbc68b",
+ CellID->624484476],
+Cell[87161, 1907, 106, 1, 70, "Keywords",ExpressionUUID->"e981aac9-6e5a-47f7-91d9-dc96e5213783",
+ CellID->1053942053],
+Cell[87270, 1910, 112, 1, 70, "Keywords",ExpressionUUID->"0ae83c6a-4719-4b07-b455-d3fcebfeb20c",
+ CellID->1306043011]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

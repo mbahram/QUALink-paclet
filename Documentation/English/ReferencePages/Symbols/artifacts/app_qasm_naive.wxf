@@ -1,0 +1,1 @@
+8:SÇ"OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[2] c;\nrz(pi/2) $0;\nsx $0;\nrz(pi) $0;\nrz(pi/2) $1;\nsx $1;\nrz(pi/2) $1;\ncz $1, $0;\nsx $0;\nrz(pi/2) $0;\nc[0] = measure $1;\nc[1] = measure $0;\n"
