@@ -64,6 +64,11 @@ Confirm the login against the live service; a successful probe spawns and immedi
 QUASimulatorCredential["Verify"]
 ```
 
+```wl
+#| file: artifacts/simcred_verify.wxf
+#| style: Output
+```
+
 <!-- => "OK" -->
 
 ## Scope
@@ -135,6 +140,11 @@ With a credential on file, opening a Simulator-mode connection takes no password
 conn = QUAConnect["Mode" -> "Simulator"]
 ```
 
+```wl
+#| file: artifacts/simcred_conn.wxf
+#| style: Output
+```
+
 <!-- => QUAConnect[<|"Mode" -> "Simulator", "Connected" -> True, ...|>] -->
 
 ## Properties and Relations
@@ -144,6 +154,11 @@ The credential resolved here is what <code>[QUAConnect]()</code> consumes in Sim
 ```wl
 #| eval: false
 QUAConnect["Mode" -> "Simulator"]["Mode"]
+```
+
+```wl
+#| file: artifacts/simcred_connmode.wxf
+#| style: Output
 ```
 
 <!-- => "Simulator" -->
@@ -167,6 +182,16 @@ QUASimulatorCredential["Key"]
 QUAConnect["Mode" -> "Simulator"]
 ```
 
+```wl
+#| file: artifacts/simcred_nocred.msg1.wxf
+#| style: Message
+```
+
+```wl
+#| file: artifacts/simcred_nocred.wxf
+#| style: Output
+```
+
 <!-- => Failure["NoSimulatorCredential", <|"MessageTemplate" :> QUASimulatorCredential::noCred, ...|>] -->
 
 ### Storing from a literal argument
@@ -176,6 +201,11 @@ QUAConnect["Mode" -> "Simulator"]
 ```wl
 #| eval: false
 QUASimulatorCredential[<|"Email" -> "you@example.com", "Password" -> "secret"|>]
+```
+
+```wl
+#| file: artifacts/simcred_plaintext.msg1.wxf
+#| style: Message
 ```
 
 ```wl
@@ -190,6 +220,16 @@ QUASimulatorCredential[<|"Email" -> "you@example.com", "Password" -> "secret"|>]
 ```wl
 #| eval: false
 QUASimulatorCredential[<|"Email" -> "you@example.com", "Password" -> "secret"|>]
+```
+
+```wl
+#| file: artifacts/simcred_storefailed.msg1.wxf
+#| style: Message
+```
+
+```wl
+#| file: artifacts/simcred_storefailed.msg2.wxf
+#| style: Message
 ```
 
 ```wl

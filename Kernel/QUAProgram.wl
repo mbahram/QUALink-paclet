@@ -19,12 +19,13 @@ BeginPackage["WolframQuantumComputation`QUALink`QUAProgramImpl`", {"WolframQuant
   iFluxBiasValue, iGenerateSummary, iHandleCustomSweep,
   iHardwareAugmentWithFluxBias, iLooksLikeElement,
   iLOCalibrationFromConnect, iApplyLOCalibration,
-  iMergePortAssignments, iPerElementOption, iProcess2DSweep, iProcessElements,
+  iMergePortAssignments, iAttachIntegrationMode, iPerElementOption, iProcess2DSweep, iProcessElements,
   iProcessSweep, iProcessWaveforms, iWarnUnsweptDriveParams,
   iPropertyGuideDrillProgram, iPropertyGuideProgram,
   iReadoutCalibrationFromConnect, iResolveCalibrations, iReadoutPulseNotice, iSubstitutionHint, iDefaultLengthNote,
   iDrachmaReadoutRecord,
   iResolveHardware, iResolveMeasurementModes, iResolveOptions,
+  iCompleteQubitMap, iPlaceUnmappedElement, $elementLine,
   iResolveSweepData, $validMeasurementModes, $defaultMeasurementMode,
   iWaveformsExport,
   iCompileGateLevel, iCompileGateLevelPython, iParseQASMClassical
@@ -44,6 +45,11 @@ amp(1.0) in your sweep will NOT be a full pi pulse. Fix by either \
 lengthening the envelope (e.g. {t, 0, 48} instead of a shorter range) so \
 the integral fits at peak<=1, or extending your Amplitude sweep past the \
 inverse of `3`.";
+
+QUAProgram::unmappedElement =
+  "element `1` has no \"QubitMap\" entry, and the map does not name a single \
+qubit whose wiring has a \"`2`\" line to place it on. Add `1` -> \"<qubit>.`2`\" \
+to \"QubitMap\".";
 
 QUAProgram::readoutSubstituted =
   "readout element `1` (`2`): the calibrated readout \"`3`\" is a `4` pulse \
@@ -223,6 +229,9 @@ QUAProgram[rules__Rule] := Module[
   opts = iResolveOptions[optionRules];
   hardwareRaw = opts["Hardware"];
   qubitMap = opts["QubitMap"];
+  If[Head[hardwareRaw] === QUAConnect && AssociationQ[qubitMap],
+    qubitMap = iCompleteQubitMap[hardwareRaw, qubitMap, elementRules];
+    If[FailureQ[qubitMap], Return[qubitMap]]];
   hardware = iResolveHardware[hardwareRaw, qubitMap, optionRules];
   isOPX1000 = AssociationQ[hardware] && Lookup[hardware, "Type", None] === "OPX1000";
   calibs = iResolveCalibrations[hardwareRaw, qubitMap, opts["FluxBias"]];
@@ -271,6 +280,7 @@ QUAProgram[rules__Rule] := Module[
   elementsData = iAttachReadoutCalibration[elementsData, calibs["ReadoutCalib"],
     opts["ReadoutAngle"], opts["ReadoutDuration"], opts["ReadoutAmplitude"],
     opts["ReadoutShape"]];
+  elementsData = iAttachIntegrationMode[elementsData, opts["IntegrationMode"]];
   elementsData = iAttachDriveCalibration[elementsData, calibs["DriveCalib"],
     opts["DriveAmplitude"], opts["DriveShape"]];
 
@@ -479,6 +489,9 @@ iResolveOptions[optionRules_] := With[{
          0 (default) emits no reset; set ~3-5 * T1 for incoherent experiments
          (Ramsey/T1/Echo) so the qubit relaxes between averaging iterations. *)
       "Thermalization"    -> ("Thermalization" /. optionRules /. "Thermalization" -> 0),
+      (* "IntegrationMode" -> the readout integration-weights form; only
+         "Condensed" is built, any other value warns and falls back. *)
+      "IntegrationMode"   -> ("IntegrationMode" /. optionRules /. "IntegrationMode" -> "Condensed"),
       (* "FluxBias" -> Automatic | Off | <num> | <Association>. *)
       "FluxBias"          -> ("FluxBias" /. optionRules /. "FluxBias" -> Automatic),
       (* Hardware-data extraction modes per readout element. Default <||>
@@ -504,6 +517,38 @@ iResolveHardware[hardwareRaw_, qubitMap_, optionRules_] :=
       WolframQuantumComputation`QUALink`Inference`iHardwareFromWiring[
         hardwareRaw["Wiring"], qubitMap, optionRules, hardwareRaw["Ports"]],
     True, Automatic];
+
+(* The wiring line an element of each classified type plays on: a static DC
+   offset sits on the same single-input flux line a flux pulse plays on. *)
+$elementLine = <|"Drive" -> "xy", "Readout" -> "rr", "Flux" -> "z", "DC" -> "z"|>;
+
+(* Every program element needs a wiring line on a connection-derived OPX1000
+   program: without one it gets no port. An element the "QubitMap" leaves out
+   is placed on the line its type plays on, of the one qubit the map names,
+   when that qubit's wiring has the line; otherwise the program fails with
+   QUAProgram::unmappedElement. A handle that carries no wiring (a local or
+   simulator connection) derives no hardware, so its map is left as given. *)
+iCompleteQubitMap[QUAConnect[data_Association], qubitMap_Association, elementRules_List] := With[
+  {wiringQubits = Lookup[Lookup[With[{w = Lookup[data, "Wiring", <||>]}, If[AssociationQ[w], w, <||>]],
+     "wiring", <||>], "qubits", <||>]},
+  If[wiringQubits === <||>, qubitMap,
+    With[{qubits = DeleteDuplicates[First @ StringSplit[#, "."] & /@ Select[Values[qubitMap], StringQ]]},
+      Enclose[
+        Fold[
+          Append[#1, Confirm @ iPlaceUnmappedElement[#2, qubits, wiringQubits]] &,
+          qubitMap,
+          Select[elementRules,
+            !KeyExistsQ[qubitMap, First[#]] &&
+              KeyExistsQ[$elementLine, WolframQuantumComputation`QUALink`Inference`iClassifyElement[#]] &]],
+        #["Expression"] &]]]];
+
+iPlaceUnmappedElement[rule_, qubits_List, wiringQubits_Association] := With[
+  {name = First[rule],
+   line = $elementLine[WolframQuantumComputation`QUALink`Inference`iClassifyElement[rule]]},
+  If[Length[qubits] === 1 && KeyExistsQ[Lookup[wiringQubits, First[qubits], <||>], line],
+    name -> First[qubits] <> "." <> line,
+    Message[QUAProgram::unmappedElement, name, line];
+    Failure["UnmappedElement", <|"Element" -> name, "Line" -> line|>]]];
 
 (* Pull all four calibration assocs in one call. Only runs the real
    extractors when hardware is a QUAConnect handle; empty assocs otherwise. *)
@@ -797,6 +842,10 @@ iAttachDriveCalibration[elementsData_Association, driveCalib_,
           |>]],
         data]],
     elementsData];
+
+(* The integration-weights form rides on every readout element. *)
+iAttachIntegrationMode[elementsData_Association, mode_] :=
+  Map[If[#["Type"] === "Readout", Append[#, "IntegrationMode" -> mode], #] &, elementsData];
 
 iMergePortAssignments[elementsData_Association, portsData_Association] :=
   Association @ KeyValueMap[
@@ -1378,7 +1427,7 @@ iClassifyRules[rules_List] := Module[
         key === "ReadoutAngle" || key === "ReadoutDuration" || key === "ReadoutAmplitude" ||
         key === "DriveAmplitude" || key === "DriveShape" || key === "ReadoutShape" ||
         key === "FluxBias" || key === "Measurement" ||
-        key === "Thermalization", "option",
+        key === "Thermalization" || key === "IntegrationMode", "option",
       WolframQuantumComputation`QUALink`Inference`iIsStandardSweep[key], "sweep",
       WolframQuantumComputation`QUALink`Inference`iIsCustomSweep[key] &&
         !iLooksLikeElement[key, rule[[2]]], "sweep",

@@ -44,7 +44,7 @@ Links: ["[Quantum Machines QUA documentation](https://docs.quantum-machines.co/)
 - A two-axis sweep is given as `"Sweep" -> {{key1, vals1}, {key2, vals2}}` and runs the experiment over the outer product of the two axes. The canonical case is the chevron, a `"Frequency"` by `"Duration"` (or `"Frequency"` by `"Amplitude"`) map whose Rabi oscillations speed up and lose contrast as the drive moves off resonance, tracing the characteristic V-shaped fringe.
 - TotalShots is exactly SweepPoints times Averages; inspect `prog["SweepValues"]` after construction to confirm the realised cadence.
 - Duration sweep values are clock-quantized. The OPX clocks waveforms in increments of 4 ns, so any non-4-divisible entry in a duration sweep is rounded up by the waveform sampler.
-- When `"Hardware"` is a <code>[QUAConnect]()</code> Cloud handle, the hardware profile (controllers, FEMs, upconverters, ports) and per-qubit calibration auto-derive from the handle's wiring, port table, and calibration; `"QubitMap"` then names which qubit each element targets.
+- When `"Hardware"` is a <code>[QUAConnect]()</code> Cloud handle, the hardware profile (controllers, FEMs, upconverters, ports) and per-qubit calibration auto-derive from the handle's wiring, port table, and calibration; `"QubitMap"` then names which qubit each element targets. An element the map leaves out goes on the line its role plays on (a drive on `xy`, a readout on `rr`) of the one qubit the map names; when the map names more than one qubit, the program fails with `QUAProgram::unmappedElement`.
 - Six presets expand to the canonical single-qubit characterization experiments, each fusing the user's `"Qubit"` and `"Resonator"` rules with its own sweep axis and sequence: `"PowerRabi"` (amplitude sweep, calibrates the $\pi$-pulse amplitude), `"TimeRabi"` (duration sweep, measures the Rabi frequency $\Omega$), `"T1"` (excite then wait, measures the energy-relaxation time), `"RamseyT2"` (two $\pi/2$ pulses bracketing a swept delay, measures $T_2^{*}$ and the qubit-drive detuning), `"HahnEcho"` (a refocusing $\pi$ between the $\pi/2$ pulses, measures $T_2$), and `"Spectroscopy"` (frequency sweep, locates a transition). Together they are the standard bring-up battery for a new qubit. The names `"AllXY"`, `"CZCalibration"`, `"iSWAP"`, and `"CrossResonance"` are declared but return a `Failure` (see Possible Issues).
 - The `"Measurement"` option selects the readout data shape per element, trading off how much of the dispersive-readout signal is retained. `"DualDemodFull"` (the default) integrates the whole readout window into one averaged `{I, Q}` per sweep point, the standard projective measurement. `"DualDemodSliced"`, `"DualDemodMovingWindow"`, and `"DualDemodAccumulated"` instead resolve the demodulation in time within each shot, exposing the cavity ring-up and ring-down transient so the optimal integration window and the measurement dynamics can be studied. `"RawADC"` keeps the raw 1 GS/s ADC trace for fully custom demodulation or pulse diagnostics, and `"TimeTagging"` records edge-arrival timestamps for photon counting and time-correlated detection.
 
@@ -63,6 +63,7 @@ The following options can be given:
 | "DriveShape" | Automatic | "User" runs the written envelope, "Calibrated" synthesizes the calibrated DRAG envelope (a derivative quadrature term that cancels leakage into the second excited state); Automatic resolves to "User" |
 | "FluxBias" | Automatic | flux operating-point offset that parks the tunable qubit on its flux-tuning curve, typically the noise-insensitive sweet spot; Automatic reads the calibration, a number or [Association]() overrides it, Off disables it |
 | "Measurement" | <\|\|> | per-readout-element [Association]() of measurement-mode dictionaries; the default reproduces the averaged-scalar I/Q path |
+| "IntegrationMode" | "Condensed" | form of the readout integration weights; "Condensed" (constant cosine and sine weights) is the only one built, and any other value warns and falls back to it |
 | "Thermalization" | 0 | nanoseconds of passive qubit reset (a wait) inserted between averaging shots; 0 emits no reset, and a value of roughly 3 to 5 times T1 lets the qubit relax between iterations for incoherent experiments such as T1, Ramsey, and Echo |
 
 ## Basic Examples
@@ -140,6 +141,16 @@ conn = QUAConnect["arbel", "Mode" -> "Cloud", "Backend" -> "arbel"];
 QUAProgram["Qubit" -> {5.105*^9, Exp[-(t - 20)^2/100], {t, 0, 40}},
    "Resonator" -> 6.012*^9, "Amplitude" -> Range[0, 1, 0.2],
    "Hardware" -> conn, "QubitMap" -> <|"Qubit" -> "qA1.xy", "Resonator" -> "qA1.rr"|>]
+```
+
+```wl
+#| file: artifacts/prog_hw.msg1.wxf
+#| style: Message
+```
+
+```wl
+#| file: artifacts/prog_hw.wxf
+#| style: Output
 ```
 
 <!-- => QUAProgram[<|...|>] with hardware auto-derived from the cloud wiring -->
@@ -255,10 +266,10 @@ prog = QUAProgram["Qubit" -> {5.105*^9, Exp[-(t - 20)^2/100], {t, 0, 40}},
 Keys @ prog["Waveforms"]
 ```
 
-`"Timeline"` is the local timeline data, populated on demand from the intermediate representation by the local simulation path; on a freshly compiled program it is Null:
+`"Timeline"` is the local timeline data, populated on demand from the intermediate representation by the local simulation path; on a freshly compiled program it is still Null:
 
 ```wl
-prog["Timeline"]
+prog["Timeline"] === Null
 ```
 
 ### Sweep metadata
@@ -414,6 +425,21 @@ QUAProgram["Qubit" -> {5.1*^9, Exp[-(t - 20)^2/100], {t, 0, 8}},
    "Hardware" -> conn, "QubitMap" -> <|"Qubit" -> "qA1.xy"|>]
 ```
 
+```wl
+#| file: artifacts/prog_dacrange.msg1.wxf
+#| style: Message
+```
+
+```wl
+#| file: artifacts/prog_dacrange.msg2.wxf
+#| style: Message
+```
+
+```wl
+#| file: artifacts/prog_dacrange.wxf
+#| style: Output
+```
+
 <!-- => QUAProgram[<|...|>] (program still returned; QUAProgram::dacRange printed) -->
 
 ---
@@ -543,14 +569,11 @@ QUAProgram["Qubit" -> {5.105*^9, Exp[-(t - 20)^2/100], {t, 0, 40}},
 
 ### Full integration mode not yet supported
 
-`QUAProgram::integrationMode` is a warning issued when a readout element's `"IntegrationMode"` is anything other than `"Condensed"`; the builder falls back to `"Condensed"` and still returns the normal program, since the full per-sample weights are deferred pending a hardware-verified contract. The IntegrationMode rides on the cloud wiring, so this fires only with a real `"Hardware"` connection:
+`QUAProgram::integrationMode` is a warning issued when a readout element's `"IntegrationMode"` is anything other than `"Condensed"`; the builder falls back to `"Condensed"` and still returns the normal program, since the full per-sample weights are deferred pending a hardware-verified contract:
 
 ```wl
-#| eval: false
-conn = QUAConnect["arbel", "Mode" -> "Cloud", "Backend" -> "arbel"];
 QUAProgram["Qubit" -> {5.1*^9, Exp[-(t - 20)^2/100], {t, 0, 40}},
    "Resonator" -> 6.0*^9, "Amplitude" -> Range[0., 1., 0.2],
-   "Hardware" -> conn, "QubitMap" -> <|"Resonator" -> "qA1.rr"|>,
    "IntegrationMode" -> "Full"]
 ```
 

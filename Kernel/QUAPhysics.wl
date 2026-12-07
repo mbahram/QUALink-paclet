@@ -297,7 +297,7 @@ iEmitResolutionMessages[res_Association, model_String, qubitLabel_, sweepKey_] :
       Message[QUAPhysics::defaulted, model,
         StringRiffle[Lookup[$requiredParamsByModel, model, {}], ", "],
         StringRiffle[
-          (# <> "=" <> ToString[N[iParamDefault[#]]]) & /@ missing, ", "],
+          (# <> "=" <> TextString[N[iParamDefault[#]]]) & /@ missing, ", "],
         If[charSubset === {}, "none", StringRiffle[charSubset, ", "]]]];
   ];
 

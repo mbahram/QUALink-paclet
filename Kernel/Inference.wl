@@ -636,7 +636,8 @@ $standardSweepKeys = {"Amplitude", "Duration", "Frequency", "Wait", "Flux"};
 (* Reserved non-sweep keys *)
 $reservedKeys = {"Averages", "Hardware", "QubitMap", "Sequence", "Name", "Sweep",
   "ReadoutAngle", "ReadoutDuration", "ReadoutAmplitude", "ReadoutShape",
-  "DriveAmplitude", "DriveShape", "FluxBias", "Measurement", "Thermalization"};
+  "DriveAmplitude", "DriveShape", "FluxBias", "Measurement", "Thermalization",
+  "IntegrationMode"};
 
 iIsStandardSweep[key_String] := MemberQ[$standardSweepKeys, key];
 iIsReservedKey[key_String] := MemberQ[$reservedKeys, key];

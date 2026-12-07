@@ -254,6 +254,11 @@ QUAExecute[qm, prog]
 ```
 
 ```wl
+#| file: artifacts/exec_versionmismatch.msg1.wxf
+#| style: Message
+```
+
+```wl
 #| file: artifacts/exec_versionmismatch.wxf
 #| style: Output
 ```
@@ -267,6 +272,11 @@ QUAExecute[qm, prog]
 ```wl
 #| eval: false
 QUAExecute[qm, brokenProg]
+```
+
+```wl
+#| file: artifacts/exec_configinvalid.msg1.wxf
+#| style: Message
 ```
 
 ```wl

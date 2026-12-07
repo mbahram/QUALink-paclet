@@ -579,142 +579,6 @@ budget[{a_, b_}]  := czError[{a, b}] + qm["ReadoutErrors"][a] + qm["ReadoutError
 
 The error-aware placement `{9, 7}` comes in at a total budget of about 0.041 against 0.055 for the connectivity-only `{10, 11}`, roughly 25% lower. The connectivity-only target ignores the error model and optimizes for the wiring graph alone, so it lands on a higher-total-error pair. Weighing the per-pair `cz` error and the per-qubit readout error together, as `tgt` does, is what buys the lower total, and it costs nothing extra at run time since the device already publishes these numbers.
 
-The emitted QASM is ordinary native, physical-qubit OpenQASM 3, so the rest of the workflow is unchanged. Compile both targets through the same gate-level pipeline at the same shot count, starting with the error-aware one:
-
-```wl
-#| eval: false
-prog = QUAProgram[qasm, qm, "Shots" -> 2000]
-```
-
-```wl
-#| file: artifacts/app_prog.wxf
-#| style: Output
-```
-
-<!-- => QUAProgram[Name: GateLevelQASM] -->
-
-and the connectivity-only one the same way:
-
-```wl
-#| eval: false
-progNaive = QUAProgram[qasmNaive, qm, "Shots" -> 2000]
-```
-
-```wl
-#| file: artifacts/app_prog_naive.wxf
-#| style: Output
-```
-
-<!-- => QUAProgram[Name: GateLevelQASM] -->
-
-Both compile steps take `qm`, and the division of labor is worth seeing. The QASM carries the **placement**: which physical qubits the gates act on, frozen into the string (`$9, $7` versus `$10, $11`), so the cloud `openqasm2qua` compile never re-routes it. `qm`, the backend, carries the **calibration**: what those gates physically are on the chosen qubits, the live numbers that turn each native gate into concrete pulses, plus the cloud-mode requirement the gate-level path enforces.
-
-[QUAFetch]() returns a tabular of bitstrings, counts, and probabilities; `toMap` keeps just the bitstring -> probability column:
-
-```wl
-#| eval: false
-toMap[r_] := AssociationThread[r[[All, "Bitstring"]], r[[All, "Probability"]]];
-```
-
-Execute the error-aware program (placement `{9, 7}`) and read its distribution:
-
-```wl
-#| eval: false
-qpuRes = QUAFetch @ QUAExecute[qm, prog]
-```
-
-```wl
-#| file: artifacts/app_qpures.wxf
-#| style: Output
-```
-
-<!-- => Tabular[{Bitstring, Counts, Probability}, 4 rows] -->
-
-Reduce it to a bitstring -> probability map:
-
-```wl
-#| eval: false
-qpu = toMap @ qpuRes
-```
-
-```wl
-#| file: artifacts/app_qpu.wxf
-#| style: Output
-```
-
-<!-- => <|"00" -> 0.482, "11" -> 0.2965, "10" -> 0.18, "01" -> 0.0415|>  (2000 shots) -->
-
-Same for the connectivity-only program (placement `{10, 11}`):
-
-```wl
-#| eval: false
-qpuNaiveRes = QUAFetch @ QUAExecute[qm, progNaive]
-```
-
-```wl
-#| file: artifacts/app_qpunaiveres.wxf
-#| style: Output
-```
-
-<!-- => Tabular[{Bitstring, Counts, Probability}, 4 rows] -->
-
-and reduce it:
-
-```wl
-#| eval: false
-qpuNaive = toMap @ qpuNaiveRes
-```
-
-```wl
-#| file: artifacts/app_qpunaive.wxf
-#| style: Output
-```
-
-<!-- => <|"11" -> 0.3105, "01" -> 0.301, "00" -> 0.2795, "10" -> 0.109|>  (2000 shots) -->
-
-**Reading the two results.** The ideal Bell state lands all probability on `00` and `11`, so the simplest figure of merit is the *agreement mass* $a = P(00) + P(11)$; the leakage $P(01) + P(10) = 1 - a$ is the error. The error-aware placement keeps far more weight on the correct outcomes:
-
-```wl
-#| eval: false
-agree[p_] := p["00"] + p["11"];
-TableForm[{{agree[qpu]}, {agree[qpuNaive]}},
-   TableHeadings -> {{"QPU", "Naive QPU"}, {Subscript["P", "00"] + Subscript["P", "11"]}}]
-```
-
-<!-- => row QPU: 0.7785;  row Naive QPU: 0.5900  (column P_00 + P_11) -->
-
-This is the blunt comparison. From the same two maps one can go further: score each by a distribution distance to the ideal (total-variation distance or classical fidelity) for *which* run is closer, or apply Pearson's $\chi^2$ test to ask whether the two differ beyond 2000-shot noise.
-
-Set both runs against the noiseless QuantumFramework ideal. The error-aware bars track `00` and `11` much more tightly; the naive run bleeds heavily into the disagreeing outcomes, especially `01`:
-
-```wl
-#| eval: false
-wl = KeyMap[StringJoin[ToString /@ First[#]] &, qc[]["Probabilities"]]
-```
-
-```wl
-#| file: artifacts/app_wl_probs.wxf
-#| style: Output
-```
-
-<!-- => <|"00" -> 1/2, "01" -> 0, "10" -> 0, "11" -> 1/2|> -->
-
-Plot the three distributions side by side:
-
-```wl
-#| eval: false
-BarChart[Transpose[Values @* KeySort /@ {wl, qpu, qpuNaive}],
-   AspectRatio -> 1/2, Frame -> True,
-   ChartLegends -> {"Exact WL", "QPU", "QPU naive"}, PlotLabels -> Keys[wl]]
-```
-
-```wl
-#| file: artifacts/app_barchart.wxf
-#| style: Output
-```
-
-<!-- => grouped bars over {"00","01","10","11"}: Exact WL {0.5, 0, 0, 0.5}; QPU {0.482, 0.042, 0.18, 0.297}; QPU naive {0.28, 0.301, 0.109, 0.311} -->
-
 ## Properties and Relations
 
 ### Connection identity
@@ -1098,13 +962,7 @@ qm["CZBellFidelity"] === qm["GateMetric", "cz", "BellStateFidelity"]
 `QUAConnect::badMode` fires and a `Failure["BadMode", …]` is returned when `"Mode"` is neither `"Direct"` nor `"Cloud"`:
 
 ```wl
-#| eval: false
 QUAConnect["192.168.1.1", "Mode" -> "Bogus"]
-```
-
-```wl
-#| file: artifacts/iss_badmode.wxf
-#| style: Output
 ```
 
 <!-- => Failure["BadMode", <|"Mode" -> "Bogus", ...|>] -->
@@ -1121,6 +979,11 @@ QUAConnect["192.168.1.1"]
 ```
 
 ```wl
+#| file: artifacts/iss_nopython.msg1.wxf
+#| style: Message
+```
+
+```wl
 #| file: artifacts/iss_nopython.wxf
 #| style: Output
 ```
@@ -1134,13 +997,7 @@ QUAConnect["192.168.1.1"]
 `QUAConnect::missingBackend` fires and a `Failure["MissingBackend", …]` is returned when the resolved Cloud backend is not a string:
 
 ```wl
-#| eval: false
 QUAConnect["dummy", "Mode" -> "Cloud", "Backend" -> 42]
-```
-
-```wl
-#| file: artifacts/iss_missingbackend.wxf
-#| style: Output
 ```
 
 <!-- => Failure["MissingBackend", <|"Got" -> 42, ...|>] -->
@@ -1154,6 +1011,11 @@ QUAConnect["dummy", "Mode" -> "Cloud", "Backend" -> 42]
 ```wl
 #| eval: false
 QUAConnect["arbel", "Mode" -> "Cloud", "Backend" -> "arbel"]
+```
+
+```wl
+#| file: artifacts/iss_nocloudtoken.msg1.wxf
+#| style: Message
 ```
 
 ```wl
@@ -1175,6 +1037,11 @@ QUAConnect["arbel", "Mode" -> "Cloud", "Backend" -> "arbel"]
 ```
 
 ```wl
+#| file: artifacts/iss_tokenexpired.msg1.wxf
+#| style: Message
+```
+
+```wl
 #| file: artifacts/iss_tokenexpired.wxf
 #| style: Output
 ```
@@ -1190,6 +1057,11 @@ QUAConnect["arbel", "Mode" -> "Cloud", "Backend" -> "arbel"]
 ```wl
 #| eval: false
 QUAConnect["arbel", "Mode" -> "Cloud", "Backend" -> "arbel"]
+```
+
+```wl
+#| file: artifacts/iss_noiqccclient.msg1.wxf
+#| style: Message
 ```
 
 ```wl
@@ -1211,6 +1083,11 @@ QUAConnect["arbel", "Mode" -> "Cloud", "Backend" -> "arbel"]
 ```
 
 ```wl
+#| file: artifacts/iss_cloudconnectfail.msg1.wxf
+#| style: Message
+```
+
+```wl
 #| file: artifacts/iss_cloudconnectfail.wxf
 #| style: Output
 ```
@@ -1226,6 +1103,11 @@ QUAConnect["arbel", "Mode" -> "Cloud", "Backend" -> "arbel"]
 ```wl
 #| eval: false
 QUAConnect["arbel", "Mode" -> "Cloud", "Backend" -> "arbel"]
+```
+
+```wl
+#| file: artifacts/iss_cloudauthfail.msg1.wxf
+#| style: Message
 ```
 
 ```wl
@@ -1248,6 +1130,11 @@ Block[{$CalibrationStalenessHours = 0},
 ```
 
 ```wl
+#| file: artifacts/iss_stalecal.msg1.wxf
+#| style: Message
+```
+
+```wl
 #| file: artifacts/iss_stalecal.wxf
 #| style: Output
 ```
@@ -1263,6 +1150,11 @@ Block[{$CalibrationStalenessHours = 0},
 ```wl
 #| eval: false
 QUAConnect["arbel", "Mode" -> "Cloud", "Backend" -> "arbel"]
+```
+
+```wl
+#| file: artifacts/iss_tokenexpiring.msg1.wxf
+#| style: Message
 ```
 
 ```wl
@@ -1314,6 +1206,11 @@ QUAConnect["Mode" -> "Simulator"]
 ```
 
 ```wl
+#| file: artifacts/iss_simauth.msg1.wxf
+#| style: Message
+```
+
+```wl
 #| file: artifacts/iss_simauth.wxf
 #| style: Output
 ```
@@ -1329,6 +1226,11 @@ QUAConnect["Mode" -> "Simulator"]
 ```wl
 #| eval: false
 QUAConnect["Mode" -> "Simulator"]
+```
+
+```wl
+#| file: artifacts/iss_qmsaas.msg1.wxf
+#| style: Message
 ```
 
 ```wl
