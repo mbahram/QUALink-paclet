@@ -28,7 +28,8 @@ BeginPackage["WolframQuantumComputation`QUALink`IR`", {"WolframQuantumComputatio
   iIRRealOp, iIRImageOp,
   iIRDualDemodFull, iIRDemodSliced, iIRDemodMovingWindow,
   iIRDemodAccumulated, iIRTimeTagging,
-  iIRFrameRotation2Pi, iIRRaw, iIRSwitchPlay,
+  iIRFrameRotation2Pi, iIRResetFrame, iIRDeclareArray, iFrameTableRef,
+  iResolveSweptPhases, iIRRaw, iIRSwitchPlay,
   iBuildMeasureNode, iBuildElementVarDecls, iBuildElementStreamDecls,
   iBuildElementSaveActions, iBuildElementStreamPipelines,
   iIRSetDCOffset, iIRUpdateFrequency,
@@ -83,6 +84,11 @@ Raw comment in the preamble; the variable will not be declared.";
 iIRToPython::badseqaction =
   "sequence action `1` is not implemented; emitting a Python comment \
 placeholder. The action will be silently skipped at execute-time.";
+
+iIRToPython::badphase =
+  "sequence phase `1` is neither a real number nor an expression in the program's \
+one-dimensional custom sweep that is real at every sweep value; the frame \
+rotation is skipped.";
 
 iIRToTimeline::skipaction =
   "no timeline mapping for action Head=`1`; dropping from timeline. The \
@@ -386,6 +392,30 @@ iIRFrameRotation2Pi[angleExpr_String, element_String] := <|
   "AngleExpr" -> angleExpr,
   "Element" -> element
 |>;
+
+(* A frame rotation whose angle follows a custom sweep: angleExpr indexes a
+   declared table of angles (in units of 2 Pi), and sweep carries the sweep key,
+   its values and the table, so the local simulator can apply the same angle at
+   each sweep point. *)
+iIRFrameRotation2Pi[angleExpr_String, element_String, sweep_Association] :=
+  Join[iIRFrameRotation2Pi[angleExpr, element], <|"Sweep" -> sweep|>];
+
+(* Return the element's frame to zero phase. QUA keeps a frame rotation for the
+   rest of the program, across loop iterations, so a shot that rotates a frame
+   must start from a reset frame or it inherits every earlier shot's rotation. *)
+iIRResetFrame[element_String] := <|
+  "Head" -> "ResetFrame", "Element" -> element
+|>;
+
+(* A QUA array initialised with values: declare(type, value=[...]). *)
+iIRDeclareArray[name_String, type_String, values_List] := <|
+  "Head" -> "Declare", "Name" -> name, "Type" -> type, "Values" -> values
+|>;
+
+(* Inert reference to a swept-angle table, placed in a parsed "Phase" action by
+   iResolveSweptPhases: table name, index variable, angles in units of 2 Pi
+   (one per sweep value), the sweep key and the sweep values. It has no
+   definitions; lowering reads its arguments. *)
 
 iIRSave[source_String, stream_String] := <|
   "Head" -> "Save", "Source" -> source, "Stream" -> stream
@@ -768,16 +798,45 @@ iIRImageOp[] := <|"Op" -> "Image"|>;
 (* Entry point. Inputs match the old iGeneratePython signature so QUAProgram.wl
    can route through it with minimal change. *)
 
-iLowerToIR[elementsData_Association, sweepData_Association, sequenceSpec_,
+(* Swept frame phases. A sequence "Phase" -> expr whose angle is not a number
+   is an expression in the program's one-dimensional custom sweep symbol (the
+   symbol named like the sweep key). Each distinct expression becomes a table
+   of angles in units of 2 Pi, one per sweep value, reduced to [0, 1) since a
+   frame rotation is periodic; the table is declared as a fixed array and the
+   Phase action is rewritten to an iFrameTableRef that indexes it with the
+   sweep's loop index. An expression that is not real at every sweep value
+   is left as it is, and lowering reports it (iIRToPython::badphase). Returns {rewritten sequence, array declarations}. A
+   sequence with only numeric phases, or no sequence, is returned unchanged. *)
+iResolveSweptPhases[sequenceSpec_List, sweepData_Association] := Module[
+  {key = sweepData["Key"], vals = Lookup[sweepData, "Values", {}], angles, tables},
+  angles = DeleteDuplicates @ Cases[sequenceSpec,
+    HoldPattern[Rule["Phase", a_]] /; !NumericQ[N[a]] :> a, Infinity];
+  tables = If[!StringQ[key] || !TrueQ[sweepData["IsCustom"]] || !ListQ[vals], {},
+    MapIndexed[
+      Function[{a, j},
+        With[{fr = Mod[N[(a /. s_Symbol /; SymbolName[s] === key :> #)/(2 Pi)], 1] & /@ vals},
+          If[MatchQ[fr, {__Real}],
+            a -> iFrameTableRef[iSweepVarName[key] <> "_frame" <> If[j[[1]] > 1, ToString[j[[1]]], ""],
+              iSweepVarName[key], fr, key, vals],
+            Nothing]]],
+      angles]];
+  {Replace[sequenceSpec, Apply[(HoldPattern[Rule["Phase", #1]] :> Rule["Phase", #2]) &, tables, {1}], Infinity],
+   iIRDeclareArray[#[[2, 1]], "fixed", #[[2, 3]]] & /@ tables}];
+iResolveSweptPhases[sequenceSpec_, _] := {sequenceSpec, {}};
+
+iLowerToIR[elementsData_Association, sweepData_Association, sequenceSpec0_,
           averages_Integer, sweep2D_,
           modesByElem_Association: <||>, thermCycles_Integer: 0,
           twpaPumps_Association: <||>] := Module[
-  {driveElems, readoutElems, dcElems,
+  {sequenceSpec, phaseTableDecls,
+   driveElems, readoutElems, dcElems,
    driveElem, drivePulse,
    readoutElemList, nReadouts,
    iVarNames, qVarNames, modeFor,
    sweepKey, declarations, streams, body, streamProcessing,
    header, avgVarExpr, innerBody, pumpPreamble},
+
+  {sequenceSpec, phaseTableDecls} = iResolveSweptPhases[sequenceSpec0, sweepData];
 
   driveElems = Select[elementsData, #["Type"] === "Drive" &];
   readoutElems = Select[elementsData, #["Type"] === "Readout" &];
@@ -830,6 +889,8 @@ iLowerToIR[elementsData_Association, sweepData_Association, sequenceSpec_,
     Table[iBuildElementVarDecls[modeFor[k], iVarNames[[k]], qVarNames[[k]]],
       {k, 1, nReadouts}],
     iIRDeclare["n", "int"],
+    (* Tables of swept frame phases (iResolveSweptPhases). *)
+    phaseTableDecls,
     (* `ind` is the index variable used by the SliceSave for_ loops that
        elementwise-save sized fixed[]/int[] arrays into their streams.
        Declared once when any readout element uses a mode whose save
@@ -949,6 +1010,16 @@ iLowerLoopBodyToIR[elementsData_, sweepData_, sequenceSpec_, sweep2D_,
      (hardware-bisected on arbel, ClaudeNotes/verification/sqc-compare-2026-07-08).
      Pump-free programs emit nothing here and stay byte-identical. *)
   shotSync = If[pumpElems === {}, {}, {iIRAlign[{}]}];
+
+  (* Per-shot frame reset. A sequence "Phase" rotates the drive element's frame,
+     and QUA keeps that rotation across loop iterations, so without a reset each
+     shot would start from the sum of all earlier shots' rotations. Every shot of
+     a sequence with a Phase action therefore starts by returning the drive
+     element's frame to zero. Sequences without Phase emit nothing here. *)
+  shotSync = Join[shotSync,
+    If[driveElem =!= None && sequenceSpec =!= None &&
+       !FreeQ[sequenceSpec, HoldPattern[Rule["Phase", _]]],
+      {iIRResetFrame[driveElem]}, {}]];
 
   Which[
     sweepKey === "2D",
@@ -1224,10 +1295,18 @@ iLowerSequenceToIR[sequenceSpec_List, elementsData_, driveElem_, readoutElem_,
           iIRWait[ToString[Ceiling[action["Duration"] / 4]], None, None]],
 
       "Phase",
-        Module[{angle = action["Angle"], fraction},
-          fraction = N[angle / (2 Pi)];
-          iIRFrameRotation2Pi[ToString[fraction], driveElem]
-        ],
+        With[{angle = action["Angle"]},
+          Which[
+            (* a fixed angle, in units of 2 Pi reduced to [0, 1) since a frame
+               rotation is periodic; CForm keeps it one valid Python literal *)
+            NumericQ[N[angle]] && Im[N[angle]] == 0,
+              iIRFrameRotation2Pi[ToString[CForm[Mod[N[angle / (2 Pi)], 1]]], driveElem],
+            (* swept angle: index the table iResolveSweptPhases declared *)
+            MatchQ[angle, iFrameTableRef[_String, _String, _List, _String, _List]],
+              iIRFrameRotation2Pi[angle[[1]] <> "[" <> angle[[2]] <> "]", driveElem,
+                <|"SweepKey" -> angle[[4]], "Values" -> angle[[5]], "Fractions" -> angle[[3]]|>],
+            True,
+              (Message[iIRToPython::badphase, angle]; iIRPass["unresolved phase"])]],
 
       "Play",
         Which[
@@ -1410,6 +1489,13 @@ iEmitDeclaration[<|"Head" -> "Declare", "Name" -> name_,
                    "Type" -> type_, "Size" -> size_Integer|>] :=
   name <> " = declare(" <> type <> ", size=" <> ToString[size] <> ")";
 
+(* Initialised arrays: declare(type, value=[...]). Used for swept frame-phase
+   tables. *)
+iEmitDeclaration[<|"Head" -> "Declare", "Name" -> name_,
+                   "Type" -> type_, "Values" -> values_List|>] :=
+  name <> " = declare(" <> type <> ", value=[" <>
+    StringRiffle[ToString[CForm[N[#]]] & /@ values, ", "] <> "])";
+
 iEmitDeclaration[<|"Head" -> "DeclareStream", "Name" -> name_|>] :=
   name <> " = declare_stream()";
 
@@ -1550,6 +1636,10 @@ iEmitAction[action:<|"Head" -> "SetDCOffset", ___|>, depth_Integer] := With[{ind
 iEmitAction[action:<|"Head" -> "FrameRotation2Pi", ___|>, depth_Integer] := With[{ind = iIndent[depth]},
   {ind <> "frame_rotation_2pi(" <> action["AngleExpr"] <> ", \"" <>
    action["Element"] <> "\")"}
+];
+
+iEmitAction[action:<|"Head" -> "ResetFrame", ___|>, depth_Integer] := With[{ind = iIndent[depth]},
+  {ind <> "reset_frame(\"" <> action["Element"] <> "\")"}
 ];
 
 iEmitAction[action:<|"Head" -> "Save", ___|>, depth_Integer] := With[{ind = iIndent[depth]},
@@ -1920,10 +2010,13 @@ iActionToTimeline[action:<|"Head" -> "SetDCOffset", ___|>, drv_, ro_, dc_] :=
   |>;
 
 iActionToTimeline[action:<|"Head" -> "FrameRotation2Pi", ___|>, drv_, ro_, dc_] :=
-  <|"Action" -> "FrameRotation",
+  Join[<|"Action" -> "FrameRotation",
     "Element" -> If[action["Element"] =!= None, action["Element"], drv],
     "AngleExpr" -> action["AngleExpr"]
-  |>;
+  |>, KeyTake[action, {"Sweep"}]];
+
+iActionToTimeline[action:<|"Head" -> "ResetFrame", ___|>, drv_, ro_, dc_] :=
+  <|"Action" -> "ResetFrame", "Element" -> action["Element"]|>;
 
 iActionToTimeline[action:<|"Head" -> "Save", ___|>, drv_, ro_, dc_] :=
   <|"Action" -> "Save",

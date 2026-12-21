@@ -10,6 +10,7 @@ BeginPackage["WolframQuantumComputation`QUALink`Inference`", {"WolframQuantumCom
   iInferLOIF,
   iClassifyElement,
   iParseWiringPort, iResolvePortField, iParseWiringEntry, iWiringIsLF, iFEMTypeAssoc,
+  iLFPortRecords, iPortKey, $lfPortFields,
   iElementPortFromRec, iHardwareFromWiring, iHardwareFillUpconverters,
   iTWPAPumpsFromState,
   iAssignPortsFromHardware, iAssignPortsStep, iAssignPorts,
@@ -266,7 +267,8 @@ iWiringIsLF[_] := False;
    around the LHS -- WL parses `_ -> r_Association /; cond :> rhs` as
    `_ -> (r_Association /; cond :> rhs)`, which is not the intended
    "(rule-pattern with condition) :> rhs". *)
-iFEMTypeAssoc[recs_, femSlot_, defaultBand_] :=
+iFEMTypeAssoc[recs_, femSlot_, defaultBand_, ports_Association,
+              controller_String] :=
   With[{kinds = Cases[recs,
       (_ -> r_Association /; AssociationQ[r] && Lookup[r, "FEM", None] === femSlot)
         :> Lookup[r, "Kind", "mw_outputs"]]},
@@ -274,12 +276,51 @@ iFEMTypeAssoc[recs_, femSlot_, defaultBand_] :=
       <|"Type"           -> "LF",
         "OutputMode"     -> "direct",
         "SamplingRate"   -> 1000000000,
-        "UpsamplingMode" -> "mw"|>,
+        "UpsamplingMode" -> "mw",
+        "Ports"          -> iLFPortRecords[ports, controller, femSlot]|>,
       <|"Type"                   -> "MW",
         "Band"                   -> defaultBand,
         "Upconverters"           -> <||>,
         "DownconverterFrequency" -> None|>
     ]];
+
+(* Calibrated LF-FEM output-port records, read off the state ports doc for
+   every analog output of one FEM: <|port -> <|field -> value|>|>. A flux
+   line's timing (delay), DAC interpolation (upsampling_mode) and the
+   pre-distortion filters that undo the line's step response
+   (feedforward / exponential / exponential_dc_gain / high_pass) are
+   properties of the physical port, so they are carried for every port the
+   device documents, whether a program element or only a flux-bias offset
+   lands on it. Null or absent fields are dropped so the config emitter
+   applies the schema default. *)
+$lfPortFields = <|
+  "delay"               -> "Delay",
+  "output_mode"         -> "OutputMode",
+  "upsampling_mode"     -> "UpsamplingMode",
+  "sampling_rate"       -> "SamplingRate",
+  "shareable"           -> "Shareable",
+  "feedforward_filter"  -> "FeedforwardFilter",
+  "exponential_filter"  -> "ExponentialFilter",
+  "exponential_dc_gain" -> "ExponentialDCGain",
+  "high_pass_filter"    -> "HighPassFilter"|>;
+
+iLFPortRecords[ports_Association, controller_String, fem_] :=
+  With[{byPort = Lookup[
+      Lookup[Lookup[ports, "analog_outputs", <||>], controller, <||>],
+      ToString[fem], <||>]},
+    If[!AssociationQ[byPort], <||>,
+      Association @ KeyValueMap[
+        Function[{port, rec},
+          iPortKey[port] -> DeleteCases[
+            KeyMap[$lfPortFields, KeyTake[rec, Keys[$lfPortFields]]],
+            _Missing | Null]],
+        Select[byPort, AssociationQ]]]];
+iLFPortRecords[_, _, _] := <||>;
+
+(* A ports-doc port key as the port number the config uses: a string of digits
+   reads as an integer, anything else stays as given (never evaluated). *)
+iPortKey[port_String] /; StringMatchQ[port, DigitCharacter ..] := FromDigits[port];
+iPortKey[port_] := port;
 
 (* Per-MW-element record -> final port spec. LF elements get the minimal spec;
    failures pass through. The upconverter index defaults to 1 here: MW-FEM
@@ -350,7 +391,8 @@ iHardwareFromWiring[wiring_Association, qubitMap_Association, optionRules_List,
     femSlots = DeleteDuplicates @ DeleteCases[
       Cases[rawPairs, (_ -> r_Association) :> Lookup[r, "FEM", None]],
       None];
-    femsOut = AssociationMap[iFEMTypeAssoc[rawPairs, #, defaultBand] &, femSlots];
+    femsOut = AssociationMap[
+      iFEMTypeAssoc[rawPairs, #, defaultBand, ports, controller] &, femSlots];
 
     <|
       "Type"         -> "OPX1000",

@@ -713,8 +713,14 @@ iProcessOp[st_,
     elementsData_, waveformsData_, sweepSubs_, driveElem_, readoutElem_] /;
     StringQ[op["Element"]] && KeyExistsQ[st["es"], op["Element"]] :=
   With[{elem = op["Element"],
-        rawAngle = If[StringQ[op["AngleExpr"]],
-          ToExpression[op["AngleExpr"]], 0.]},
+        rawAngle = Which[
+          (* swept angle: the table entry for this point's sweep value *)
+          AssociationQ[Lookup[op, "Sweep", None]] &&
+            KeyExistsQ[sweepSubs, op["Sweep"]["SweepKey"]],
+            Lookup[AssociationThread[op["Sweep"]["Values"], op["Sweep"]["Fractions"]],
+              Key[sweepSubs[op["Sweep"]["SweepKey"]]], 0.],
+          StringQ[op["AngleExpr"]], ToExpression[op["AngleExpr"]],
+          True, 0.]},
     With[{angle = If[NumericQ[rawAngle], rawAngle, 0.]},
       iPushEvent[
         iSetElementField[st, elem, "Phase",
@@ -722,6 +728,17 @@ iProcessOp[st_,
         <|"Type" -> "FrameRotation",
           "Timestamp" -> st["es"][elem]["Clock"],
           "Element" -> elem, "Angle" -> angle|>]]];
+
+(* ResetFrame action: elem required; the element's frame phase returns to 0. *)
+iProcessOp[st_,
+    op : KeyValuePattern["Action" -> "ResetFrame"],
+    elementsData_, waveformsData_, sweepSubs_, driveElem_, readoutElem_] /;
+    StringQ[op["Element"]] && KeyExistsQ[st["es"], op["Element"]] :=
+  iPushEvent[
+    iSetElementField[st, op["Element"], "Phase", 0.],
+    <|"Type" -> "ResetFrame",
+      "Timestamp" -> st["es"][op["Element"]]["Clock"],
+      "Element" -> op["Element"]|>];
 
 (* RampToZero action: elem required; also skips when current DC is ~0. *)
 iProcessOp[st_,

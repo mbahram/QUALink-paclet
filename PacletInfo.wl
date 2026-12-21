@@ -7,7 +7,7 @@ PacletObject[
     "Creator" -> "Mohammad Bahrami",
     "License" -> "MIT",
     "PublisherID" -> "WolframQuantumComputation",
-    "Version" -> "1.0.2",
+    "Version" -> "1.0.3",
     "WolframVersion" -> "14.2+",
     "PrimaryContext" -> "WolframQuantumComputation`QUALink`",
     "Extensions" -> {

@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[     87982,       2235]
-NotebookOptionsPosition[     72862,       1914]
-NotebookOutlinePosition[     74060,       1949]
-CellTagsIndexPosition[     73980,       1944]
+NotebookDataLength[     90279,       2290]
+NotebookOptionsPosition[     73945,       1947]
+NotebookOutlinePosition[     75143,       1982]
+CellTagsIndexPosition[     75063,       1977]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -24,7 +24,7 @@ Cell["QUACloudToken", "ObjectName",
  CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
 
 Cell[TextData[{
- Cell["   ", "ModInfo",ExpressionUUID->"30c0028a-6cfc-4a4a-ac17-48f33fb865a9"],
+ Cell["   ", "ModInfo",ExpressionUUID->"c6ae22fc-c3d5-440f-9ddc-8606cdf9139b"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -35,7 +35,7 @@ Cell[TextData[{
     "PackageLink",
     BaseStyle->"InlineFormula"], "[", "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "8e3735b9-1f5e-472e-bd20-13d45c358801"],
+  "8f3d301b-414b-4ab6-b19f-7dea0331d00f"],
  "\[LineSeparator]",
  "reports the cached IQCC cloud JWTs in the file at ",
  Cell[BoxData[
@@ -45,7 +45,7 @@ Cell[TextData[{
      RowBox[{
       RowBox[{"config", "/", "iqcc_cloud"}], "/", 
       RowBox[{"config", ".", "toml"}]}]}]}], "InlineCode"]], "InlineCode",
-  ExpressionUUID->"632fe7f4-afe1-4b3e-b412-bfa25d0d1326"],
+  ExpressionUUID->"e25182fa-deec-43cb-813e-a916f1754b52"],
  ", returning an ",
  Cell[BoxData[
   TemplateBox[{
@@ -53,11 +53,11 @@ Cell[TextData[{
      TextData["Association"]], "paclet:ref/Association"},
    "RefLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "02731c6e-9712-42e3-814c-66df38f85e56"],
+  "0f8bcec5-4199-4b43-ae88-82c113984fc9"],
  " with the config path, an existence flag, and a list of per-backend status \
 rows.",
  "\n",
- Cell["   ", "ModInfo",ExpressionUUID->"44c19108-de3e-4452-914f-c6f8ce71a741"],
+ Cell["   ", "ModInfo",ExpressionUUID->"436619f9-5cb4-480d-a55b-b8460254b7ab"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -69,7 +69,7 @@ rows.",
     BaseStyle->"InlineFormula"], "[", 
    StyleBox["backend", "TI"], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "9dcfdddf-29c1-405f-8c36-7a06e8187e28"],
+  "e448d73a-f2b6-4c09-a8b8-56a3dcc3797f"],
  "\[LineSeparator]",
  "returns one backend's status row, a seven-key ",
  Cell[BoxData[
@@ -78,10 +78,10 @@ rows.",
      TextData["Association"]], "paclet:ref/Association"},
    "RefLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "8f541c67-44b7-4528-bc2a-f3731eefcee4"],
+  "31fcd86d-4e28-4b48-88bd-2dc599b4c66f"],
  " whose Status field classifies the cached token's state.",
  "\n",
- Cell["   ", "ModInfo",ExpressionUUID->"1410c742-0f5c-4b8b-97e4-1853a73fa1fa"],
+ Cell["   ", "ModInfo",ExpressionUUID->"c4d10dcf-96ec-4c81-8728-09b2d21fc4b2"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -95,12 +95,12 @@ rows.",
     StyleBox["backend", "TI"], " ", "->", " ", 
     StyleBox["jwt", "TI"]}], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "f954c2fe-c007-4db5-9a0e-dea9953653c9"],
+  "1ea180b9-fc3a-4bdc-828d-5fe51577d329"],
  "\[LineSeparator]",
  "writes a fresh JWT under the tokens section for that backend, preserving \
 every other backend already in the file, then returns the new status row.",
  "\n",
- Cell["   ", "ModInfo",ExpressionUUID->"14137d7f-ef98-40af-adcc-1982cdeb050a"],
+ Cell["   ", "ModInfo",ExpressionUUID->"3a5a4749-b4fd-410f-9bf5-e92b45a99c33"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -112,11 +112,11 @@ every other backend already in the file, then returns the new status row.",
     BaseStyle->"InlineFormula"], "[", "\"\<Path\>\"", "]"}]], "InlineFormula",
   
   FontSize->0.9 Inherited,ExpressionUUID->
-  "03a6a462-437a-4c39-a912-74398302ffb1"],
+  "430315b9-15a8-40e5-b1c8-6774419c4495"],
  "\[LineSeparator]",
  "returns the config-file path as a string."
 }], "Usage",
- CellID->38413307,ExpressionUUID->"4e66458d-e24d-4ac6-9bca-fbec2053b36d"],
+ CellID->38413307,ExpressionUUID->"1040e45e-30a9-41d7-8487-e3923bf64a8e"],
 
 Cell[TextData[{
  "The cache is a TOML file at ",
@@ -127,28 +127,28 @@ Cell[TextData[{
      RowBox[{
       RowBox[{"config", "/", "iqcc_cloud"}], "/", 
       RowBox[{"config", ".", "toml"}]}]}]}], "InlineCode"]], "InlineCode",
-  ExpressionUUID->"33e89dfe-f9ad-49bd-bd56-0310545c9611"],
+  ExpressionUUID->"fa68a2a2-278a-46c2-a6f9-0631a4db0cde"],
  ". Cached JWTs live under its ",
  Cell[BoxData[
   StyleBox[
    RowBox[{"[", "tokens", "]"}], "InlineCode"]], "InlineCode",ExpressionUUID->
-  "75f1dcb0-e5ce-4c3a-bb66-9721a21e56b0"],
+  "a9d9c71e-ba81-4f3a-91fc-06b84ca0a20a"],
  " table: a line reading ",
  Cell[BoxData[
   StyleBox[
    RowBox[{"[", "tokens", "]"}], "InlineCode"]], "InlineCode",ExpressionUUID->
-  "137f4411-c5d2-4ff7-b3c9-1a0655eac320"],
+  "830d7b61-a6f4-4583-b10b-b0bbbe139e58"],
  " on its own (a TOML section header, the same square-bracket syntax INI \
 files use), followed by one ",
  Cell[BoxData[
   StyleBox[
    RowBox[{"backend", " ", "=", " ", "\"\<jwt\>\""}], "InlineCode"]], 
-  "InlineCode",ExpressionUUID->"a4aeb0a6-7464-4ed2-aad7-0dc7bf86ea21"],
+  "InlineCode",ExpressionUUID->"9bf99eb0-69a3-4ae6-8679-7ca55e0a6360"],
  " line per backend, such as ",
  Cell[BoxData[
   StyleBox[
    RowBox[{"arbel", " ", "=", " ", "\"\<eyJ...\>\""}], "InlineCode"]], 
-  "InlineCode",ExpressionUUID->"4de5bffb-c19d-4844-8af1-f75e336bc940"],
+  "InlineCode",ExpressionUUID->"923b528b-8b5c-463e-8d5e-69de246a3177"],
  ". ",
  Cell[BoxData[
   TemplateBox[{
@@ -159,11 +159,11 @@ files use), followed by one ",
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "c45f58fa-f086-4d9b-9ad9-61305164abcf"],
+  "0cd147e9-4209-46f3-a6b9-cb49de316cb0"],
  " reads and writes the same file as the iqcc-cloud CLI, so the two are \
 interchangeable."
 }], "Notes",
- CellID->1798147401,ExpressionUUID->"fc0c642f-3d3a-44a3-81d3-dc0d60930ea8"],
+ CellID->1798147401,ExpressionUUID->"a527491e-853f-4477-9ac4-5b800b820f9c"],
 
 Cell[TextData[{
  "Both the backend name and the JWT are strings: the kernel definitions are \
@@ -171,27 +171,27 @@ Cell[TextData[{
  Cell[BoxData[
   RowBox[{"QUACloudToken", "[", "backend_String", "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "24defd02-9246-47c9-bdc4-b0a5295ec69d"],
+  "7259ddb4-4aaf-4efb-9cec-25f0893b6cc8"],
  " and ",
  Cell[BoxData[
   RowBox[{"QUACloudToken", "[", 
    RowBox[{"backend_String", " ", "->", " ", "jwt_String"}], "]"}]], 
   "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "cd947ec5-a350-44a2-8637-71d349521155"],
+  "73e036b3-3bc8-4a1f-88bb-7b4d6668e317"],
  ", so a call passes ",
  Cell[BoxData["\"\<arbel\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "c15bd933-6954-44e7-a44c-53f0dab52706"],
+  "26e4dd24-a9d4-47e6-a5c2-0fff5d94fbf3"],
  " and a quoted JWT, never a bare symbol."
 }], "Notes",
- CellID->844681989,ExpressionUUID->"d42ad521-7908-49fb-b911-5d17398e07ec"],
+ CellID->844681989,ExpressionUUID->"1f22a3ee-c5e7-452d-8500-bf4050b04373"],
 
 Cell[TextData[{
  Cell[BoxData[
   RowBox[{"QUACloudToken", "[", "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "bc6380f9-ce62-4848-9025-bb1425be3d1e"],
+  "51832f84-7327-44c3-a2d4-659975008423"],
  " returns an ",
  Cell[BoxData[
   TemplateBox[{
@@ -199,31 +199,31 @@ Cell[TextData[{
      TextData["Association"]], "paclet:ref/Association"},
    "RefLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "16c51a91-b528-49df-aa8a-3d24a0fa103f"],
+  "909620c2-0218-4bb2-9710-c1e2483c43d5"],
  " with keys ",
  Cell[BoxData["\"\<ConfigPath\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "5507d0c6-f603-4e74-a227-5b8e6f839676"],
+  "c95ea125-545d-45f7-a19a-4d9317c16265"],
  ", ",
  Cell[BoxData["\"\<ConfigExists\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "27e4aee4-2c54-4496-85bd-bc159dc3d8a0"],
+  "a0df1321-82ca-4cd8-ae75-cb47ddde3eca"],
  ", and ",
  Cell[BoxData["\"\<Backends\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "d98c8882-c886-4497-8811-b3a52c2f587b"],
+  "3b6a465c-8460-455e-a29e-e3fe2a111ad0"],
  ". ",
  Cell[BoxData["\"\<Backends\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "803e99cb-018b-4e8c-b1ba-bcba5c1d6c89"],
+  "1c69dcec-1a30-4f06-8d2b-0b2f07ed2b70"],
  " is a list of status rows, or ",
  Cell[BoxData[
   RowBox[{"{", "}"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "682afc19-54ba-4474-a869-945cd49db9d4"],
+  "d6e884a7-304e-477a-b58e-a49c478d3dc3"],
  " when the file is absent or holds no tokens."
 }], "Notes",
- CellID->2073722686,ExpressionUUID->"46a0cb44-7e71-460b-bfde-d4e17659e832"],
+ CellID->2073722686,ExpressionUUID->"28ac4876-db78-4291-a898-da80f084c8cf"],
 
 Cell[TextData[{
  "A status row is the seven-key ",
@@ -233,7 +233,7 @@ Cell[TextData[{
      TextData["Association"]], "paclet:ref/Association"},
    "RefLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "b0ad55fa-5b20-44cd-a120-fa0b75692be9"],
+  "443faf71-980d-4b72-910d-4d6f9df4693f"],
  " ",
  Cell[BoxData[
   RowBox[{"<|", 
@@ -242,88 +242,88 @@ Cell[TextData[{
     " ", "\"\<ExpiresIn\>\"", ",", " ", "\"\<Status\>\"", ",", 
     " ", "\"\<Path\>\""}], "|>"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "0538974c-848f-4b9e-af7e-b8d11dd18a49"],
+  "1db47d84-e3a2-4cb9-acb2-ee3c631e10cb"],
  ". The same schema is produced by the single-backend call, by each entry of \
 the all-backends ",
  Cell[BoxData["\"\<Backends\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "a08f1beb-21ef-4564-a913-4470ab284014"],
+  "392d9392-cfdd-4901-8513-38862e0920bd"],
  " list, and as the return value of a successful install."
 }], "Notes",
- CellID->1370450921,ExpressionUUID->"0eb219d8-ebdd-4075-b750-19386e6a58d8"],
+ CellID->1370450921,ExpressionUUID->"25a99fb0-852b-4400-ad68-dd5b5e6230e9"],
 
 Cell[TextData[{
  "The ",
  Cell[BoxData["\"\<Status\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "1fa99503-2a05-4a40-8ab1-d2959fd7276d"],
+  "d53eea7d-5d9a-4291-9bcc-d2100845f957"],
  " field is one of ",
  Cell[BoxData["\"\<OK\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "8514181d-341d-46ad-8463-fb37c46004e1"],
+  "e2b881db-d7c5-42ec-b931-b7ee4a8081b2"],
  " (token valid, more than 3 days until expiry), ",
  Cell[BoxData["\"\<ExpiringSoon\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "7abf09db-3159-4210-ba50-9dbb70cfd2cb"],
+  "54814b95-4eb7-4cad-8fa1-d4dfd4f35713"],
  " (valid, less than 3 days remaining), ",
  Cell[BoxData["\"\<Expired\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "a2591fd7-af8e-4b63-8ec4-47336ac86786"],
+  "c1053aeb-51c1-446e-8075-6aeed65ca71d"],
  " (past its expiry), ",
  Cell[BoxData["\"\<NoToken\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "980e3bba-7416-46db-985b-78a676e47da8"],
+  "4aff7fad-e820-4752-b1bb-85b9fa836b14"],
  " (no ",
  Cell[BoxData[
   StyleBox[
    RowBox[{"backend", " ", "=", " ", "\"\<jwt\>\""}], "InlineCode"]], 
-  "InlineCode",ExpressionUUID->"06bd15a9-e7da-4454-97e5-83631cece472"],
+  "InlineCode",ExpressionUUID->"b271a251-0eef-4ba1-a0ff-4e14ef0cbb55"],
  " line under the ",
  Cell[BoxData[
   StyleBox[
    RowBox[{"[", "tokens", "]"}], "InlineCode"]], "InlineCode",ExpressionUUID->
-  "b6dccf8d-a47e-4b7d-a6de-e89eed9a84ec"],
+  "d60659d1-a45f-4277-80a4-c0d3a525ba4b"],
  " table for that backend), or one of three diagnostic codes: ",
  Cell[BoxData["\"\<DecodeError\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "3e5f57d9-7a9a-4112-a097-b8bb25f86760"],
+  "f7a9c5d9-79a9-4f49-afea-80d400755bd7"],
  " (the token does not decode as a JWT payload), ",
  Cell[BoxData["\"\<NoExpiryClaim\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "da0cc0eb-11ef-4fb9-91af-15be3d477df9"],
+  "fd3bfb0b-b5a7-4bac-b3a0-03bca39d21d0"],
  " (decoded but the payload has no ",
  Cell[BoxData["\"\<expires\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "da2b6d17-270d-4d67-a8e0-43e556451333"],
+  "357c28ac-a1eb-415e-982f-efcb711c70b6"],
  " claim), and ",
  Cell[BoxData["\"\<Unknown\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "320b694c-f2d6-4f12-bfff-b6f1262c8811"],
+  "261dd142-6ff9-4450-95de-f4ce615ebc75"],
  " (an expiry claim present but not numeric)."
 }], "Notes",
- CellID->1728409084,ExpressionUUID->"e7c75e2f-3c88-4018-b15c-0169188ef9ab"],
+ CellID->1728409084,ExpressionUUID->"da8a5bfe-d9f1-4112-9fac-fcd3c86fab4f"],
 
 Cell[TextData[{
  "The JWT payload is decoded without signature verification: auth is enforced \
 server-side. Only the ",
  Cell[BoxData["\"\<user_id\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "699a95c4-bcd7-4991-886e-5ec10aa39d3a"],
+  "c2abcd4a-f8b6-4fad-90ee-1e1b244f1b81"],
  " and ",
  Cell[BoxData["\"\<expires\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "11612079-0fc0-472c-b052-36511330031d"],
+  "af332199-1959-49a5-b2dc-58beda5568d7"],
  " claims are read, to populate ",
  Cell[BoxData["\"\<User\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "fed7b908-4455-432c-b683-b82a861e68ce"],
+  "584a9dba-48a6-433d-974b-47cf0afc4ddc"],
  " and ",
  Cell[BoxData["\"\<Expires\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "224e3d53-97fe-4356-8e86-1277c76c8ede"],
+  "4e833f6b-7386-496b-88c6-b223dd0f4991"],
  " for display."
 }], "Notes",
- CellID->2129122227,ExpressionUUID->"1b019c1e-39fa-40bd-b6a0-5c5379ab0b6e"],
+ CellID->2129122227,ExpressionUUID->"812f9825-4441-4cc7-bcc2-d7a68d0a07a4"],
 
 Cell[TextData[{
  "Reading the cache shells out to Python through ",
@@ -333,15 +333,15 @@ Cell[TextData[{
      TextData["ExternalEvaluate"]], "paclet:ref/ExternalEvaluate"},
    "RefLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "14c2f44a-5ca0-483f-a889-3b1d78aeb33f"],
+  "6f3af5b3-290f-4709-9352-c3359c5d43b1"],
  " to deserialize the on-disk TOML. When Python is unconfigured or raises, ",
  Cell[BoxData[
   RowBox[{"QUACloudToken", "::", "pythonFailed"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "f1f405f1-52aa-43e0-bd64-7ecf18bf8930"],
+  "ade1941d-cadd-4994-9a42-c06b002c27ff"],
  " is issued and the read falls back to an empty token set."
 }], "Notes",
- CellID->1477033945,ExpressionUUID->"d2cf7e79-22ed-4cd1-9b49-a454270a3e97"],
+ CellID->1477033945,ExpressionUUID->"a653b23e-a125-4bb6-948e-d1ffd46d262a"],
 
 Cell[TextData[{
  "On install the JWT shape is validated first: three non-empty base64-url \
@@ -351,26 +351,26 @@ parts separated by dots. A malformed token returns ",
    RowBox[{"\"\<BadJWT\>\"", ",", " ", "\[Ellipsis]"}], "]"}]], 
   "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "bd6df60a-f3ef-45e1-84cc-296e8658f01d"],
+  "d3066fe2-ce6f-4a22-8bc8-af9fa4476e19"],
  " and the config file is left untouched. On a successful write the file is \
 set to mode ",
  Cell[BoxData[
   RowBox[{"0", "o600"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "a111257e-f138-4af4-b801-5c8ea4dc2f4a"],
+  "5bbcea70-0c1b-414a-ad66-9fec55859b07"],
  " so the token is not world-readable."
 }], "Notes",
- CellID->164913118,ExpressionUUID->"5a7cd31b-bf80-4511-8f4c-b57bd1e3e264"],
+ CellID->164913118,ExpressionUUID->"75d9992b-c1eb-4e60-9402-f2ffe43f7078"],
 
 Cell[TextData[{
  "Calling with the literal string ",
  Cell[BoxData["\"\<Path\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "0e6f9d24-198e-461f-a2e2-1f8d704a3983"],
+  "c30a9ddf-4067-444c-a820-c6e651b5c297"],
  " is a special form distinct from looking up a backend named ",
  Cell[BoxData["Path"], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "522d66b9-fec0-4e27-9b97-2c691cf77b7e"],
+  "d83ed896-2fdd-41ac-8a2a-3a6442814981"],
  "; it returns the file path itself, suitable for ",
  Cell[BoxData[
   TemplateBox[{
@@ -378,10 +378,10 @@ Cell[TextData[{
      TextData["SystemOpen"]], "paclet:ref/SystemOpen"},
    "RefLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "568ee1a1-3cb6-4b64-a7e8-f6f4f3eee436"],
+  "3a18a8ce-0ca5-4c5c-a523-86bfed9c1656"],
  "."
 }], "Notes",
- CellID->1937154924,ExpressionUUID->"03ef1744-2bd6-493d-a251-333f2eb1450a"],
+ CellID->1937154924,ExpressionUUID->"d8d1bda7-3f88-46eb-ba46-f634d46e5589"],
 
 Cell[TextData[{
  "When a cached token has passed its expiry, ",
@@ -394,30 +394,30 @@ Cell[TextData[{
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "3a97ce95-ddf5-4276-aa0e-0bdb6b2cbcd3"],
+  "bdfbcf0f-b04f-4456-8816-210c3e0b252c"],
  " with ",
  Cell[BoxData[
   RowBox[{"\"\<Mode\>\"", " ", "->", " ", "\"\<Cloud\>\""}]], "InlineFormula",
   
   FontSize->0.9 Inherited,ExpressionUUID->
-  "37171307-9000-454b-b163-f946a791589c"],
+  "917fd8e5-7835-47de-aa70-5f547249f4a3"],
  " returns ",
  Cell[BoxData[
   RowBox[{"Failure", "[", 
    RowBox[{"\"\<CloudTokenExpired\>\"", ",", " ", "\[Ellipsis]"}], "]"}]], 
   "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "a5aa064c-d9f1-4ccc-a25e-100249362790"],
+  "b07889a4-fd1a-482e-984c-147a7a4646b9"],
  "; a structurally valid but server-rejected token yields ",
  Cell[BoxData[
   RowBox[{"Failure", "[", 
    RowBox[{"\"\<CloudAuthFailure\>\"", ",", " ", "\[Ellipsis]"}], "]"}]], 
   "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "c59eb6d0-a619-40ee-b350-8a44dcfa818a"],
+  "f1ed56b6-9788-427d-9c97-0a66cc5b5354"],
  ". A fresh JWT comes from the IQCC dashboard at https://cloud.i-qcc.com."
 }], "Notes",
- CellID->945325434,ExpressionUUID->"f5705473-8982-44dd-8fd0-0c5aee3d0edc"]
+ CellID->945325434,ExpressionUUID->"ce6e2a33-ae8e-4482-b0f7-a89e6bc6ce49"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -446,7 +446,7 @@ Cell[TextData[{
     "WolframQuantumComputation/QUALink Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "c8bcb5c4-84eb-4c49-8df2-f4ef0a4eaf54"],
+  "242b0734-710f-46d1-9bdf-da0a32d9b197"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -456,7 +456,7 @@ Cell[TextData[{
     "WolframQuantumComputation/QUALink Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "e81ef275-db60-4b53-b453-a267ab6d08e1"],
+  "3d62770a-e77f-4afe-b4e5-12642b41c9a1"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -466,9 +466,9 @@ Cell[TextData[{
     "WolframQuantumComputation/QUALink Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "88d5172b-0878-45ad-a640-7edf9f14c997"]
+  "b3a761af-4a65-4472-8bd4-cb3ab240bb37"]
 }], "SeeAlso",
- CellID->639866715,ExpressionUUID->"2da71f8e-7cf2-405c-9c9d-2a6dd93178a0"]
+ CellID->639866715,ExpressionUUID->"c73f040b-fefe-4a68-9d8c-34f1a83870a6"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -492,7 +492,7 @@ Cell[TextData[ButtonBox["Cloud Execution on IQCC",
  ButtonData->
   "paclet:WolframQuantumComputation/QUALink/tutorial/CloudExecutionOnIQCC"]], \
 "Tutorials",
- CellID->125422419,ExpressionUUID->"25465f30-d2df-4791-8e4d-2934df354319"]
+ CellID->125422419,ExpressionUUID->"09e059c2-249b-4a59-8ed5-cb580461b76c"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -505,9 +505,9 @@ Cell[TextData[Cell[BoxData[
   BaseStyle->"Link",
   ButtonData->
    "paclet:WolframQuantumComputation/QUALink/guide/QUALink"]], \
-"InlineFormula",ExpressionUUID->"5a44dded-1917-427c-a3c3-9bcbf9c0115e"]], \
+"InlineFormula",ExpressionUUID->"da110eae-a3ed-4a22-a2bf-d4fb1b227e91"]], \
 "MoreAbout",
- CellID->993269025,ExpressionUUID->"50f1f97e-79f0-4fa8-a208-36621e8c58f5"]
+ CellID->993269025,ExpressionUUID->"b66c8403-de5c-4c28-82b5-0296d89910d7"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -570,21 +570,21 @@ Cell[TextData[{
 just returns the location, the same string that appears under ",
  Cell[BoxData["\"\<Path\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "7e22e19c-e957-4278-8a0b-5a3ada980b8e"],
+  "d7acba17-9aa4-43ed-b20f-e70e65e75c65"],
  " in every status row:"
 }], "ExampleText",
- CellID->1440440268,ExpressionUUID->"fb61c83c-5f6d-450f-a4b4-fe3c3bd43411"],
+ CellID->1440440268,ExpressionUUID->"64859381-ffdb-4bf5-aa27-4db8576cf884"],
 
 Cell[CellGroupData[{
 
 Cell[BoxData[
  RowBox[{"QUACloudToken", "[", "\"\<Path\>\"", "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->1885745508,ExpressionUUID->"fbab65e4-ae8c-4b6d-8a47-1db2382cb10a"],
+ CellID->1885745508,ExpressionUUID->"a2189904-6b63-4ea5-8a5e-375f5159648e"],
 
 Cell[BoxData["\<\"~/.config/iqcc_cloud/config.toml\"\>"], "Output",
  CellLabel->"Out[1]= ",
- CellID->906972661,ExpressionUUID->"19887c3e-0a61-4f04-bb76-5d5c8e7c72d3"]
+ CellID->906972661,ExpressionUUID->"c409fe54-0361-46f6-86d7-9d5e4bea0b23"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -592,20 +592,20 @@ Cell[TextData[{
 and a string that is not three dot-separated parts returns a ",
  Cell[BoxData["Failure"], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "f51000a4-afda-4f4d-a791-8dafae750754"],
+  "8a6c0d0a-42cb-413e-a4eb-47f2557f58f5"],
  " whose ",
  Cell[BoxData["\"\<MessageParameters\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "8806d568-56e7-43e6-a1c1-7c211b99f7f5"],
+  "0e141bd6-3ba5-4cc4-9716-8d6f1a030dab"],
  " is ",
  Cell[BoxData[
   RowBox[{"{", 
    RowBox[{"partCount", ",", " ", "totalChars"}], "}"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "35d9ff5d-4d4a-4746-9dc6-137ba2d3df3a"],
+  "2e12b5d2-0902-46d7-a383-5ffe6105a3fe"],
  ":"
 }], "ExampleText",
- CellID->1989669239,ExpressionUUID->"0237ad51-fc04-46da-8799-b529d6caa5a5"],
+ CellID->1989669239,ExpressionUUID->"adaaffe7-a0b3-4070-9192-5be3b0d60c3c"],
 
 Cell[CellGroupData[{
 
@@ -614,7 +614,7 @@ Cell[BoxData[
   RowBox[{"\"\<arbel\>\"", " ", "->", " ", "\"\<not-a-real-jwt\>\""}], 
   "]"}]], "Input",
  CellLabel->"In[2]:= ",
- CellID->1231767977,ExpressionUUID->"c6d55986-3e37-4307-94c1-0253eccec239"],
+ CellID->1231767977,ExpressionUUID->"df528761-d71a-45bf-8b4d-c00a5076cc80"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -624,7 +624,7 @@ Cell[BoxData[
 \[NoBreak]\\!\\(\\*TagBox[\\\"14\\\", Short[#1, 5] & ]\\)\[NoBreak] chars \
 total).\"", 2, 0, 0, 0, Automatic},
   "MessageTemplate"]], "Message", "MSG",
- CellID->1022834448,ExpressionUUID->"c10107ab-25e7-4bd3-8d1e-78a3d6ee28ba"],
+ CellID->1022834448,ExpressionUUID->"2cb6dd44-abbf-4d78-bceb-73841017787e"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -725,7 +725,7 @@ total).\"", "SummaryItem"]}},
   SelectWithContents->True,
   Selectable->False]], "Output",
  CellLabel->"Out[2]= ",
- CellID->1328786306,ExpressionUUID->"ad3fe8f9-773a-439e-935e-4867b9b84954"]
+ CellID->1328786306,ExpressionUUID->"01cbf314-b5ea-4f6d-a9e0-c59d709c87d7"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -736,18 +736,18 @@ Cell[TextData[{
      TextData["Association"]], "paclet:ref/Association"},
    "RefLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "6e92a0a6-c6f0-420f-ac78-992b4aae308e"],
+  "3c7deb88-d77f-4326-b9c3-f7822cebe665"],
  " with the config path, an existence flag, and a list of per-backend status \
 rows:"
 }], "ExampleText",
- CellID->1465355656,ExpressionUUID->"0be5315f-95ce-4822-88ff-da57c34e571f"],
+ CellID->1465355656,ExpressionUUID->"8cf26798-2964-471a-adcd-8555d6fb3b57"],
 
 Cell[CellGroupData[{
 
 Cell[BoxData[
  RowBox[{"QUACloudToken", "[", "]"}]], "Input",
  CellLabel->"In[3]:= ",
- CellID->1584493268,ExpressionUUID->"b4fc2b2c-6d3c-4bac-8e22-4323f405ddcb"],
+ CellID->1584493268,ExpressionUUID->"731e1882-8d38-406f-a18d-6329a9b6fc3e"],
 
 Cell[BoxData[
  RowBox[{"\[LeftAssociation]", 
@@ -765,7 +765,7 @@ Cell[BoxData[
         RowBox[{"\<\"User\"\>", "\[Rule]", "\<\"u-doc-001\"\>"}], ",", 
         RowBox[{"\<\"Expires\"\>", "\[Rule]", 
          TemplateBox[{
-           RowBox[{"\"Wed 16 Dec 2026 10:38:50\"", 
+           RowBox[{"\"Sun 3 Jan 2027 12:04:31\"", 
              StyleBox[
               RowBox[{"\"GMT\"", "\[InvisibleSpace]", 
                 StyleBox[
@@ -776,14 +776,14 @@ Cell[BoxData[
                RowBox[{"{", 
                  
                  RowBox[{
-                  "2026", ",", "12", ",", "16", ",", "10", ",", "38", ",", 
-                   "50.`"}], "}"}], ",", "\"Instant\"", ",", "\"Gregorian\"", 
+                  "2027", ",", "1", ",", "3", ",", "12", ",", "4", ",", 
+                   "31.`"}], "}"}], ",", "\"Instant\"", ",", "\"Gregorian\"", 
                ",", 
                RowBox[{"-", "8.`"}]}], "]"}]},
           "DateObject",
           Editable->False]}], ",", 
         RowBox[{"\<\"ExpiresIn\"\>", "\[Rule]", 
-         TemplateBox[{"12.99991036153935`", "\"days\"", "days", "\"Days\""},
+         TemplateBox[{"12.999919587824074`", "\"days\"", "days", "\"Days\""},
           "Quantity"]}], ",", 
         RowBox[{"\<\"Status\"\>", "\[Rule]", "\<\"OK\"\>"}], ",", 
         RowBox[{"\<\"Path\"\>", 
@@ -796,7 +796,7 @@ Cell[BoxData[
         RowBox[{"\<\"User\"\>", "\[Rule]", "\<\"u-doc-001\"\>"}], ",", 
         RowBox[{"\<\"Expires\"\>", "\[Rule]", 
          TemplateBox[{
-           RowBox[{"\"Sat 5 Dec 2026 10:38:50\"", 
+           RowBox[{"\"Wed 23 Dec 2026 12:04:31\"", 
              StyleBox[
               RowBox[{"\"GMT\"", "\[InvisibleSpace]", 
                 StyleBox[
@@ -807,14 +807,14 @@ Cell[BoxData[
                RowBox[{"{", 
                  
                  RowBox[{
-                  "2026", ",", "12", ",", "5", ",", "10", ",", "38", ",", 
-                   "50.`"}], "}"}], ",", "\"Instant\"", ",", "\"Gregorian\"", 
+                  "2026", ",", "12", ",", "23", ",", "12", ",", "4", ",", 
+                   "31.`"}], "}"}], ",", "\"Instant\"", ",", "\"Gregorian\"", 
                ",", 
                RowBox[{"-", "8.`"}]}], "]"}]},
           "DateObject",
           Editable->False]}], ",", 
         RowBox[{"\<\"ExpiresIn\"\>", "\[Rule]", 
-         TemplateBox[{"1.999909249895833`", "\"days\"", "days", "\"Days\""},
+         TemplateBox[{"1.9999182044328703`", "\"days\"", "days", "\"Days\""},
           "Quantity"]}], ",", 
         RowBox[{"\<\"Status\"\>", "\[Rule]", "\<\"ExpiringSoon\"\>"}], ",", 
         RowBox[{"\<\"Path\"\>", 
@@ -822,7 +822,7 @@ Cell[BoxData[
        "\[RightAssociation]"}]}], "}"}]}]}], 
   "\[RightAssociation]"}]], "Output",
  CellLabel->"Out[3]= ",
- CellID->346861392,ExpressionUUID->"24fcd3cd-e58d-40e8-b376-4c57d2d731a0"]
+ CellID->346861392,ExpressionUUID->"ae372d80-d50d-401e-9201-51e8638c2002"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -833,17 +833,17 @@ Cell[TextData[{
      TextData["Association"]], "paclet:ref/Association"},
    "RefLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "703b9323-5c50-410d-bfbc-8e0527cbe974"],
+  "9d1ca16b-a538-4885-9202-d615ffa999a9"],
  " describing the cached token:"
 }], "ExampleText",
- CellID->895933390,ExpressionUUID->"d0a3ca16-6f5c-46f2-9df5-8136c0cca56d"],
+ CellID->895933390,ExpressionUUID->"d060b257-30b2-4a8b-b41f-26550756ae40"],
 
 Cell[CellGroupData[{
 
 Cell[BoxData[
  RowBox[{"QUACloudToken", "[", "\"\<arbel\>\"", "]"}]], "Input",
  CellLabel->"In[4]:= ",
- CellID->1993119548,ExpressionUUID->"2c2b0098-a80f-42db-ba6f-efb231826fb0"],
+ CellID->1993119548,ExpressionUUID->"0cedf170-a52b-4f1d-b44e-7cb64275beb9"],
 
 Cell[BoxData[
  RowBox[{"\[LeftAssociation]", 
@@ -853,7 +853,7 @@ Cell[BoxData[
    RowBox[{"\<\"User\"\>", "\[Rule]", "\<\"u-doc-001\"\>"}], ",", 
    RowBox[{"\<\"Expires\"\>", "\[Rule]", 
     TemplateBox[{
-      RowBox[{"\"Wed 16 Dec 2026 10:38:50\"", 
+      RowBox[{"\"Sun 3 Jan 2027 12:04:31\"", 
         StyleBox[
          RowBox[{"\"GMT\"", "\[InvisibleSpace]", 
            StyleBox[
@@ -863,21 +863,21 @@ Cell[BoxData[
         RowBox[{
           RowBox[{"{", 
             
-            RowBox[{"2026", ",", "12", ",", "16", ",", "10", ",", "38", ",", 
-              "50.`"}], "}"}], ",", "\"Instant\"", ",", "\"Gregorian\"", ",", 
+            RowBox[{"2027", ",", "1", ",", "3", ",", "12", ",", "4", ",", 
+              "31.`"}], "}"}], ",", "\"Instant\"", ",", "\"Gregorian\"", ",", 
           
           RowBox[{"-", "8.`"}]}], "]"}]},
      "DateObject",
      Editable->False]}], ",", 
    RowBox[{"\<\"ExpiresIn\"\>", "\[Rule]", 
-    TemplateBox[{"12.999905583541667`", "\"days\"", "days", "\"Days\""},
+    TemplateBox[{"12.999915867928241`", "\"days\"", "days", "\"Days\""},
      "Quantity"]}], ",", 
    RowBox[{"\<\"Status\"\>", "\[Rule]", "\<\"OK\"\>"}], ",", 
    RowBox[{"\<\"Path\"\>", 
     "\[Rule]", "\<\"~/.config/iqcc_cloud/config.toml\"\>"}]}], 
   "\[RightAssociation]"}]], "Output",
  CellLabel->"Out[4]= ",
- CellID->1703823733,ExpressionUUID->"3ec105ad-f337-4cdc-9f8d-831046bd41fc"]
+ CellID->1703823733,ExpressionUUID->"91117c66-01d3-4746-a6e2-ebcf1c886692"]
 }, Open  ]]
 }, Open  ]],
 
@@ -910,25 +910,25 @@ Cell[BoxData[
 Cell[CellGroupData[{
 
 Cell["The status-row schema", "ExampleSubsection",
- CellID->236636333,ExpressionUUID->"2309f308-fc76-4955-94ed-a26294bc10a6"],
+ CellID->236636333,ExpressionUUID->"e07d7d78-ba1c-43c1-b6da-bf8830958e9c"],
 
 Cell[TextData[{
  "Every status row, whether produced by the single-backend call, by the \
 all-backends ",
  Cell[BoxData["\"\<Backends\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "ff0b4859-7470-4708-b28b-b100c5097625"],
+  "f1e04719-1726-4860-86be-271bbbd54857"],
  " list, or as the return value of a successful install, uses the same \
 seven-key schema. Read one backend's row:"
 }], "ExampleText",
- CellID->316971077,ExpressionUUID->"4ee4f6ca-edac-404d-85a3-09145eed3f50"],
+ CellID->316971077,ExpressionUUID->"0d04b231-8407-4d8b-9418-acc3fcf86d33"],
 
 Cell[CellGroupData[{
 
 Cell[BoxData[
  RowBox[{"QUACloudToken", "[", "\"\<arbel\>\"", "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->1940059632,ExpressionUUID->"71f36d03-91b9-467d-bbca-e57eb961eed0"],
+ CellID->1940059632,ExpressionUUID->"32ff0bfb-ce2c-4f3f-ba13-eafadad1799f"],
 
 Cell[BoxData[
  RowBox[{"\[LeftAssociation]", 
@@ -938,7 +938,7 @@ Cell[BoxData[
    RowBox[{"\<\"User\"\>", "\[Rule]", "\<\"u-doc-001\"\>"}], ",", 
    RowBox[{"\<\"Expires\"\>", "\[Rule]", 
     TemplateBox[{
-      RowBox[{"\"Wed 16 Dec 2026 10:38:50\"", 
+      RowBox[{"\"Sun 3 Jan 2027 12:04:31\"", 
         StyleBox[
          RowBox[{"\"GMT\"", "\[InvisibleSpace]", 
            StyleBox[
@@ -948,27 +948,27 @@ Cell[BoxData[
         RowBox[{
           RowBox[{"{", 
             
-            RowBox[{"2026", ",", "12", ",", "16", ",", "10", ",", "38", ",", 
-              "50.`"}], "}"}], ",", "\"Instant\"", ",", "\"Gregorian\"", ",", 
+            RowBox[{"2027", ",", "1", ",", "3", ",", "12", ",", "4", ",", 
+              "31.`"}], "}"}], ",", "\"Instant\"", ",", "\"Gregorian\"", ",", 
           
           RowBox[{"-", "8.`"}]}], "]"}]},
      "DateObject",
      Editable->False]}], ",", 
    RowBox[{"\<\"ExpiresIn\"\>", "\[Rule]", 
-    TemplateBox[{"12.999899588020833`", "\"days\"", "days", "\"Days\""},
+    TemplateBox[{"12.999912591550924`", "\"days\"", "days", "\"Days\""},
      "Quantity"]}], ",", 
    RowBox[{"\<\"Status\"\>", "\[Rule]", "\<\"OK\"\>"}], ",", 
    RowBox[{"\<\"Path\"\>", 
     "\[Rule]", "\<\"~/.config/iqcc_cloud/config.toml\"\>"}]}], 
   "\[RightAssociation]"}]], "Output",
  CellLabel->"Out[1]= ",
- CellID->607069022,ExpressionUUID->"07a1468e-768d-43ca-a7a5-35319446e28f"]
+ CellID->607069022,ExpressionUUID->"52868dc1-6aa2-4cf1-9741-b5f0caf25e84"]
 }, Open  ]],
 
 Cell["\<\
 The keys are stable and safe to depend on across all three producers:\
 \>", "ExampleText",
- CellID->1497001041,ExpressionUUID->"29aa4356-ead0-4f81-bca7-a32a19adac13"],
+ CellID->1497001041,ExpressionUUID->"d761003a-bba1-4e55-a147-05b388e0121c"],
 
 Cell[CellGroupData[{
 
@@ -976,7 +976,7 @@ Cell[BoxData[
  RowBox[{"Keys", " ", "@", " ", 
   RowBox[{"QUACloudToken", "[", "\"\<arbel\>\"", "]"}]}]], "Input",
  CellLabel->"In[2]:= ",
- CellID->1753490840,ExpressionUUID->"bb636287-0a66-497f-abd5-4f0c37798af4"],
+ CellID->1753490840,ExpressionUUID->"8a1f9b24-bdfb-4e24-a49a-d0abceadcd82"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -984,7 +984,7 @@ Cell[BoxData[
     ",", "\<\"Expires\"\>", ",", "\<\"ExpiresIn\"\>", ",", "\<\"Status\"\>", 
    ",", "\<\"Path\"\>"}], "}"}]], "Output",
  CellLabel->"Out[2]= ",
- CellID->2102568199,ExpressionUUID->"3daff408-69a5-4611-aec2-f341ffcd2d66"]
+ CellID->2102568199,ExpressionUUID->"cd43fd26-a67b-46be-992b-7b4eddbaab9a"]
 }, Open  ]]
 }, Open  ]],
 
@@ -993,37 +993,37 @@ Cell[CellGroupData[{
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "fb07256e-0f6f-4290-981d-44e4fb2ad4ad"],
+   "8406c86c-a92b-4a62-803a-460355eae5eb"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->778033887,ExpressionUUID->"2fe32ec4-b747-4be8-a953-038cb8639280"],
+ CellID->778033887,ExpressionUUID->"4dc5f80c-c99c-4fe1-a85f-52831b10f188"],
 
 Cell[TextData[{
  "A backend with no ",
  Cell[BoxData[
   StyleBox[
    RowBox[{"backend", " ", "=", " ", "\"\<jwt\>\""}], "InlineCode"]], 
-  "InlineCode",ExpressionUUID->"3521db09-7eca-4d50-b02c-a21eb8cdf54e"],
+  "InlineCode",ExpressionUUID->"f90c08e0-9ebf-455c-9c9d-c719cd2e91a4"],
  " line under the ",
  Cell[BoxData[
   StyleBox[
    RowBox[{"[", "tokens", "]"}], "InlineCode"]], "InlineCode",ExpressionUUID->
-  "33b5046d-e943-43ed-b7ff-8565410d1f39"],
+  "4d35cfd4-88ac-429b-8444-714599cd2c21"],
  " table returns a row with ",
  Cell[BoxData[
   RowBox[{"\"\<TokenPresent\>\"", " ", "->", " ", "False"}]], "InlineFormula",
   
   FontSize->0.9 Inherited,ExpressionUUID->
-  "6b1ecf3f-624d-49dc-bbac-ae82d6c901d6"],
+  "a5e6054d-fe87-4005-a23a-aac913d3f921"],
  " and ",
  Cell[BoxData[
   RowBox[{"\"\<Status\>\"", " ", "->", " ", "\"\<NoToken\>\""}]], 
   "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "c4879d3d-eae2-40b3-b8d0-64e9022eab82"],
+  "50f889c6-3a93-45f2-8078-09dcf74c1087"],
  " rather than a failure, so a missing backend is a normal, inspectable \
 result. Read a backend that is not in the file:"
 }], "ExampleText",
- CellID->584888712,ExpressionUUID->"802bb694-082f-4414-bca0-3321c9e0d895"],
+ CellID->584888712,ExpressionUUID->"16606f55-b3d0-43ef-80d1-b4426146dd30"],
 
 Cell[CellGroupData[{
 
@@ -1031,7 +1031,7 @@ Cell[BoxData[
  RowBox[{"QUACloudToken", "[", "\"\<nonexistent-backend\>\"", "]"}]], "Input",\
 
  CellLabel->"In[1]:= ",
- CellID->122181400,ExpressionUUID->"6d2d3086-e0d4-40fe-afed-18a3ef9c83b3"],
+ CellID->122181400,ExpressionUUID->"fa94763d-ea59-48e6-a626-bbf74515785a"],
 
 Cell[BoxData[
  RowBox[{"\[LeftAssociation]", 
@@ -1048,21 +1048,21 @@ Cell[BoxData[
     "\[Rule]", "\<\"~/.config/iqcc_cloud/config.toml\"\>"}]}], 
   "\[RightAssociation]"}]], "Output",
  CellLabel->"Out[1]= ",
- CellID->697178203,ExpressionUUID->"0e710c65-aa9c-4b88-ab60-fc5f943a9c2d"]
+ CellID->697178203,ExpressionUUID->"51cfbf87-8d08-4015-9be5-4ffd1ad1e197"]
 }, Open  ]],
 
 Cell[TextData[{
  "Its ",
  Cell[BoxData["\"\<Status\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "d8cbba17-edc0-4344-9af6-d8b43bdcc96e"],
+  "800eaf5a-d66d-4936-9041-57fcd4c987ad"],
  " is the sentinel ",
  Cell[BoxData["\"\<NoToken\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "9f90578f-089b-4aa6-a439-2c0778c88424"],
+  "6835b440-2a7f-4969-b24d-1a29167864e3"],
  ":"
 }], "ExampleText",
- CellID->1443067794,ExpressionUUID->"a05a370c-caf1-4a03-af6e-ed4763bdd4d4"],
+ CellID->1443067794,ExpressionUUID->"224dbe50-7fc6-4849-b2e7-f851299560c0"],
 
 Cell[CellGroupData[{
 
@@ -1071,28 +1071,28 @@ Cell[BoxData[
   RowBox[{"QUACloudToken", "[", "\"\<nonexistent-backend\>\"", "]"}], 
   "[", "\"\<Status\>\"", "]"}]], "Input",
  CellLabel->"In[2]:= ",
- CellID->539735147,ExpressionUUID->"f4b40d8e-2093-41fe-baa7-1753f4109005"],
+ CellID->539735147,ExpressionUUID->"46e8da83-b475-4db1-a45c-5ef0e1723662"],
 
 Cell[BoxData["\<\"NoToken\"\>"], "Output",
  CellLabel->"Out[2]= ",
- CellID->63379209,ExpressionUUID->"04d381b9-fca7-46ce-bb7a-dff69410301b"]
+ CellID->63379209,ExpressionUUID->"6a1dd5d4-f658-46b4-9632-e24417113762"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["The \"Path\" argument", "ExampleSubsection",
- CellID->2137773191,ExpressionUUID->"8016e4fb-4e49-4d17-b0a0-8c1d84fd37de"],
+ CellID->2137773191,ExpressionUUID->"4092bacc-555f-47fe-b05c-80cdbfca1c34"],
 
 Cell[TextData[{
  "Calling with the literal string ",
  Cell[BoxData["\"\<Path\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "c11581e6-ae87-4fb8-80e4-630197b85511"],
+  "cf33ac00-3632-470f-adaf-66df44b488c3"],
  " is a special form distinct from looking up a backend named ",
  Cell[BoxData["Path"], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "1b2b5f9c-2841-4b20-8ba1-4fb925acff66"],
+  "22323cdd-eb69-4912-8fff-894c020234f7"],
  ". It reads nothing from disk, it just hands back the location, the string \
 you would pass to ",
  Cell[BoxData[
@@ -1101,21 +1101,21 @@ you would pass to ",
      TextData["SystemOpen"]], "paclet:ref/SystemOpen"},
    "RefLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "b1c61efa-7e17-4584-86ac-c332867f320d"],
+  "9435000e-086f-447b-a1c8-2b9889e8fed2"],
  " to open the file in the front end:"
 }], "ExampleText",
- CellID->309654430,ExpressionUUID->"172da7a2-83de-44bb-8c7c-3119731e844a"],
+ CellID->309654430,ExpressionUUID->"3f9ab656-4c15-4282-8b43-ecb7f84a57a6"],
 
 Cell[CellGroupData[{
 
 Cell[BoxData[
  RowBox[{"QUACloudToken", "[", "\"\<Path\>\"", "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->705999891,ExpressionUUID->"c011add7-2a57-43f1-92bb-03b26eba8b72"],
+ CellID->705999891,ExpressionUUID->"6dab4b0f-6689-4e66-8370-7f2bca2ef5bd"],
 
 Cell[BoxData["\<\"~/.config/iqcc_cloud/config.toml\"\>"], "Output",
  CellLabel->"Out[1]= ",
- CellID->1529790625,ExpressionUUID->"2d5a0c06-d77e-4601-83ab-e7eac4415dbe"]
+ CellID->1529790625,ExpressionUUID->"2843e197-fe3c-4759-8476-7ffa1323418a"]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
@@ -1154,11 +1154,11 @@ Cell[TextData[{
  "The ",
  Cell[BoxData["\"\<Status\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "5369b540-91d3-4b53-95e1-10a68b032d5d"],
+  "3324cbc9-7f02-4c3a-972a-8ae60c3a5d16"],
  " field of a status row classifies the cached token's state, driving whether \
 a refresh is needed before a cloud connect. Read it for one backend:"
 }], "ExampleText",
- CellID->438421512,ExpressionUUID->"7c3e6295-1334-4e1f-a819-19229d030632"],
+ CellID->438421512,ExpressionUUID->"648a5695-5f28-4a2a-9ef4-3dc8b23474b1"],
 
 Cell[CellGroupData[{
 
@@ -1167,11 +1167,11 @@ Cell[BoxData[
   RowBox[{"QUACloudToken", "[", "\"\<arbel\>\"", "]"}], "[", "\"\<Status\>\"",
    "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->1222207036,ExpressionUUID->"0ea2afc9-403b-43c3-8008-a47335e38fd0"],
+ CellID->1222207036,ExpressionUUID->"8dc231f9-00fe-4b56-8e0e-1e02c59d27e4"],
 
 Cell[BoxData["\<\"OK\"\>"], "Output",
  CellLabel->"Out[1]= ",
- CellID->1502557250,ExpressionUUID->"f95c395c-bf43-4bc4-9c18-62d17e3bec82"]
+ CellID->1502557250,ExpressionUUID->"c4b067d4-c4f8-4235-bf40-38b7a6fbe20f"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -1179,14 +1179,14 @@ Cell[CellGroupData[{
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "9cd6a96c-5a92-41c5-ae3a-79d6d5143ecf"],
+   "76e0afc8-6817-48d4-b292-5314a5b17f08"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->8122978,ExpressionUUID->"d0e59fa6-474e-4458-9d7b-3007a84ad651"],
+ CellID->8122978,ExpressionUUID->"510e403a-5f57-4873-aaa3-e9cd2ebeab03"],
 
 Cell[TextData[{
  Cell[BoxData["\"\<ExpiresIn\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "4c613ece-b07a-4a02-acf7-37bb360ac7c7"],
+  "56740dd0-f183-40dc-a8d6-f3486a73bebf"],
  " is the time remaining until expiry as a ",
  Cell[BoxData[
   TemplateBox[{
@@ -1194,15 +1194,15 @@ Cell[TextData[{
      TextData["Quantity"]], "paclet:ref/Quantity"},
    "RefLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "ae25215c-f359-4127-8da8-36d4c3f034ac"],
+  "9d165cab-a4d2-42f2-bca6-bd5b40e6c681"],
  " in days, or ",
  Cell[BoxData[
   RowBox[{"Missing", "[", "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "4b4721ef-ec68-41d5-9b32-756e37bc8b43"],
+  "b6d12c12-c85a-4d67-b50a-bba486c983be"],
  " when there is no decodable expiry claim:"
 }], "ExampleText",
- CellID->395161749,ExpressionUUID->"545b92a7-33e2-4b73-a145-e67b3ef82d95"],
+ CellID->395161749,ExpressionUUID->"2cf29a50-9c68-4ab9-8a3a-9a491f91564e"],
 
 Cell[CellGroupData[{
 
@@ -1211,13 +1211,13 @@ Cell[BoxData[
   RowBox[{"QUACloudToken", "[", "\"\<arbel\>\"", "]"}], 
   "[", "\"\<ExpiresIn\>\"", "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->748746049,ExpressionUUID->"748927b9-f538-4817-8c76-207d2fbdfd15"],
+ CellID->748746049,ExpressionUUID->"5a553be3-4a60-4240-a69e-978eedb4fc00"],
 
 Cell[BoxData[
- TemplateBox[{"12.999877311909723`", "\"days\"", "days", "\"Days\""},
+ TemplateBox[{"12.999900273576387`", "\"days\"", "days", "\"Days\""},
   "Quantity"]], "Output",
  CellLabel->"Out[1]= ",
- CellID->1720093408,ExpressionUUID->"54c0ab74-ab22-4909-9ce4-9b2db48cde93"]
+ CellID->1720093408,ExpressionUUID->"c118ba2b-9612-4a44-aea2-b8adcaf328f3"]
 }, Open  ]]
 }, Open  ]],
 
@@ -1226,19 +1226,19 @@ Cell[CellGroupData[{
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "e926c0f6-ba31-455a-891f-0fdab6d1509d"],
+   "f6fd5874-f7b4-4d4c-b883-49b4b7b6e74f"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->205194464,ExpressionUUID->"78847cbe-ca3e-45ab-a6f0-3bbad02980d9"],
+ CellID->205194464,ExpressionUUID->"1cdf5a96-b69e-4bc2-96e9-abe7cb2e371e"],
 
 Cell[TextData[{
  "The all-backends call's ",
  Cell[BoxData["\"\<Backends\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "7dbfd74d-a0cc-4768-aabb-39b59d8fc8d8"],
+  "91d1d0f7-389b-425e-9100-fe10f1b38089"],
  " list holds one status row per cached token, the same rows the \
 single-backend call returns:"
 }], "ExampleText",
- CellID->663949297,ExpressionUUID->"8c77d6c9-b9c6-4883-bfaa-eddab8738070"],
+ CellID->663949297,ExpressionUUID->"7457be86-a38b-444b-8a5f-480e6dd6c783"],
 
 Cell[CellGroupData[{
 
@@ -1250,13 +1250,13 @@ Cell[BoxData[
    RowBox[{"QUACloudToken", "[", "]"}], "[", "\"\<Backends\>\"", 
    "]"}]}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->2048690527,ExpressionUUID->"64240a39-5887-40b2-b7a3-0fa8d966ac37"],
+ CellID->2048690527,ExpressionUUID->"d89ec441-b43b-4324-82a6-701d375665e6"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{"\<\"OK\"\>", ",", "\<\"ExpiringSoon\"\>"}], "}"}]], "Output",
  CellLabel->"Out[1]= ",
- CellID->857532458,ExpressionUUID->"380701e1-6c3c-4c7b-bc05-483d9ffb4e0b"]
+ CellID->857532458,ExpressionUUID->"a02504a7-6987-4bdf-9c30-9fc12f5fd841"]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
@@ -1273,34 +1273,34 @@ Cell[BoxData[
 Cell[CellGroupData[{
 
 Cell["Malformed JWT shape", "ExampleSubsection",
- CellID->437014080,ExpressionUUID->"5418dfaf-9884-46b7-a172-e42dc136bba4"],
+ CellID->437014080,ExpressionUUID->"ce1fd0ca-52bb-4383-a0f3-2015e46efb54"],
 
 Cell[TextData[{
  Cell[BoxData[
   RowBox[{"QUACloudToken", "::", "badJWT"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "81f58414-f069-41af-8c9f-d1f3c2b70638"],
+  "c00c9218-671f-4642-a3e9-3e9ce1aeee8d"],
  " fires and a ",
  Cell[BoxData[
   RowBox[{"Failure", "[", 
    RowBox[{"\"\<BadJWT\>\"", ",", " ", "\[Ellipsis]"}], "]"}]], 
   "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "27633a20-5564-4c81-8866-3e1d06bdd44e"],
+  "c4939773-979a-4541-a4b4-bc9b197e7630"],
  " is returned, leaving the config file untouched, when the JWT is not three \
 non-empty base64-url parts separated by dots; the failure's ",
  Cell[BoxData["\"\<MessageParameters\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "cb490321-1a8f-46f9-b36c-74e7b7065cf5"],
+  "dd04bc58-213d-4fb7-b2a2-6d59d9539fee"],
  " is ",
  Cell[BoxData[
   RowBox[{"{", 
    RowBox[{"partCount", ",", " ", "totalChars"}], "}"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "69a0c18f-1f3c-4aa2-9630-83b1a286ba17"],
+  "b5386311-aa46-4ab0-8854-9c1cd4c37f17"],
  ". A three-character string is one part:"
 }], "ExampleText",
- CellID->2031475249,ExpressionUUID->"7e34e237-569e-4f50-8743-98eb7e111e69"],
+ CellID->2031475249,ExpressionUUID->"7533541b-a164-4716-a634-005dda052a9d"],
 
 Cell[CellGroupData[{
 
@@ -1308,7 +1308,7 @@ Cell[BoxData[
  RowBox[{"QUACloudToken", "[", 
   RowBox[{"\"\<arbel\>\"", " ", "->", " ", "\"\<abc\>\""}], "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->1167102551,ExpressionUUID->"650b03b2-bbbe-4e31-b0a5-9638c5820293"],
+ CellID->1167102551,ExpressionUUID->"3442f880-fe85-4882-a2bc-8530a6524d82"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -1318,7 +1318,7 @@ Cell[BoxData[
 \[NoBreak]\\!\\(\\*TagBox[\\\"3\\\", Short[#1, 5] & ]\\)\[NoBreak] chars \
 total).\"", 2, 0, 0, 0, Automatic},
   "MessageTemplate"]], "Message", "MSG",
- CellID->1541871002,ExpressionUUID->"01fb3648-d741-4f8b-8b24-6857556b4220"],
+ CellID->1541871002,ExpressionUUID->"1c0fecb7-5b85-46ce-8ebc-faa54f1c4197"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1419,37 +1419,37 @@ total).\"", "SummaryItem"]}},
   SelectWithContents->True,
   Selectable->False]], "Output",
  CellLabel->"Out[1]= ",
- CellID->910538401,ExpressionUUID->"2bc04fc2-9bb8-471e-ba94-2ca964ba2d22"]
+ CellID->910538401,ExpressionUUID->"684b8d8a-9d03-41cf-9414-7ac450f95f59"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Config-file write error", "ExampleSubsection",
- CellID->1215203386,ExpressionUUID->"8058f974-42c5-4b8d-a379-4fa9ab5061e8"],
+ CellID->1215203386,ExpressionUUID->"fb6102d8-f4aa-42ec-8780-d5db853f5015"],
 
 Cell[TextData[{
  Cell[BoxData[
   RowBox[{"QUACloudToken", "::", "writeFailed"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "4b5acf94-86d5-43f4-887e-54c51a8fdde8"],
+  "c97891c5-1f5e-4c0d-8ed6-1c1c0a07427c"],
  " fires and a ",
  Cell[BoxData[
   RowBox[{"Failure", "[", 
    RowBox[{"\"\<WriteFailed\>\"", ",", " ", "\[Ellipsis]"}], "]"}]], 
   "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "fe2d365c-fef1-4db1-bf11-8dacba73baca"],
+  "398739e1-51fa-4cff-ab57-c57d19c1817c"],
  " is returned, with the unwritable path in ",
  Cell[BoxData["\"\<MessageParameters\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "69cb25af-031d-4c1f-9895-dddc95ca602e"],
+  "6ad99928-e62c-470b-805f-0b6cae4f57b5"],
  " and any existing file left untouched, when the JWT passes the shape check \
 but the write to the config file fails (permission denied, full disk, or an \
 uncreatable parent directory). Point the cache at an unwritable path and \
 install a structurally valid JWT:"
 }], "ExampleText",
- CellID->682158918,ExpressionUUID->"f41b8a21-344c-4121-95a8-ae9a33e64c25"],
+ CellID->682158918,ExpressionUUID->"49da5593-e631-4d86-8df6-24ed9d53544e"],
 
 Cell[CellGroupData[{
 
@@ -1465,7 +1465,7 @@ Cell[BoxData[
     RowBox[{"\"\<arbel\>\"", " ", "->", " ", "\"\<aaa.bbb.ccc\>\""}], "]"}]}],
    "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->1752355090,ExpressionUUID->"9b6ca404-716e-4ccc-9d1b-fbcf6910ffc4"],
+ CellID->1752355090,ExpressionUUID->"e8f74914-b10b-462f-9a2b-6a13225b8566"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -1475,7 +1475,7 @@ Cell[BoxData[
 \"\\\", Short[#1, 5] & ]\\)\[NoBreak]. Check directory permissions or edit \
 the file manually.\"", 2, 0, 0, 0, Automatic},
   "MessageTemplate"]], "Message", "MSG",
- CellID->1368932658,ExpressionUUID->"dca43eb5-67f4-4b16-b6ac-b03f8cb63644"],
+ CellID->1368932658,ExpressionUUID->"141af03e-433f-4a50-8c71-0da15db6daf3"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1577,31 +1577,31 @@ manually.\"", "SummaryItem"]}},
   SelectWithContents->True,
   Selectable->False]], "Output",
  CellLabel->"Out[1]= ",
- CellID->457836411,ExpressionUUID->"6c9ccb83-a59f-425d-8317-ed36f8a4a2b8"]
+ CellID->457836411,ExpressionUUID->"4612dcac-3094-46fc-9cf3-55fc3bf43bec"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Unrecognized call shape", "ExampleSubsection",
- CellID->308994375,ExpressionUUID->"877603e9-ce55-4f1e-ac95-5340f577d444"],
+ CellID->308994375,ExpressionUUID->"acba6699-b2ee-47a9-a612-30d1272b6cc7"],
 
 Cell[TextData[{
  Cell[BoxData[
   RowBox[{"QUACloudToken", "::", "badCall"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "b4fd62bf-c1ce-443b-af96-f3b1d943d9ec"],
+  "f863c6e4-dbeb-4538-a6ce-47195ca08813"],
  " fires and a ",
  Cell[BoxData[
   RowBox[{"Failure", "[", 
    RowBox[{"\"\<BadQUACloudTokenCall\>\"", ",", " ", "\[Ellipsis]"}], "]"}]], 
   "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "6e323e8b-6982-47fb-8888-9f3014915fbe"],
+  "487320fd-ce5d-4c8b-aefa-ae71ac787a25"],
  " is returned, whose ",
  Cell[BoxData["\"\<MessageParameters\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "7b04b8f9-7fda-4475-b2d2-3ec2a0be6a88"],
+  "ef553341-27f0-4c63-8aa0-62c848893b84"],
  " echoes the offending call back via ",
  Cell[BoxData[
   TemplateBox[{
@@ -1609,11 +1609,11 @@ Cell[TextData[{
      TextData["Defer"]], "paclet:ref/Defer"},
    "RefLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "895efde5-abb6-458d-8c1d-b12c501f4f9c"],
+  "10d1d73f-9dfd-4366-9d0d-7a48623df8ac"],
  " so the diagnostic shows the literal invocation, when the arguments fall \
 outside the four supported forms:"
 }], "ExampleText",
- CellID->1352252598,ExpressionUUID->"4d9ac38b-eb9d-4008-869d-32f40350d6d0"],
+ CellID->1352252598,ExpressionUUID->"d59bcf71-5128-4a18-b1fb-8b791acc955c"],
 
 Cell[CellGroupData[{
 
@@ -1621,7 +1621,7 @@ Cell[BoxData[
  RowBox[{"QUACloudToken", "[", 
   RowBox[{"1", ",", " ", "2", ",", " ", "3"}], "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->1398118594,ExpressionUUID->"3369b2d2-5abc-4f6f-8263-081ec8210401"],
+ CellID->1398118594,ExpressionUUID->"a3fab4b4-26da-4c7a-801b-064faa68d8e8"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -1633,7 +1633,7 @@ QUACloudToken[\\\"Path\\\"]; got \
 RowBox[{\\\"1\\\", \\\",\\\", \\\"2\\\", \\\",\\\", \\\"3\\\"}], \\\"]\\\"}], \
 Short[#1, 5] & ]\\)\[NoBreak].\"", 2, 0, 0, 0, Automatic},
   "MessageTemplate"]], "Message", "MSG",
- CellID->2108547323,ExpressionUUID->"8a6575bd-e123-461c-8571-d460c035c93e"],
+ CellID->2108547323,ExpressionUUID->"09fac0d2-8986-4731-9392-7c632848d291"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1740,59 +1740,59 @@ Function[Short[Slot[1], 3]]]\\).\"", "SummaryItem"]}},
   SelectWithContents->True,
   Selectable->False]], "Output",
  CellLabel->"Out[1]= ",
- CellID->654317749,ExpressionUUID->"852b771a-9f23-42c2-8d38-0f7c56fd3c46"]
+ CellID->654317749,ExpressionUUID->"0b6b5593-4c53-477f-959d-faf0f26ed1e2"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["External Python evaluation failed", "ExampleSubsection",
- CellID->182212558,ExpressionUUID->"d9e2620b-6bce-49ee-b00c-3f09e536d19f"],
+ CellID->182212558,ExpressionUUID->"ddfd653e-8fae-4b86-9b4c-62c948602ca1"],
 
 Cell[TextData[{
  Cell[BoxData[
   RowBox[{"QUACloudToken", "::", "pythonFailed"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "abc39a20-95e1-4f3b-aec1-44b4ffd83823"],
+  "3c70d095-c3e3-40f0-9aff-26a27e01cd68"],
  " fires when reading the cache shells out to Python and that call raises or \
 returns ",
  Cell[BoxData["$Failed"], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "9f92cb2c-4f4c-4b6c-a2d0-8463c046a8fc"],
+  "e3dcc1f5-8324-42ae-8a49-8dd160736b70"],
  "; it is a warning that names the offending cache path, after which the read \
 falls back to an empty token set, so ",
  Cell[BoxData[
   RowBox[{"QUACloudToken", "[", "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "21bde3eb-8236-4834-8718-0f6fa72beebe"],
+  "66a8d416-bc06-4121-8194-d37654d7a8eb"],
  " reports an empty ",
  Cell[BoxData["\"\<Backends\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "974fec23-9467-4aac-97f9-411282c4939e"],
+  "7b30d335-504e-4443-858f-bcd852e73ff0"],
  " list and ",
  Cell[BoxData[
   RowBox[{"QUACloudToken", "[", "backend", "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "49dbb768-c1f2-4955-851a-f05513ee98cc"],
+  "38b567f9-37c5-4c02-9a86-ef1308320712"],
  " returns a ",
  Cell[BoxData["\"\<NoToken\>\""], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "ef1442ce-7278-4f4d-8bf9-33016da14393"],
+  "1dae650f-81d6-4bb4-88b0-17cd8dc763ff"],
  " row. Bind Python with ",
  Cell[BoxData[
   RowBox[{"ConfigureExternalEvaluator", "[", "\"\<Python\>\"", "]"}]], 
   "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "07d4da65-7435-41f2-a934-b7a272e3c57b"],
+  "a8282217-fa7c-4339-b0be-c80c7fc2055f"],
  " and inspect the cache:"
 }], "ExampleText",
- CellID->1128696378,ExpressionUUID->"a0787600-659b-48f7-89c7-b9d947dacc24"],
+ CellID->1128696378,ExpressionUUID->"2e2d18f2-41fd-4b66-a826-3460984eebc2"],
 
 Cell[CellGroupData[{
 
 Cell[BoxData[
  RowBox[{"QUACloudToken", "[", "]"}]], "Input",
- CellID->1608269571,ExpressionUUID->"a1071f9d-f4db-4699-8aa8-a86e3e17f3ff"],
+ CellID->1608269571,ExpressionUUID->"133ffce8-764b-4510-a41f-ae65aa85d56b"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -1802,7 +1802,7 @@ Cell[BoxData[
 , Short[#1, 5] & ]\\)\[NoBreak]. Is Python configured? Try \
 ConfigureExternalEvaluator[\\\"Python\\\"].\"", 2, 0, 0, 0, Automatic},
   "MessageTemplate"]], "Message", "MSG",
- CellID->906972661,ExpressionUUID->"159c519e-ccff-4f25-a666-f3195e47d58e"],
+ CellID->906972661,ExpressionUUID->"f2187a5e-4134-4f01-a1a1-3a54c765254b"],
 
 Cell[BoxData[
  RowBox[{"\[LeftAssociation]", 
@@ -1813,7 +1813,7 @@ Cell[BoxData[
    RowBox[{"\<\"Backends\"\>", "\[Rule]", 
     RowBox[{"{", "}"}]}]}], "\[RightAssociation]"}]], "Output",
  CellLabel->"Out[1]= ",
- CellID->1243088783,ExpressionUUID->"2cc55e3a-be52-4850-9fd3-c0f4ba715d5e"]
+ CellID->1243088783,ExpressionUUID->"2c80711b-e984-4408-b00f-0fd11482230f"]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
@@ -1883,11 +1883,44 @@ Cell["WolframQuantumComputation`QUALink`", "Categorization",
 
 Cell["WolframQuantumComputation/QUALink/ref/QUACloudToken", "Categorization",
  CellLabel->"URI",
- CellID->1141877058,ExpressionUUID->"96e86dd1-0814-4e2a-88b6-199f34f35de4"]
+ CellID->1141877058,ExpressionUUID->"38e15641-5a75-4263-96cf-809ae487688d"]
 }, Closed]],
+
+Cell[CellGroupData[{
 
 Cell["Keywords", "KeywordsSection",
  CellID->477174294,ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6"],
+
+Cell["QUACloudToken", "Keywords",
+ CellID->270011406,ExpressionUUID->"c0a72a2d-d2a4-42a1-aa75-f67e9b264e0a"],
+
+Cell["QUALink", "Keywords",
+ CellID->1195878507,ExpressionUUID->"7349dda3-9c47-47bc-86fc-36b23246ccaa"],
+
+Cell["IQCC", "Keywords",
+ CellID->126088457,ExpressionUUID->"438efcb0-e8ab-4133-91e8-a480726df365"],
+
+Cell["cloud", "Keywords",
+ CellID->293963970,ExpressionUUID->"ccd6f391-1379-43db-918d-96b29aa0fd90"],
+
+Cell["JWT", "Keywords",
+ CellID->1401974738,ExpressionUUID->"a0ccacdb-d51e-43f7-86a1-8ff5f183312c"],
+
+Cell["Arbel", "Keywords",
+ CellID->401496314,ExpressionUUID->"7bc1c816-3fa4-41de-bee3-ffccd7b952a1"],
+
+Cell["OPX1000", "Keywords",
+ CellID->1119550536,ExpressionUUID->"78fe6111-8b5b-4e72-8a37-53d179875e33"],
+
+Cell["config.toml", "Keywords",
+ CellID->293961442,ExpressionUUID->"2bc8424d-478f-4be8-b01c-a426608bfc4b"],
+
+Cell["tokens", "Keywords",
+ CellID->835326177,ExpressionUUID->"03e2220f-8c4b-4651-866d-40b232a25b84"],
+
+Cell["authentication", "Keywords",
+ CellID->139475536,ExpressionUUID->"54c3487c-d0b6-4dbb-aa12-4bbf54e11bb2"]
+}, Closed]],
 
 Cell[CellGroupData[{
 
@@ -1936,14 +1969,14 @@ ExpressionUUID->"c207366e-060a-406b-a297-9e30e1628f43"
 (*CellTagsOutline
 CellTagsIndex->{
  "ExtendedExamples"->{
-  Cell[32889, 885, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
+  Cell[32884, 885, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
    CellTags->"ExtendedExamples",
    CellID->533848431]}
  }
 *)
 (*CellTagsIndex
 CellTagsIndex->{
- {"ExtendedExamples", 73786, 1937}
+ {"ExtendedExamples", 74869, 1970}
  }
 *)
 (*NotebookFileOutline
@@ -1951,45 +1984,45 @@ Notebook[{
 Cell[CellGroupData[{
 Cell[576, 22, 111, 1, 70, "ObjectName",ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec",
  CellID->1224892054],
-Cell[690, 25, 3377, 93, 70, "Usage",ExpressionUUID->"4e66458d-e24d-4ac6-9bca-fbec2053b36d",
+Cell[690, 25, 3377, 93, 70, "Usage",ExpressionUUID->"1040e45e-30a9-41d7-8487-e3923bf64a8e",
  CellID->38413307],
-Cell[4070, 120, 1690, 45, 70, "Notes",ExpressionUUID->"fc0c642f-3d3a-44a3-81d3-dc0d60930ea8",
+Cell[4070, 120, 1690, 45, 70, "Notes",ExpressionUUID->"a527491e-853f-4477-9ac4-5b800b820f9c",
  CellID->1798147401],
-Cell[5763, 167, 795, 20, 70, "Notes",ExpressionUUID->"d42ad521-7908-49fb-b911-5d17398e07ec",
+Cell[5763, 167, 795, 20, 70, "Notes",ExpressionUUID->"1f22a3ee-c5e7-452d-8500-bf4050b04373",
  CellID->844681989],
-Cell[6561, 189, 1324, 36, 70, "Notes",ExpressionUUID->"46a0cb44-7e71-460b-bfde-d4e17659e832",
+Cell[6561, 189, 1324, 36, 70, "Notes",ExpressionUUID->"28ac4876-db78-4291-a898-da80f084c8cf",
  CellID->2073722686],
-Cell[7888, 227, 1028, 25, 70, "Notes",ExpressionUUID->"0eb219d8-ebdd-4075-b750-19386e6a58d8",
+Cell[7888, 227, 1028, 25, 70, "Notes",ExpressionUUID->"25a99fb0-852b-4400-ad68-dd5b5e6230e9",
  CellID->1370450921],
-Cell[8919, 254, 2067, 49, 70, "Notes",ExpressionUUID->"e7c75e2f-3c88-4018-b15c-0169188ef9ab",
+Cell[8919, 254, 2067, 49, 70, "Notes",ExpressionUUID->"da8a5bfe-d9f1-4112-9fac-fcd3c86fab4f",
  CellID->1728409084],
-Cell[10989, 305, 826, 20, 70, "Notes",ExpressionUUID->"1b019c1e-39fa-40bd-b6a0-5c5379ab0b6e",
+Cell[10989, 305, 826, 20, 70, "Notes",ExpressionUUID->"812f9825-4441-4cc7-bcc2-d7a68d0a07a4",
  CellID->2129122227],
-Cell[11818, 327, 697, 16, 70, "Notes",ExpressionUUID->"d2cf7e79-22ed-4cd1-9b49-a454270a3e97",
+Cell[11818, 327, 697, 16, 70, "Notes",ExpressionUUID->"a653b23e-a125-4bb6-948e-d1ffd46d262a",
  CellID->1477033945],
-Cell[12518, 345, 722, 17, 70, "Notes",ExpressionUUID->"5a7cd31b-bf80-4511-8f4c-b57bd1e3e264",
+Cell[12518, 345, 722, 17, 70, "Notes",ExpressionUUID->"75d9992b-c1eb-4e60-9402-f2ffe43f7078",
  CellID->164913118],
-Cell[13243, 364, 744, 19, 70, "Notes",ExpressionUUID->"03ef1744-2bd6-493d-a251-333f2eb1450a",
+Cell[13243, 364, 744, 19, 70, "Notes",ExpressionUUID->"d8d1bda7-3f88-46eb-ba46-f634d46e5589",
  CellID->1937154924],
-Cell[13990, 385, 1287, 34, 70, "Notes",ExpressionUUID->"f5705473-8982-44dd-8fd0-0c5aee3d0edc",
+Cell[13990, 385, 1287, 34, 70, "Notes",ExpressionUUID->"ce6e2a33-ae8e-4482-b0f7-a89e6bc6ce49",
  CellID->945325434]
 }, Open  ]],
 Cell[CellGroupData[{
 Cell[15314, 424, 459, 13, 70, "SeeAlsoSection",ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e",
  CellID->1559318232],
-Cell[15776, 439, 1126, 31, 70, "SeeAlso",ExpressionUUID->"2da71f8e-7cf2-405c-9c9d-2a6dd93178a0",
+Cell[15776, 439, 1126, 31, 70, "SeeAlso",ExpressionUUID->"c73f040b-fefe-4a68-9d8c-34f1a83870a6",
  CellID->639866715]
 }, Open  ]],
 Cell[CellGroupData[{
 Cell[16939, 475, 435, 12, 70, "TechNotesSection",ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74",
  CellID->792424486],
-Cell[17377, 489, 252, 5, 70, "Tutorials",ExpressionUUID->"25465f30-d2df-4791-8e4d-2934df354319",
+Cell[17377, 489, 252, 5, 70, "Tutorials",ExpressionUUID->"09e059c2-249b-4a59-8ed5-cb580461b76c",
  CellID->125422419]
 }, Open  ]],
 Cell[CellGroupData[{
 Cell[17666, 499, 116, 1, 70, "MoreAboutSection",ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5",
  CellID->38303248],
-Cell[17785, 502, 314, 7, 70, "MoreAbout",ExpressionUUID->"50f1f97e-79f0-4fa8-a208-36621e8c58f5",
+Cell[17785, 502, 314, 7, 70, "MoreAbout",ExpressionUUID->"b66c8403-de5c-4c28-82b5-0296d89910d7",
  CellID->993269025]
 }, Open  ]],
 Cell[18114, 512, 471, 13, 70, "RelatedLinksSection",ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea",
@@ -2003,237 +2036,259 @@ Cell[19144, 545, 194, 3, 70, "ExampleInitialization",ExpressionUUID->"7dcb178c-5
 Cell[CellGroupData[{
 Cell[19375, 553, 442, 12, 70, "PrimaryExamplesSection",ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42",
  CellID->880084151],
-Cell[19820, 567, 411, 8, 70, "ExampleText",ExpressionUUID->"fb61c83c-5f6d-450f-a4b4-fe3c3bd43411",
+Cell[19820, 567, 411, 8, 70, "ExampleText",ExpressionUUID->"64859381-ffdb-4bf5-aa27-4db8576cf884",
  CellID->1440440268],
 Cell[CellGroupData[{
-Cell[20256, 579, 177, 3, 70, "Input",ExpressionUUID->"fbab65e4-ae8c-4b6d-8a47-1db2382cb10a",
+Cell[20256, 579, 177, 3, 70, "Input",ExpressionUUID->"a2189904-6b63-4ea5-8a5e-375f5159648e",
  CellID->1885745508],
-Cell[20436, 584, 162, 2, 70, "Output",ExpressionUUID->"19887c3e-0a61-4f04-bb76-5d5c8e7c72d3",
+Cell[20436, 584, 162, 2, 70, "Output",ExpressionUUID->"c409fe54-0361-46f6-86d7-9d5e4bea0b23",
  CellID->906972661]
 }, Open  ]],
-Cell[20613, 589, 746, 18, 70, "ExampleText",ExpressionUUID->"0237ad51-fc04-46da-8799-b529d6caa5a5",
+Cell[20613, 589, 746, 18, 70, "ExampleText",ExpressionUUID->"adaaffe7-a0b3-4070-9192-5be3b0d60c3c",
  CellID->1989669239],
 Cell[CellGroupData[{
-Cell[21384, 611, 236, 5, 70, "Input",ExpressionUUID->"c6d55986-3e37-4307-94c1-0253eccec239",
+Cell[21384, 611, 236, 5, 70, "Input",ExpressionUUID->"df528761-d71a-45bf-8b4d-c00a5076cc80",
  CellID->1231767977],
-Cell[21623, 618, 439, 8, 70, "Message",ExpressionUUID->"c10107ab-25e7-4bd3-8d1e-78a3d6ee28ba",
+Cell[21623, 618, 439, 8, 70, "Message",ExpressionUUID->"2cb6dd44-abbf-4d78-bceb-73841017787e",
  CellID->1022834448],
-Cell[22065, 628, 4903, 99, 70, "Output",ExpressionUUID->"ad3fe8f9-773a-439e-935e-4867b9b84954",
+Cell[22065, 628, 4903, 99, 70, "Output",ExpressionUUID->"01cbf314-b5ea-4f6d-a9e0-c59d709c87d7",
  CellID->1328786306]
 }, Open  ]],
-Cell[26983, 730, 468, 12, 70, "ExampleText",ExpressionUUID->"0be5315f-95ce-4822-88ff-da57c34e571f",
+Cell[26983, 730, 468, 12, 70, "ExampleText",ExpressionUUID->"8cf26798-2964-471a-adcd-8555d6fb3b57",
  CellID->1465355656],
 Cell[CellGroupData[{
-Cell[27476, 746, 161, 3, 70, "Input",ExpressionUUID->"b4fc2b2c-6d3c-4bac-8e22-4323f405ddcb",
+Cell[27476, 746, 161, 3, 70, "Input",ExpressionUUID->"731e1882-8d38-406f-a18d-6329a9b6fc3e",
  CellID->1584493268],
-Cell[27640, 751, 3222, 73, 70, "Output",ExpressionUUID->"24fcd3cd-e58d-40e8-b376-4c57d2d731a0",
+Cell[27640, 751, 3221, 73, 70, "Output",ExpressionUUID->"ae372d80-d50d-401e-9201-51e8638c2002",
  CellID->346861392]
 }, Open  ]],
-Cell[30877, 827, 417, 11, 70, "ExampleText",ExpressionUUID->"d0a3ca16-6f5c-46f2-9df5-8136c0cca56d",
+Cell[30876, 827, 417, 11, 70, "ExampleText",ExpressionUUID->"d060b257-30b2-4a8b-b41f-26550756ae40",
  CellID->895933390],
 Cell[CellGroupData[{
-Cell[31319, 842, 178, 3, 70, "Input",ExpressionUUID->"2c2b0098-a80f-42db-ba6f-efb231826fb0",
+Cell[31318, 842, 178, 3, 70, "Input",ExpressionUUID->"0cedf170-a52b-4f1d-b44e-7cb64275beb9",
  CellID->1993119548],
-Cell[31500, 847, 1340, 32, 70, "Output",ExpressionUUID->"3ec105ad-f337-4cdc-9f8d-831046bd41fc",
+Cell[31499, 847, 1336, 32, 70, "Output",ExpressionUUID->"91117c66-01d3-4746-a6e2-ebcf1c886692",
  CellID->1703823733]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[32889, 885, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
+Cell[32884, 885, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
  CellTags->"ExtendedExamples",
  CellID->533848431],
 Cell[CellGroupData[{
-Cell[33401, 902, 242, 5, 70, "ExampleSection",ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75",
+Cell[33396, 902, 242, 5, 70, "ExampleSection",ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75",
  CellID->1293636265],
 Cell[CellGroupData[{
-Cell[33668, 911, 125, 1, 70, "ExampleSubsection",ExpressionUUID->"2309f308-fc76-4955-94ed-a26294bc10a6",
+Cell[33663, 911, 125, 1, 70, "ExampleSubsection",ExpressionUUID->"e07d7d78-ba1c-43c1-b6da-bf8830958e9c",
  CellID->236636333],
-Cell[33796, 914, 453, 9, 70, "ExampleText",ExpressionUUID->"4ee4f6ca-edac-404d-85a3-09145eed3f50",
+Cell[33791, 914, 453, 9, 70, "ExampleText",ExpressionUUID->"0d04b231-8407-4d8b-9418-acc3fcf86d33",
  CellID->316971077],
 Cell[CellGroupData[{
-Cell[34274, 927, 178, 3, 70, "Input",ExpressionUUID->"71f36d03-91b9-467d-bbca-e57eb961eed0",
+Cell[34269, 927, 178, 3, 70, "Input",ExpressionUUID->"32ff0bfb-ce2c-4f3f-ba13-eafadad1799f",
  CellID->1940059632],
-Cell[34455, 932, 1339, 32, 70, "Output",ExpressionUUID->"07a1468e-768d-43ca-a7a5-35319446e28f",
+Cell[34450, 932, 1335, 32, 70, "Output",ExpressionUUID->"52868dc1-6aa2-4cf1-9741-b5f0caf25e84",
  CellID->607069022]
 }, Open  ]],
-Cell[35809, 967, 176, 3, 70, "ExampleText",ExpressionUUID->"29aa4356-ead0-4f81-bca7-a32a19adac13",
+Cell[35800, 967, 176, 3, 70, "ExampleText",ExpressionUUID->"d761003a-bba1-4e55-a147-05b388e0121c",
  CellID->1497001041],
 Cell[CellGroupData[{
-Cell[36010, 974, 214, 4, 70, "Input",ExpressionUUID->"bb636287-0a66-497f-abd5-4f0c37798af4",
+Cell[36001, 974, 214, 4, 70, "Input",ExpressionUUID->"8a1f9b24-bdfb-4e24-a49a-d0abceadcd82",
  CellID->1753490840],
-Cell[36227, 980, 329, 6, 70, "Output",ExpressionUUID->"3daff408-69a5-4611-aec2-f341ffcd2d66",
+Cell[36218, 980, 329, 6, 70, "Output",ExpressionUUID->"cd43fd26-a67b-46be-992b-7b4eddbaab9a",
  CellID->2102568199]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[36605, 992, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"2fe32ec4-b747-4be8-a953-038cb8639280",
+Cell[36596, 992, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"4dc5f80c-c99c-4fe1-a85f-52831b10f188",
  CellID->778033887],
-Cell[36850, 999, 1006, 26, 70, "ExampleText",ExpressionUUID->"802bb694-082f-4414-bca0-3321c9e0d895",
+Cell[36841, 999, 1006, 26, 70, "ExampleText",ExpressionUUID->"16606f55-b3d0-43ef-80d1-b4426146dd30",
  CellID->584888712],
 Cell[CellGroupData[{
-Cell[37881, 1029, 193, 4, 70, "Input",ExpressionUUID->"6d2d3086-e0d4-40fe-afed-18a3ef9c83b3",
+Cell[37872, 1029, 193, 4, 70, "Input",ExpressionUUID->"fa94763d-ea59-48e6-a626-bbf74515785a",
  CellID->122181400],
-Cell[38077, 1035, 717, 15, 70, "Output",ExpressionUUID->"0e710c65-aa9c-4b88-ab60-fc5f943a9c2d",
+Cell[38068, 1035, 717, 15, 70, "Output",ExpressionUUID->"51cfbf87-8d08-4015-9be5-4ffd1ad1e197",
  CellID->697178203]
 }, Open  ]],
-Cell[38809, 1053, 419, 11, 70, "ExampleText",ExpressionUUID->"a05a370c-caf1-4a03-af6e-ed4763bdd4d4",
+Cell[38800, 1053, 419, 11, 70, "ExampleText",ExpressionUUID->"224dbe50-7fc6-4849-b2e7-f851299560c0",
  CellID->1443067794],
 Cell[CellGroupData[{
-Cell[39253, 1068, 235, 5, 70, "Input",ExpressionUUID->"f4b40d8e-2093-41fe-baa7-1753f4109005",
+Cell[39244, 1068, 235, 5, 70, "Input",ExpressionUUID->"46e8da83-b475-4db1-a45c-5ef0e1723662",
  CellID->539735147],
-Cell[39491, 1075, 140, 2, 70, "Output",ExpressionUUID->"04d381b9-fca7-46ce-bb7a-dff69410301b",
+Cell[39482, 1075, 140, 2, 70, "Output",ExpressionUUID->"6a1dd5d4-f658-46b4-9632-e24417113762",
  CellID->63379209]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[39680, 1083, 126, 1, 70, "ExampleSubsection",ExpressionUUID->"8016e4fb-4e49-4d17-b0a0-8c1d84fd37de",
+Cell[39671, 1083, 126, 1, 70, "ExampleSubsection",ExpressionUUID->"4092bacc-555f-47fe-b05c-80cdbfca1c34",
  CellID->2137773191],
-Cell[39809, 1086, 829, 20, 70, "ExampleText",ExpressionUUID->"172da7a2-83de-44bb-8c7c-3119731e844a",
+Cell[39800, 1086, 829, 20, 70, "ExampleText",ExpressionUUID->"3f9ab656-4c15-4282-8b43-ecb7f84a57a6",
  CellID->309654430],
 Cell[CellGroupData[{
-Cell[40663, 1110, 176, 3, 70, "Input",ExpressionUUID->"c011add7-2a57-43f1-92bb-03b26eba8b72",
+Cell[40654, 1110, 176, 3, 70, "Input",ExpressionUUID->"6dab4b0f-6689-4e66-8370-7f2bca2ef5bd",
  CellID->705999891],
-Cell[40842, 1115, 163, 2, 70, "Output",ExpressionUUID->"2d5a0c06-d77e-4601-83ab-e7eac4415dbe",
+Cell[40833, 1115, 163, 2, 70, "Output",ExpressionUUID->"2843e197-fe3c-4759-8476-7ffa1323418a",
  CellID->1529790625]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
-Cell[41044, 1122, 265, 5, 70, "ExampleSection",ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7",
+Cell[41035, 1122, 265, 5, 70, "ExampleSection",ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7",
  CellID->1020263627],
-Cell[41312, 1129, 244, 5, 70, "ExampleSection",ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0",
+Cell[41303, 1129, 244, 5, 70, "ExampleSection",ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0",
  CellID->2061341341],
-Cell[41559, 1136, 248, 5, 70, "ExampleSection",ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95",
+Cell[41550, 1136, 248, 5, 70, "ExampleSection",ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95",
  CellID->258228157],
 Cell[CellGroupData[{
-Cell[41832, 1145, 259, 5, 70, "ExampleSection",ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438",
+Cell[41823, 1145, 259, 5, 70, "ExampleSection",ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438",
  CellID->2123667759],
-Cell[42094, 1152, 404, 8, 70, "ExampleText",ExpressionUUID->"7c3e6295-1334-4e1f-a819-19229d030632",
+Cell[42085, 1152, 404, 8, 70, "ExampleText",ExpressionUUID->"648a5695-5f28-4a2a-9ef4-3dc8b23474b1",
  CellID->438421512],
 Cell[CellGroupData[{
-Cell[42523, 1164, 222, 5, 70, "Input",ExpressionUUID->"0ea2afc9-403b-43c3-8008-a47335e38fd0",
+Cell[42514, 1164, 222, 5, 70, "Input",ExpressionUUID->"8dc231f9-00fe-4b56-8e0e-1e02c59d27e4",
  CellID->1222207036],
-Cell[42748, 1171, 137, 2, 70, "Output",ExpressionUUID->"f95c395c-bf43-4bc4-9c18-62d17e3bec82",
+Cell[42739, 1171, 137, 2, 70, "Output",ExpressionUUID->"c4b067d4-c4f8-4235-bf40-38b7a6fbe20f",
  CellID->1502557250]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[42922, 1178, 240, 5, 70, "ExampleDelimiter",ExpressionUUID->"d0e59fa6-474e-4458-9d7b-3007a84ad651",
+Cell[42913, 1178, 240, 5, 70, "ExampleDelimiter",ExpressionUUID->"510e403a-5f57-4873-aaa3-e9cd2ebeab03",
  CellID->8122978],
-Cell[43165, 1185, 725, 19, 70, "ExampleText",ExpressionUUID->"545b92a7-33e2-4b73-a145-e67b3ef82d95",
+Cell[43156, 1185, 725, 19, 70, "ExampleText",ExpressionUUID->"2cf29a50-9c68-4ab9-8a3a-9a491f91564e",
  CellID->395161749],
 Cell[CellGroupData[{
-Cell[43915, 1208, 224, 5, 70, "Input",ExpressionUUID->"748927b9-f538-4817-8c76-207d2fbdfd15",
+Cell[43906, 1208, 224, 5, 70, "Input",ExpressionUUID->"5a553be3-4a60-4240-a69e-978eedb4fc00",
  CellID->748746049],
-Cell[44142, 1215, 209, 4, 70, "Output",ExpressionUUID->"54c0ab74-ab22-4909-9ce4-9b2db48cde93",
+Cell[44133, 1215, 209, 4, 70, "Output",ExpressionUUID->"c118ba2b-9612-4a44-aea2-b8adcaf328f3",
  CellID->1720093408]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[44400, 1225, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"78847cbe-ca3e-45ab-a6f0-3bbad02980d9",
+Cell[44391, 1225, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"1cdf5a96-b69e-4bc2-96e9-abe7cb2e371e",
  CellID->205194464],
-Cell[44645, 1232, 373, 8, 70, "ExampleText",ExpressionUUID->"8c77d6c9-b9c6-4883-bfaa-eddab8738070",
+Cell[44636, 1232, 373, 8, 70, "ExampleText",ExpressionUUID->"7457be86-a38b-444b-8a5f-480e6dd6c783",
  CellID->663949297],
 Cell[CellGroupData[{
-Cell[45043, 1244, 308, 8, 70, "Input",ExpressionUUID->"64240a39-5887-40b2-b7a3-0fa8d966ac37",
+Cell[45034, 1244, 308, 8, 70, "Input",ExpressionUUID->"d89ec441-b43b-4324-82a6-701d375665e6",
  CellID->2048690527],
-Cell[45354, 1254, 200, 4, 70, "Output",ExpressionUUID->"380701e1-6c3c-4c7b-bc05-483d9ffb4e0b",
+Cell[45345, 1254, 200, 4, 70, "Output",ExpressionUUID->"a02504a7-6987-4bdf-9c30-9fc12f5fd841",
  CellID->857532458]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[45615, 1265, 252, 5, 70, "ExampleSection",ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f",
+Cell[45606, 1265, 252, 5, 70, "ExampleSection",ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f",
  CellID->1305812373],
 Cell[CellGroupData[{
-Cell[45892, 1274, 123, 1, 70, "ExampleSubsection",ExpressionUUID->"5418dfaf-9884-46b7-a172-e42dc136bba4",
+Cell[45883, 1274, 123, 1, 70, "ExampleSubsection",ExpressionUUID->"ce1fd0ca-52bb-4383-a0f3-2015e46efb54",
  CellID->437014080],
-Cell[46018, 1277, 1037, 25, 70, "ExampleText",ExpressionUUID->"7e34e237-569e-4f50-8743-98eb7e111e69",
+Cell[46009, 1277, 1037, 25, 70, "ExampleText",ExpressionUUID->"7533541b-a164-4716-a634-005dda052a9d",
  CellID->2031475249],
 Cell[CellGroupData[{
-Cell[47080, 1306, 222, 4, 70, "Input",ExpressionUUID->"650b03b2-bbbe-4e31-b0a5-9638c5820293",
+Cell[47071, 1306, 222, 4, 70, "Input",ExpressionUUID->"3442f880-fe85-4882-a2bc-8530a6524d82",
  CellID->1167102551],
-Cell[47305, 1312, 438, 8, 70, "Message",ExpressionUUID->"01fb3648-d741-4f8b-8b24-6857556b4220",
+Cell[47296, 1312, 438, 8, 70, "Message",ExpressionUUID->"1c0fecb7-5b85-46ce-8ebc-faa54f1c4197",
  CellID->1541871002],
-Cell[47746, 1322, 4899, 99, 70, "Output",ExpressionUUID->"2bc04fc2-9bb8-471e-ba94-2ca964ba2d22",
+Cell[47737, 1322, 4899, 99, 70, "Output",ExpressionUUID->"684b8d8a-9d03-41cf-9414-7ac450f95f59",
  CellID->910538401]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[52694, 1427, 128, 1, 70, "ExampleSubsection",ExpressionUUID->"8058f974-42c5-4b8d-a379-4fa9ab5061e8",
+Cell[52685, 1427, 128, 1, 70, "ExampleSubsection",ExpressionUUID->"fb6102d8-f4aa-42ec-8780-d5db853f5015",
  CellID->1215203386],
-Cell[52825, 1430, 974, 21, 70, "ExampleText",ExpressionUUID->"f41b8a21-344c-4121-95a8-ae9a33e64c25",
+Cell[52816, 1430, 974, 21, 70, "ExampleText",ExpressionUUID->"49da5593-e631-4d86-8df6-24ed9d53544e",
  CellID->682158918],
 Cell[CellGroupData[{
-Cell[53824, 1455, 477, 12, 70, "Input",ExpressionUUID->"9b6ca404-716e-4ccc-9d1b-fbcf6910ffc4",
+Cell[53815, 1455, 477, 12, 70, "Input",ExpressionUUID->"e8f74914-b10b-462f-9a2b-6a13225b8566",
  CellID->1752355090],
-Cell[54304, 1469, 417, 8, 70, "Message",ExpressionUUID->"dca43eb5-67f4-4b16-b6ac-b03f8cb63644",
+Cell[54295, 1469, 417, 8, 70, "Message",ExpressionUUID->"141af03e-433f-4a50-8c71-0da15db6daf3",
  CellID->1368932658],
-Cell[54724, 1479, 4921, 100, 70, "Output",ExpressionUUID->"6c9ccb83-a59f-425d-8317-ed36f8a4a2b8",
+Cell[54715, 1479, 4921, 100, 70, "Output",ExpressionUUID->"4612dcac-3094-46fc-9cf3-55fc3bf43bec",
  CellID->457836411]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[59694, 1585, 127, 1, 70, "ExampleSubsection",ExpressionUUID->"877603e9-ce55-4f1e-ac95-5340f577d444",
+Cell[59685, 1585, 127, 1, 70, "ExampleSubsection",ExpressionUUID->"acba6699-b2ee-47a9-a612-30d1272b6cc7",
  CellID->308994375],
-Cell[59824, 1588, 1054, 27, 70, "ExampleText",ExpressionUUID->"4d9ac38b-eb9d-4008-869d-32f40350d6d0",
+Cell[59815, 1588, 1054, 27, 70, "ExampleText",ExpressionUUID->"d59bcf71-5128-4a18-b1fb-8b791acc955c",
  CellID->1352252598],
 Cell[CellGroupData[{
-Cell[60903, 1619, 209, 4, 70, "Input",ExpressionUUID->"3369b2d2-5abc-4f6f-8263-081ec8210401",
+Cell[60894, 1619, 209, 4, 70, "Input",ExpressionUUID->"a3fab4b4-26da-4c7a-801b-064faa68d8e8",
  CellID->1398118594],
-Cell[61115, 1625, 544, 10, 70, "Message",ExpressionUUID->"8a6575bd-e123-461c-8571-d460c035c93e",
+Cell[61106, 1625, 544, 10, 70, "Message",ExpressionUUID->"09fac0d2-8986-4731-9392-7c632848d291",
  CellID->2108547323],
-Cell[61662, 1637, 5242, 105, 70, "Output",ExpressionUUID->"852b771a-9f23-42c2-8d38-0f7c56fd3c46",
+Cell[61653, 1637, 5242, 105, 70, "Output",ExpressionUUID->"0b6b5593-4c53-477f-959d-faf0f26ed1e2",
  CellID->654317749]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[66953, 1748, 137, 1, 70, "ExampleSubsection",ExpressionUUID->"d9e2620b-6bce-49ee-b00c-3f09e536d19f",
+Cell[66944, 1748, 137, 1, 70, "ExampleSubsection",ExpressionUUID->"ddfd653e-8fae-4b86-9b4c-62c948602ca1",
  CellID->182212558],
-Cell[67093, 1751, 1522, 37, 70, "ExampleText",ExpressionUUID->"a0787600-659b-48f7-89c7-b9d947dacc24",
+Cell[67084, 1751, 1522, 37, 70, "ExampleText",ExpressionUUID->"2e2d18f2-41fd-4b66-a826-3460984eebc2",
  CellID->1128696378],
 Cell[CellGroupData[{
-Cell[68640, 1792, 137, 2, 70, "Input",ExpressionUUID->"a1071f9d-f4db-4699-8aa8-a86e3e17f3ff",
+Cell[68631, 1792, 137, 2, 70, "Input",ExpressionUUID->"133ffce8-764b-4510-a41f-ae65aa85d56b",
  CellID->1608269571],
-Cell[68780, 1796, 467, 8, 70, "Message",ExpressionUUID->"159c519e-ccff-4f25-a666-f3195e47d58e",
+Cell[68771, 1796, 467, 8, 70, "Message",ExpressionUUID->"f2187a5e-4134-4f01-a1a1-3a54c765254b",
  CellID->906972661],
-Cell[69250, 1806, 422, 9, 70, "Output",ExpressionUUID->"2cc55e3a-be52-4850-9fd3-c0f4ba715d5e",
+Cell[69241, 1806, 422, 9, 70, "Output",ExpressionUUID->"2c80711b-e984-4408-b00f-0fd11482230f",
  CellID->1243088783]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
-Cell[69711, 1820, 257, 5, 70, "ExampleSection",ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7",
+Cell[69702, 1820, 257, 5, 70, "ExampleSection",ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7",
  CellID->1653164318],
-Cell[69971, 1827, 249, 5, 70, "ExampleSection",ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e",
+Cell[69962, 1827, 249, 5, 70, "ExampleSection",ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e",
  CellID->589267740]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[70257, 1837, 110, 1, 70, "MetadataSection",ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd",
+Cell[70248, 1837, 110, 1, 70, "MetadataSection",ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd",
  CellID->311882160],
-Cell[70370, 1840, 476, 12, 70, "History",ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046",
+Cell[70361, 1840, 476, 12, 70, "History",ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046",
  CellID->341476719],
 Cell[CellGroupData[{
-Cell[70871, 1856, 485, 13, 70, "CategorizationSection",ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329",
+Cell[70862, 1856, 485, 13, 70, "CategorizationSection",ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329",
  CellID->1755438392],
-Cell[71359, 1871, 134, 2, 70, "Categorization",ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a",
+Cell[71350, 1871, 134, 2, 70, "Categorization",ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a",
  CellID->686433507],
-Cell[71496, 1875, 161, 2, 70, "Categorization",ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec",
+Cell[71487, 1875, 161, 2, 70, "Categorization",ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec",
  CellID->605800465],
-Cell[71660, 1879, 158, 2, 70, "Categorization",ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191",
+Cell[71651, 1879, 158, 2, 70, "Categorization",ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191",
  CellID->468444828],
-Cell[71821, 1883, 172, 2, 70, "Categorization",ExpressionUUID->"96e86dd1-0814-4e2a-88b6-199f34f35de4",
+Cell[71812, 1883, 172, 2, 70, "Categorization",ExpressionUUID->"38e15641-5a75-4263-96cf-809ae487688d",
  CellID->1141877058]
 }, Closed]],
-Cell[72008, 1888, 110, 1, 70, "KeywordsSection",ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6",
- CellID->477174294],
 Cell[CellGroupData[{
-Cell[72143, 1893, 120, 1, 70, "TemplatesSection",ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c",
+Cell[72021, 1890, 110, 1, 70, "KeywordsSection",ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6",
+ CellID->477174294],
+Cell[72134, 1893, 108, 1, 70, "Keywords",ExpressionUUID->"c0a72a2d-d2a4-42a1-aa75-f67e9b264e0a",
+ CellID->270011406],
+Cell[72245, 1896, 103, 1, 70, "Keywords",ExpressionUUID->"7349dda3-9c47-47bc-86fc-36b23246ccaa",
+ CellID->1195878507],
+Cell[72351, 1899, 99, 1, 70, "Keywords",ExpressionUUID->"438efcb0-e8ab-4133-91e8-a480726df365",
+ CellID->126088457],
+Cell[72453, 1902, 100, 1, 70, "Keywords",ExpressionUUID->"ccd6f391-1379-43db-918d-96b29aa0fd90",
+ CellID->293963970],
+Cell[72556, 1905, 99, 1, 70, "Keywords",ExpressionUUID->"a0ccacdb-d51e-43f7-86a1-8ff5f183312c",
+ CellID->1401974738],
+Cell[72658, 1908, 100, 1, 70, "Keywords",ExpressionUUID->"7bc1c816-3fa4-41de-bee3-ffccd7b952a1",
+ CellID->401496314],
+Cell[72761, 1911, 103, 1, 70, "Keywords",ExpressionUUID->"78fe6111-8b5b-4e72-8a37-53d179875e33",
+ CellID->1119550536],
+Cell[72867, 1914, 106, 1, 70, "Keywords",ExpressionUUID->"2bc8424d-478f-4be8-b01c-a426608bfc4b",
+ CellID->293961442],
+Cell[72976, 1917, 101, 1, 70, "Keywords",ExpressionUUID->"03e2220f-8c4b-4651-866d-40b232a25b84",
+ CellID->835326177],
+Cell[73080, 1920, 109, 1, 70, "Keywords",ExpressionUUID->"54c3487c-d0b6-4dbb-aa12-4bbf54e11bb2",
+ CellID->139475536]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[73226, 1926, 120, 1, 70, "TemplatesSection",ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c",
  CellID->1872225408],
-Cell[72266, 1896, 149, 2, 70, "Template",ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72",
+Cell[73349, 1929, 149, 2, 70, "Template",ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72",
  CellID->1562036412],
-Cell[72418, 1900, 137, 2, 70, "Template",ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec",
+Cell[73501, 1933, 137, 2, 70, "Template",ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec",
  CellID->158391909],
-Cell[72558, 1904, 136, 2, 70, "Template",ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9",
+Cell[73641, 1937, 136, 2, 70, "Template",ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9",
  CellID->1360575930],
-Cell[72697, 1908, 137, 2, 70, "Template",ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648",
+Cell[73780, 1941, 137, 2, 70, "Template",ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648",
  CellID->793782254]
 }, Closed]]
 }, Open  ]]

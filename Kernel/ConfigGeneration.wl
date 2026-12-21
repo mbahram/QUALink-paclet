@@ -13,7 +13,7 @@ BeginPackage["WolframQuantumComputation`QUALink`ConfigGeneration`", {"WolframQua
   iControllerAnalogInputs, iControllerAnalogOutputs, iControllerDigitalOutputs,
   iCorrectionFor,
   iElementConfig, iElementConfigOPX1000,
-  iFEMConfig, iFEMsConfig,
+  iFEMConfig, iFEMsConfig, iLFFilterConfig,
   iIntegrationWeightsCondensed, iIntegrationWeightsCos,
   iIntegrationWeightsFull, iIntegrationWeightsFullCos,
   iIntegrationWeightsFullMinusSin, iIntegrationWeightsFullSin,
@@ -598,7 +598,26 @@ iFEMsConfig[hardware_Association, elementsData_Association] :=
    1 GS/s sampling, "mw" upsampling. User can override per-port through
    femSpec["AnalogOutputs"] if needed.
    Per-port flux-bias offsets injected by iHardwareAugmentWithFluxBias
-   become the analog_outputs[port].offset (idle value between jobs). *)
+   become the analog_outputs[port].offset (idle value between jobs).
+   A connection-derived FEM carries femSpec["Ports"] (Inference
+   iLFPortRecords): the device's own per-port delay, output / upsampling
+   mode, sampling rate, shareable flag and pre-distortion filters. Those
+   win over the FEM-level values, so a played flux pulse reaches the chip
+   with the device's timing and step-response correction. *)
+
+(* The device's pre-distortion filters for one LF output port, as the QM
+   config "filter" entry: feedforward taps, exponential (amplitude, time
+   constant) pairs, and the DC-gain or high-pass term when the device sets
+   one. Empty when the port carries no filter. *)
+iLFFilterConfig[rec_Association] :=
+  With[{f = DeleteCases[<|
+      "feedforward"         -> Lookup[rec, "FeedforwardFilter", Missing[]],
+      "exponential"         -> Lookup[rec, "ExponentialFilter", Missing[]],
+      "exponential_dc_gain" -> Lookup[rec, "ExponentialDCGain", Missing[]],
+      "high_pass"           -> Lookup[rec, "HighPassFilter", Missing[]]|>,
+      _Missing | Null]},
+    If[f === <||>, <||>, <|"filter" -> f|>]];
+iLFFilterConfig[_] := <||>;
 iFEMConfig[slot_Integer, femSpec : KeyValuePattern["Type" -> "LF"],
            elementsOnFem_List, elementsData_Association, hardware_Association,
            pumpsOnFem_List : {}] :=
@@ -607,6 +626,7 @@ iFEMConfig[slot_Integer, femSpec : KeyValuePattern["Type" -> "LF"],
           upsamplingMode = Lookup[femSpec, "UpsamplingMode", "mw"],
           femDelay = Lookup[femSpec, "Delay", None],
           fluxBiasOffsets = Lookup[femSpec, "FluxBiasOffsets", <||>],
+          portRecords = Lookup[femSpec, "Ports", <||>],
           outPorts, inPorts, outs, ins},
     outPorts = DeleteDuplicates[Join[
       DeleteCases[
@@ -618,12 +638,17 @@ iFEMConfig[slot_Integer, femSpec : KeyValuePattern["Type" -> "LF"],
       None];
     outs = Association @ Map[
       Function[p,
-        ToString[p] -> Join[
-          <|"offset"          -> N[Lookup[fluxBiasOffsets, p, 0.0]],
-            "output_mode"     -> outputMode,
-            "sampling_rate"   -> samplingRate,
-            "upsampling_mode" -> upsamplingMode|>,
-          If[femDelay === None, <||>, <|"delay" -> femDelay|>]]],
+        With[{rec = Lookup[portRecords, p, <||>]},
+          ToString[p] -> Join[
+            <|"offset"          -> N[Lookup[fluxBiasOffsets, p, 0.0]],
+              "output_mode"     -> Lookup[rec, "OutputMode", outputMode],
+              "sampling_rate"   -> Lookup[rec, "SamplingRate", samplingRate],
+              "upsampling_mode" -> Lookup[rec, "UpsamplingMode", upsamplingMode]|>,
+            With[{d = Lookup[rec, "Delay", femDelay]},
+              If[NumericQ[d], <|"delay" -> d|>, <||>]],
+            If[BooleanQ[Lookup[rec, "Shareable", None]],
+              <|"shareable" -> rec["Shareable"]|>, <||>],
+            iLFFilterConfig[rec]]]],
       outPorts];
     ins = Association @ Map[
       Function[p,

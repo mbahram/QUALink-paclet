@@ -28,7 +28,7 @@ BeginPackage["WolframQuantumComputation`QUALink`QUAProgramImpl`", {"WolframQuant
   iCompleteQubitMap, iPlaceUnmappedElement, $elementLine,
   iResolveSweepData, $validMeasurementModes, $defaultMeasurementMode,
   iWaveformsExport,
-  iCompileGateLevel, iCompileGateLevelPython, iParseQASMClassical
+  iCompileGateLevel, iCompileGateLevelPython, iParseQASMClassical, $elementCheckPython
 };
 
 Begin["`Private`"];
@@ -147,6 +147,16 @@ out. Include measurements in the QF circuit before QuantumQASM.";
 
 QUAProgram::compileFail =
   "openqasm2qua compile failed on backend `1`: `2`.";
+
+QUAProgram::unknownElements =
+  "the QUA program that openqasm2qua returned for backend `1` addresses elements \
+`2` that the configuration returned with it does not define (first use: `3`). \
+The controller would reject this program. The fault is in the converter's \
+output; report it with the OpenQASM input.";
+
+QUAProgram::elementCheckSkipped =
+  "could not check the element references of the QUA program from openqasm2qua \
+(`1`); the program is passed on unchecked.";
 
 (* \:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550\:2550 *)
 (*  Default parameters                                                        *)
@@ -386,6 +396,10 @@ iCompileGateLevel[qasm_String, conn_QUAConnect, opts:OptionsPattern[QUAProgram]]
      AssociationQ];
    ConfirmAssert[Lookup[pyOut, "status", "error"] === "ok",
      Message[QUAProgram::compileFail, backend, Lookup[pyOut, "error", "?"]]];
+   With[{unknown = Lookup[pyOut, "unknown_elements", {}], check = Lookup[pyOut, "element_check", "ok"]},
+     If[check =!= "ok", Message[QUAProgram::elementCheckSkipped, check]];
+     ConfirmAssert[unknown === {},
+       Message[QUAProgram::unknownElements, backend, unknown[[All, 1]], unknown[[1, 2]]]]];
 
    QUAProgram[<|
      "Name"               -> name,
@@ -404,6 +418,38 @@ iCompileGateLevel[qasm_String, conn_QUAConnect, opts:OptionsPattern[QUAProgram]]
    |>]
  ];
 
+(* Element-reference check on the converter's output, as Python source. It builds
+   the QUA program from the returned script with the installed qm-qua and walks
+   the program's protobuf form: QUA records every element a statement addresses
+   in a field named "qe" (a {name, loc} record or a list of them), so the check
+   names no QUA statement and follows the program schema of the installed qm-qua.
+   The reference set is compared with the keys of the returned config's
+   "elements". Defines _qualink_unknown_elements(qua_src, qua_config) ->
+   [[name, loc], ...] for every addressed element the config does not define. *)
+$elementCheckPython =
+  "def _qualink_unknown_elements(qua_src, qua_config):\n" <>
+  "    from google.protobuf.json_format import MessageToDict\n" <>
+  "    _ns = {}\n" <>
+  "    exec(qua_src, _ns)\n" <>
+  "    _progs = [v for v in _ns.values() if hasattr(v, 'qua_program')]\n" <>
+  "    if not _progs:\n" <>
+  "        raise RuntimeError('the script binds no QUA program')\n" <>
+  "    _refs = {}\n" <>
+  "    def _walk(x):\n" <>
+  "        if isinstance(x, dict):\n" <>
+  "            for k, v in x.items():\n" <>
+  "                if k == 'qe':\n" <>
+  "                    for e in (v if isinstance(v, list) else [v]):\n" <>
+  "                        if isinstance(e, dict) and 'name' in e:\n" <>
+  "                            _refs.setdefault(e['name'], e.get('loc', ''))\n" <>
+  "                _walk(v)\n" <>
+  "        elif isinstance(x, list):\n" <>
+  "            for v in x:\n" <>
+  "                _walk(v)\n" <>
+  "    _walk(MessageToDict(_progs[0].qua_program))\n" <>
+  "    _known = set((qua_config or {}).get('elements', {}).keys())\n" <>
+  "    return [[n, _refs[n].strip()] for n in sorted(_refs) if n not in _known]\n";
+
 (* openqasm2qua call, emitted as a pure Python string (unit-testable without
    ExternalEvaluate, mirroring the QUAExecute/QUAConnect emitters). repr(qua)
    yields a safe Python string literal so `prog` is a string forwarded to
@@ -414,6 +460,7 @@ iCompileGateLevelPython[backend_String, qasm_String, shots_Integer] :=
   "import os\n" <>
   "os.environ.setdefault('QM_DISABLE_STREAMOUTPUT', '1')\n" <>
   "from iqcc_cloud_client import IQCC_Cloud\n" <>
+  $elementCheckPython <>
   "try:\n" <>
   "    _qc = IQCC_Cloud(" <>
     WolframQuantumComputation`QUALink`Common`iPyString[backend] <> ")\n" <>
@@ -427,6 +474,12 @@ iCompileGateLevelPython[backend_String, qasm_String, shots_Integer] :=
   "    _out = {'status': 'ok',\n" <>
   "            'program': 'prog = ' + repr(_res['qua']),\n" <>
   "            'config':  str(_res['qua_config'])}\n" <>
+  "    try:\n" <>
+  "        _out['unknown_elements'] = _qualink_unknown_elements(_res['qua'], _res['qua_config'])\n" <>
+  "        _out['element_check'] = 'ok'\n" <>
+  "    except Exception as _ce:\n" <>
+  "        _out['unknown_elements'] = []\n" <>
+  "        _out['element_check'] = type(_ce).__name__ + ': ' + str(_ce)[:300]\n" <>
   "except Exception as _e:\n" <>
   "    _out = {'status': 'error', 'error': type(_e).__name__ + ': ' + str(_e)[:400]}\n" <>
   "_out";
